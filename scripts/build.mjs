@@ -36,6 +36,7 @@ import { slugify, STATES, STATE_NEIGHBORS, DAYS, distanceMiles, nonVenueReason }
 import { METRO_RADIUS_MILES } from './lib/metros.mjs';
 import { buildTopicPages } from './lib/topics.mjs';
 import { featuredImageForBlogPost, imageForListing, isOwnHostedPhoto, loadLifestylePhotos } from './lib/lifestyle.mjs';
+import { viatorBookSection, viatorPlaceFromText } from './lib/viator.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -997,6 +998,26 @@ const sitemap = [];
 const addToSitemap = (path, priority, lastmod = BUILD_DATE) => sitemap.push({ path, priority, lastmod });
 const pageIndex = []; // { path, title, group } for the HTML sitemap
 
+
+/* Viator "Book a visit" CTA. Keep this block separate from other CTAs
+   (ebook, featured rinks, ads) so concurrent edits can merge cleanly. */
+function bookVisitSection({ city = '', state = '', text = '' } = {}) {
+  let placeLabel = '';
+  let searchText = 'ice skating';
+  if (city && state) {
+    placeLabel = `${city}, ${state}`;
+    searchText = `ice skating ${city} ${state}`;
+  } else if (state) {
+    placeLabel = state;
+    searchText = `ice skating ${state}`;
+  } else if (text) {
+    const found = viatorPlaceFromText(text, stateNames);
+    placeLabel = found.placeLabel;
+    searchText = found.searchText;
+  }
+  return viatorBookSection({ placeLabel, searchText, esc });
+}
+
 /* --- blog ---------------------------------------------------------------- */
 
 const posts = readPageFiles(join(SRC, 'pages/blog'))
@@ -1065,6 +1086,7 @@ for (const post of guidePosts) {
 ${toc}
 ${injectArticleAds(html)}
 ${faqBlock(faqItems)}
+${bookVisitSection({ text: `${meta.title} ${meta.h1 || ''} ${meta.excerpt || ''} ${stripTags(post.body)}` })}
 ${related.length ? `<aside class="related"><h2>Keep reading</h2>${guideLinks(related)}</aside>` : ''}`;
   const jsonld = [
     {
@@ -1350,6 +1372,7 @@ for (const stateName of stateNames) {
 </div>
 <div class="map-view" data-view="map" hidden>${mapEmbed(items, { lazy: true })}</div>
 ${renderAdSlot('display')}
+${bookVisitSection({ state: stateName })}
 
 <section class="hub-block" aria-labelledby="by-city">
   <h2 id="by-city">Ice rinks by city in ${esc(stateName)}</h2>
@@ -1462,6 +1485,7 @@ ${cityTopics.length ? `<nav class="chip-row" aria-label="More ${attr(cityName)} 
 ${listSection(items, { peers: byState.get(stateName), stateName, headingTag: 'h2', showCity: false })}
 <p class="crumb-links"><a href="${statePath(stateName)}">All ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> <span aria-hidden="true">&middot;</span> <a href="${mapStatePath(stateName)}">Map of ${esc(stateName)} rinks</a></p>
 ${renderAdSlot('display')}
+${bookVisitSection({ city: cityName, state: stateName })}
 ${nearbyOther.length ? `<h2>More rinks within driving distance</h2>
 <div class="card-grid">
 ${nearbyOther.map((x) => renderCard(x.l, { miles: x.miles })).join('\n')}

@@ -364,6 +364,36 @@ for (const pagePath of blogPostPaths) {
   }
 }
 
+/* Viator affiliate CTAs on state, city, and blog pages. */
+{
+  const { VIATOR_PID, VIATOR_MCID, VIATOR_MEDIUM, viatorSearchUrl } = await import('./lib/viator.mjs');
+  const samples = [
+    { path: '/states/new-york/', expect: 'ice skating New York' },
+    { path: '/new-york/new-york/', expect: 'ice skating New York New York' },
+    { path: '/blog/how-to-ice-skate-for-beginners/', expect: 'ice skating' },
+  ];
+  for (const sample of samples) {
+    const file = join(DIST, sample.path.replace(/^\//, ''), 'index.html');
+    if (!existsSync(file)) {
+      errors.push(`${sample.path}: expected generated page for Viator CTA check is missing`);
+      continue;
+    }
+    const html = readFileSync(file, 'utf8');
+    const block = (html.match(/<section class="viator-book"[\s\S]*?<\/section>/) || [])[0] || '';
+    if (!block) errors.push(`${sample.path}: missing Viator Book a visit section`);
+    const href = (block.match(/href="([^"]+)"/) || [])[1] || '';
+    const expected = viatorSearchUrl(sample.expect);
+    if (!href.includes(`pid=${VIATOR_PID}`) || !href.includes(`mcid=${VIATOR_MCID}`) || !href.includes(`medium=${VIATOR_MEDIUM}`)) {
+      errors.push(`${sample.path}: Viator link is missing affiliate params: ${href || '(none)'}`);
+    }
+    if (href && href !== expected.replace(/&/g, '&amp;') && href !== expected) {
+      errors.push(`${sample.path}: Viator search URL is ${href}, expected ${expected}`);
+    }
+    if (!/rel="sponsored noopener"/.test(block)) errors.push(`${sample.path}: Viator CTA missing rel="sponsored noopener"`);
+    if (!block.includes('IceSkatingNearYou.com is a Viator affiliate')) errors.push(`${sample.path}: missing Viator affiliate disclosure`);
+  }
+}
+
 console.log(`Checked ${htmlFiles.length} HTML files, ${linkCount} internal links, ${sitemapUrls.length} sitemap URLs.`);
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):`);
