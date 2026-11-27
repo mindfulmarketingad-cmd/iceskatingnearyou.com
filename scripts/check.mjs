@@ -400,9 +400,16 @@ for (const pagePath of blogPostPaths) {
     EBOOK_PAYMENT_URL,
     EBOOK_PRICE_LABEL,
     EBOOK_TITLE,
+    EBOOK_AUTHOR,
+    EBOOK_CTA_LABEL,
+    EBOOK_PAGE_PATH,
+    EBOOK_PAGE_TITLE,
+    EBOOK_PAGE_DESCRIPTION,
     EBOOK_DOWNLOAD_PATH,
     EBOOK_DOWNLOAD_SLUG,
     EBOOK_PDF_HREF,
+    EBOOK_PREVIEWS,
+    EBOOK_OG_IMAGE,
   } = await import('./lib/ebook.mjs');
   const samples = ['/', '/states/new-york/', '/new-york/new-york/', '/blog/how-to-ice-skate-for-beginners/'];
   for (const path of samples) {
@@ -417,14 +424,67 @@ for (const pagePath of blogPostPaths) {
     if (!block.includes(EBOOK_TITLE.replace(/&/g, '&amp;')) && !block.includes(EBOOK_TITLE)) {
       errors.push(`${path}: ebook CTA is missing the guide title`);
     }
-    if (!block.includes(EBOOK_PRICE_LABEL)) errors.push(`${path}: ebook CTA is missing ${EBOOK_PRICE_LABEL}`);
+    if (block.includes(EBOOK_PRICE_LABEL) || block.includes('9.99')) {
+      errors.push(`${path}: ebook CTA should not show the price`);
+    }
     const href = (block.match(/href="([^"]+)"/) || [])[1] || '';
-    if (href !== EBOOK_PAYMENT_URL) errors.push(`${path}: ebook CTA link is ${href || '(none)'}, expected ${EBOOK_PAYMENT_URL}`);
-    if (!/rel="noopener noreferrer"/.test(block)) errors.push(`${path}: ebook CTA missing rel="noopener noreferrer"`);
+    if (href !== EBOOK_PAGE_PATH) errors.push(`${path}: ebook CTA link is ${href || '(none)'}, expected ${EBOOK_PAGE_PATH}`);
+    if (!block.includes(EBOOK_CTA_LABEL)) errors.push(`${path}: ebook CTA is missing "${EBOOK_CTA_LABEL}"`);
+    if (block.includes(EBOOK_PAYMENT_URL)) errors.push(`${path}: ebook CTA should not link straight to Stripe`);
     if (html.includes(EBOOK_DOWNLOAD_SLUG) || html.includes(EBOOK_DOWNLOAD_PATH)) {
       errors.push(`${path}: public page leaked the unguessable download path`);
     }
   }
+
+  const productFile = join(DIST, EBOOK_PAGE_PATH.replace(/^\//, ''), 'index.html');
+  if (!existsSync(productFile)) errors.push(`${EBOOK_PAGE_PATH}: product page is missing`);
+  else {
+    const html = readFileSync(productFile, 'utf8');
+    if (/<meta name="robots" content="noindex/.test(html)) errors.push(`${EBOOK_PAGE_PATH}: product page should be indexable`);
+    const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || '';
+    if (title.replace(/&amp;/g, '&') !== EBOOK_PAGE_TITLE) errors.push(`${EBOOK_PAGE_PATH}: title is ${title || 'missing'}`);
+    if (!html.includes(EBOOK_PAGE_DESCRIPTION)) errors.push(`${EBOOK_PAGE_PATH}: meta description does not match`);
+    if (!html.includes('<h1>Learn to Ice Skate Guide for Beginners</h1>')) errors.push(`${EBOOK_PAGE_PATH}: missing expected H1`);
+    if (!html.includes(EBOOK_PRICE_LABEL)) errors.push(`${EBOOK_PAGE_PATH}: product page is missing ${EBOOK_PRICE_LABEL}`);
+    if (!html.includes(EBOOK_PAYMENT_URL)) errors.push(`${EBOOK_PAGE_PATH}: product page is missing the Stripe payment link`);
+    if (!html.includes(EBOOK_AUTHOR)) errors.push(`${EBOOK_PAGE_PATH}: product page is missing the author`);
+    if (!html.includes('ebook-previews') || EBOOK_PREVIEWS.some((img) => !html.includes(img.src))) {
+      errors.push(`${EBOOK_PAGE_PATH}: product page is missing preview images`);
+    }
+    if (!html.includes(EBOOK_OG_IMAGE)) errors.push(`${EBOOK_PAGE_PATH}: product page is missing the OG image`);
+    if (!html.includes('/blog/how-to-ice-skate-for-beginners/') || !html.includes('/states/') || !html.includes('/search/')) {
+      errors.push(`${EBOOK_PAGE_PATH}: product page is missing internal links to beginner guides or the rink finder`);
+    }
+    const types = [];
+    for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      try { types.push(JSON.parse(match[1])); } catch { /* reported elsewhere */ }
+    }
+    const flat = [];
+    const walk = (node) => {
+      if (!node || typeof node !== 'object') return;
+      if (Array.isArray(node)) { node.forEach(walk); return; }
+      if (node['@graph']) walk(node['@graph']);
+      if (node['@type']) flat.push(node);
+      for (const v of Object.values(node)) if (v && typeof v === 'object') walk(v);
+    };
+    types.forEach(walk);
+    const hasType = (name) => flat.some((n) => {
+      const t = n['@type'];
+      return t === name || (Array.isArray(t) && t.includes(name));
+    });
+    if (!hasType('FAQPage')) errors.push(`${EBOOK_PAGE_PATH}: missing FAQPage schema`);
+    if (!hasType('Book')) errors.push(`${EBOOK_PAGE_PATH}: missing Book schema`);
+    if (!hasType('Product')) errors.push(`${EBOOK_PAGE_PATH}: missing Product schema`);
+    const offer = flat.find((n) => n['@type'] === 'Offer' || (n.offers && n.offers.price));
+    const price = (offer && offer.price) || (flat.find((n) => n.offers)?.offers?.price);
+    if (String(price) !== '9.99') errors.push(`${EBOOK_PAGE_PATH}: Product/Book offer price is ${price || 'missing'}`);
+    if (html.includes(EBOOK_DOWNLOAD_SLUG)) errors.push(`${EBOOK_PAGE_PATH}: product page leaked the unguessable download path`);
+  }
+  if (!sitemapUrls.includes(`https://www.iceskatingnearyou.com${EBOOK_PAGE_PATH}`) && !sitemapUrls.includes(`${SITE_URL}${EBOOK_PAGE_PATH}`)) {
+    errors.push(`sitemap.xml is missing ${EBOOK_PAGE_PATH}`);
+  }
+  const footerSample = readFileSync(join(DIST, 'index.html'), 'utf8');
+  if (!footerSample.includes(`href="${EBOOK_PAGE_PATH}"`)) errors.push('homepage footer is missing the ebook product page link');
 
   const thanksFile = join(DIST, EBOOK_DOWNLOAD_PATH.replace(/^\//, ''), 'index.html');
   const pdfFile = join(DIST, EBOOK_PDF_HREF.replace(/^\//, ''));

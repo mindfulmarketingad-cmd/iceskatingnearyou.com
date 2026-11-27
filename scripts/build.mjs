@@ -18,6 +18,7 @@
  *   /find/  /find/<type>/  /find/<type>/<state>/   feature pages (filter chips)
  *   /map/   /map/<state>/               Leaflet maps
  *   /search/                            client-side search
+ *   /learn-to-ice-skate-guide/         first-timer ebook product page
  *   /blog/  /blog/<post>/               informational guides only
  *   /<state>/<city>/<topic>/           city topic pages (indoor, outdoor, hockey, lessons, figure)
  *   /open/late/  /open/weekends/        hours hubs, national and per state
@@ -37,7 +38,7 @@ import { METRO_RADIUS_MILES } from './lib/metros.mjs';
 import { buildTopicPages } from './lib/topics.mjs';
 import { featuredImageForBlogPost, imageForListing, isOwnHostedPhoto, loadLifestylePhotos } from './lib/lifestyle.mjs';
 import { viatorBookSection, viatorPlaceFromText } from './lib/viator.mjs';
-import { ebookBuySection, EBOOK_DOWNLOAD_PATH, EBOOK_DOWNLOAD_SLUG, EBOOK_PDF_HREF, EBOOK_PDF_NAME, EBOOK_SOURCE_PDF, EBOOK_TITLE } from './lib/ebook.mjs';
+import { ebookBuySection, EBOOK_AUTHOR, EBOOK_COVER_HEIGHT, EBOOK_COVER_SRC, EBOOK_COVER_WIDTH, EBOOK_DOWNLOAD_PATH, EBOOK_DOWNLOAD_SLUG, EBOOK_OG_IMAGE, EBOOK_PAGE_DESCRIPTION, EBOOK_PAGE_PATH, EBOOK_PAGE_TITLE, EBOOK_PAYMENT_URL, EBOOK_PDF_HREF, EBOOK_PDF_NAME, EBOOK_PREVIEWS, EBOOK_PRICE_LABEL, EBOOK_SOURCE_PDF, EBOOK_TITLE } from './lib/ebook.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -2082,6 +2083,162 @@ for (const page of staticPages) {
     addToSitemap(meta.path, meta.path === '/' ? '1.0' : meta.priority || '0.5');
     pageIndex.push({ path: meta.path, title: meta.h1 || meta.title, group: 'Site' });
   }
+}
+
+
+/* --- ebook product page -------------------------------------------------- */
+
+{
+  const path = EBOOK_PAGE_PATH;
+  const description = EBOOK_PAGE_DESCRIPTION;
+  const meta = {
+    path,
+    title: EBOOK_PAGE_TITLE,
+    description,
+    ogTitle: EBOOK_PAGE_TITLE,
+    ogDescription: description,
+    ogImage: `${SITE_URL}${EBOOK_OG_IMAGE}`,
+    ogImageAlt: `Cover of ${EBOOK_TITLE}, a learn to ice skate guide by ${EBOOK_AUTHOR}`,
+    ogImageWidth: 1200,
+    ogImageHeight: 630,
+    h1: 'Learn to Ice Skate Guide for Beginners',
+    lede: 'A 12-page ice skating for beginners PDF you can take to the rink. Written by Liora F. for first-timers, parents, and anyone who wants a calm first session.',
+    layout: 'wide',
+    nav: '',
+    trail: [{ label: 'Learn to Ice Skate Guide' }],
+  };
+
+  const toc = [
+    'What to wear and bring',
+    'How rental skates should fit',
+    'Your first 10 steps on the ice',
+    'How to fall and get up safely',
+    'Teaching kids and using skating aids',
+    'Public skating etiquette',
+    'A printable packing checklist',
+    'A "My First Skate" certificate for kids',
+  ];
+
+  const faqs = [
+    {
+      q: 'What is in this learn to ice skate guide?',
+      a: 'The 12-page PDF walks you from the parking lot to your first glide. It covers what to wear, how rental skates should fit, the first 10 steps on the ice, how to fall and get up, teaching kids, public-session etiquette, a printable packing list, and a first-skate certificate.',
+    },
+    {
+      q: 'Is this ice skating for beginners PDF good for kids and parents?',
+      a: 'Yes. It is written for first-timers and families. Parents get practical advice on clothing, rental fit, skating aids, and how to keep a first session short and encouraging. Kids get a printable "My First Skate" certificate.',
+    },
+    {
+      q: 'How do I get the how to ice skate ebook after I pay?',
+      a: 'You pay securely through Stripe. When checkout is finished, you are taken to a private download page for the PDF, and Stripe emails a receipt to the address you use at checkout.',
+    },
+    {
+      q: 'How long is the guide, and what format is it?',
+      a: 'It is a 12-page PDF. You can read it on your phone or computer and print the checklist and certificate if you want paper copies at the rink.',
+    },
+    {
+      q: 'Who is the author?',
+      a: 'The guide is by Liora F. and is published by IceSkatingNearYou.com, the independent directory of public ice rinks across the United States.',
+    },
+    {
+      q: 'Do I need my own skates?',
+      a: 'No. Most public rinks rent skates, and the guide explains how a rental should fit and how to lace it before you step on the ice.',
+    },
+  ];
+
+  const previews = EBOOK_PREVIEWS.map((img) => `    <figure>
+      <img src="${img.src}" alt="${attr(img.alt)}" width="${img.width}" height="${img.height}" loading="lazy" decoding="async">
+      <figcaption>${esc(img.caption)}</figcaption>
+    </figure>`).join('\n');
+
+  const body = `<div class="ebook-buy">
+  <img src="${EBOOK_COVER_SRC}" alt="Cover of ${attr(EBOOK_TITLE)}" width="${EBOOK_COVER_WIDTH}" height="${EBOOK_COVER_HEIGHT}" decoding="async">
+  <div>
+    <p class="eyebrow">Digital download</p>
+    <h2>${esc(EBOOK_TITLE)}</h2>
+    <p class="ebook-cta-byline">By ${esc(EBOOK_AUTHOR)} <span aria-hidden="true">&middot;</span> 12-page PDF <span aria-hidden="true">&middot;</span> <span class="ebook-buy-price">${esc(EBOOK_PRICE_LABEL)}</span></p>
+    <p>Pay once, download instantly, and bring the guide with you. After checkout you land on a private page with the PDF, and you get a receipt by email.</p>
+    <p><a class="btn btn-primary" href="${attr(EBOOK_PAYMENT_URL)}" rel="noopener noreferrer">Buy the guide</a></p>
+  </div>
+</div>
+
+<div class="prose">
+  <h2>A practical first-timer guide, not a coaching manual</h2>
+  <p>Most people do not need a figure-skating syllabus for their first public session. They need to know what to wear, whether the rental skates are too loose, how to stand up without panic, and how to enjoy a short first loop around the ice. This learn to ice skate guide is a 12-page ebook written for that first visit.</p>
+  <p>You can read it the night before, then keep the ice skating for beginners PDF on your phone in the lobby. The how to ice skate ebook also includes a packing checklist and a certificate kids can fill in after they skate.</p>
+
+  <h2>What's inside</h2>
+  <p>The guide is short on purpose, so you can finish it before you leave the house:</p>
+  <ol class="ebook-toc">
+${toc.map((item) => `    <li>${esc(item)}</li>`).join('\n')}
+  </ol>
+
+  <h2>Look inside the PDF</h2>
+  <p>These preview pages show the cover, the contents, and the first-steps section. The full ebook also includes falling and getting up, teaching kids, etiquette, the checklist, and the certificate.</p>
+</div>
+<div class="ebook-previews">
+${previews}
+</div>
+
+<div class="prose">
+  <h2>Who it's for</h2>
+  <p><strong>First-timers.</strong> If you have never been on ice, or it has been years, the guide covers clothing, rental fit, a simple stance, and the first 10 steps, including a snowplow stop. It also tells you what to skip on visit one, so you are not trying to skate backward before you can glide.</p>
+  <p><strong>Parents and families.</strong> If you are taking children, you will find advice on layers, breaks, skating aids, and how to keep the first session short and kind. The certificate at the back is a small souvenir of that first skate.</p>
+
+  <h2>About the author</h2>
+  <p>${esc(EBOOK_TITLE)} is written by ${esc(EBOOK_AUTHOR)} and published by IceSkatingNearYou.com. The site is an independent directory of public ice rinks across the United States, with hours, ratings, and directions for rinks in every state.</p>
+
+  <h2>Related skating guides</h2>
+  <p>The ebook is the printable companion to our free beginner articles. Start with these if you want more detail on one topic:</p>
+  <ul>
+    <li><a href="/blog/how-to-ice-skate-for-beginners/">How to ice skate for the first time</a></li>
+    <li><a href="/blog/what-to-wear-ice-skating/">What to wear ice skating</a></li>
+    <li><a href="/blog/how-should-ice-skates-fit/">How ice skates should fit</a></li>
+    <li><a href="/blog/ice-skating-with-kids/">Ice skating with kids</a></li>
+    <li><a href="/blog/how-to-stop-on-ice-skates/">How to stop on ice skates</a></li>
+    <li><a href="/blog/public-skating-sessions-explained/">Public skating sessions explained</a></li>
+  </ul>
+  <p>Ready to pick a rink? <a href="/search/">Search ice rinks near you</a>, or <a href="/states/">browse the directory by state</a>.</p>
+
+  ${faqBlock(faqs)}
+</div>`;
+
+  const bookId = SITE_URL + path;
+  const jsonld = [
+    {
+      '@type': 'WebPage',
+      name: meta.title,
+      description: meta.description,
+      url: bookId,
+    },
+    {
+      '@type': ['Book', 'Product'],
+      '@id': `${bookId}#product`,
+      name: EBOOK_TITLE,
+      description: meta.description,
+      image: `${SITE_URL}${EBOOK_PREVIEWS[0].src}`,
+      url: bookId,
+      author: { '@type': 'Person', 'name': EBOOK_AUTHOR },
+      publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/assets/img/icon-512.png` },
+      brand: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      bookFormat: 'https://schema.org/EBook',
+      inLanguage: 'en',
+      numberOfPages: 12,
+      offers: {
+        '@type': 'Offer',
+        url: bookId,
+        priceCurrency: 'USD',
+        price: '9.99',
+        availability: 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition',
+        seller: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      },
+    },
+    faqJsonLd(faqs),
+  ];
+  writePage(path, render(meta, body, { jsonld }));
+  addToSitemap(path, '0.8');
+  pageIndex.push({ path, title: meta.h1, group: 'Guides' });
 }
 
 /* --- photo credits (generated from the hosted Pexels catalog) ------------ */
