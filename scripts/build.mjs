@@ -37,6 +37,7 @@ import { METRO_RADIUS_MILES } from './lib/metros.mjs';
 import { buildTopicPages } from './lib/topics.mjs';
 import { featuredImageForBlogPost, imageForListing, isOwnHostedPhoto, loadLifestylePhotos } from './lib/lifestyle.mjs';
 import { viatorBookSection, viatorPlaceFromText } from './lib/viator.mjs';
+import { ebookBuySection, EBOOK_DOWNLOAD_PATH, EBOOK_DOWNLOAD_SLUG, EBOOK_PDF_HREF, EBOOK_PDF_NAME, EBOOK_SOURCE_PDF, EBOOK_TITLE } from './lib/ebook.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -1087,6 +1088,7 @@ ${toc}
 ${injectArticleAds(html)}
 ${faqBlock(faqItems)}
 ${bookVisitSection({ text: `${meta.title} ${meta.h1 || ''} ${meta.excerpt || ''} ${stripTags(post.body)}` })}
+${ebookBuySection({ esc })}
 ${related.length ? `<aside class="related"><h2>Keep reading</h2>${guideLinks(related)}</aside>` : ''}`;
   const jsonld = [
     {
@@ -1373,6 +1375,7 @@ for (const stateName of stateNames) {
 <div class="map-view" data-view="map" hidden>${mapEmbed(items, { lazy: true })}</div>
 ${renderAdSlot('display')}
 ${bookVisitSection({ state: stateName })}
+${ebookBuySection({ esc })}
 
 <section class="hub-block" aria-labelledby="by-city">
   <h2 id="by-city">Ice rinks by city in ${esc(stateName)}</h2>
@@ -1486,6 +1489,7 @@ ${listSection(items, { peers: byState.get(stateName), stateName, headingTag: 'h2
 <p class="crumb-links"><a href="${statePath(stateName)}">All ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> <span aria-hidden="true">&middot;</span> <a href="${mapStatePath(stateName)}">Map of ${esc(stateName)} rinks</a></p>
 ${renderAdSlot('display')}
 ${bookVisitSection({ city: cityName, state: stateName })}
+${ebookBuySection({ esc })}
 ${nearbyOther.length ? `<h2>More rinks within driving distance</h2>
 <div class="card-grid">
 ${nearbyOther.map((x) => renderCard(x.l, { miles: x.miles })).join('\n')}
@@ -2012,6 +2016,7 @@ const tokens = {
     ? `<div class="card-row" data-near-list>\n${topRated.map((l) => renderCard(l)).join('\n')}\n</div>`
     : '<div class="card-row" data-near-list></div>',
   '{{TOPIC_HOME}}': topics.homeHtml || '<p>Metro hubs appear here once listings are published.</p>',
+  '{{EBOOK_CTA}}': `<section class="section"><div class="wrap">${ebookBuySection({ esc })}</div></section>`,
   '{{HUB_LINKS}}': homeHubLinks(),
   '{{FIND_CHIPS}}': findCounts.some((x) => x.n)
     ? `<div class="chip-row chip-row-lg">${findCounts.filter((x) => x.n).map(({ c, n }) => `<a class="chip" href="${findPath(c)}">${esc(c.name)} <span>${n}</span></a>`).join('')}</div>`
@@ -2173,7 +2178,55 @@ ${sitemap.map((e) => `  <url><loc>${SITE_URL}${e.path}</loc><lastmod>${e.lastmod
 </urlset>
 `
 );
-writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+{
+  const downloadDir = join(DIST, 'download', EBOOK_DOWNLOAD_SLUG);
+  mkdirSync(downloadDir, { recursive: true });
+  cpSync(join(ROOT, EBOOK_SOURCE_PDF), join(downloadDir, EBOOK_PDF_NAME));
+  const thankYou = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download your guide</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="${SITE_URL}${EBOOK_DOWNLOAD_PATH}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/assets/css/style.css?v=${ASSET_VERSION}">
+</head>
+<body class="page ebook-thanks">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Ice Skating Near You home">
+      <img src="/assets/img/logo-mark.svg" alt="Ice Skating Near You" width="44" height="44">
+      <span class="brand-text"><b>Ice Skating</b><span>Near You</span></span>
+    </a>
+  </div>
+</header>
+<main id="main">
+  <div class="section">
+    <div class="wrap-narrow">
+      <section class="ebook-thanks-card">
+        <h1>Thank you for your purchase</h1>
+        <p>Your copy of <cite>${esc(EBOOK_TITLE)}</cite> by Liora F. is ready to download. A receipt was also sent to the email you used at checkout.</p>
+        <p><a class="btn btn-primary" href="${EBOOK_PDF_HREF}" download="${EBOOK_PDF_NAME}">Download the PDF</a></p>
+        <p class="ebook-thanks-note">Save the file to your phone or computer so you can open it at the rink. If you have trouble with the download, email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> and we will help.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-legal">&copy; ${YEAR} IceSkatingNearYou.com.</p>
+  </div>
+</footer>
+</body>
+</html>
+`;
+  writePage(EBOOK_DOWNLOAD_PATH, thankYou);
+}
+
+writeFileSync(join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /download/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 writeFileSync(join(DIST, 'ads.txt'), 'google.com, pub-9332749804326149, DIRECT, f08c47fec0942fa0\n');
 writeFileSync(
   join(DIST, 'site.webmanifest'),

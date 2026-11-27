@@ -394,6 +394,61 @@ for (const pagePath of blogPostPaths) {
   }
 }
 
+/* Ebook buy CTAs on the homepage, state, city, and blog pages. */
+{
+  const {
+    EBOOK_PAYMENT_URL,
+    EBOOK_PRICE_LABEL,
+    EBOOK_TITLE,
+    EBOOK_DOWNLOAD_PATH,
+    EBOOK_DOWNLOAD_SLUG,
+    EBOOK_PDF_HREF,
+  } = await import('./lib/ebook.mjs');
+  const samples = ['/', '/states/new-york/', '/new-york/new-york/', '/blog/how-to-ice-skate-for-beginners/'];
+  for (const path of samples) {
+    const file = path === '/' ? join(DIST, 'index.html') : join(DIST, path.replace(/^\//, ''), 'index.html');
+    if (!existsSync(file)) {
+      errors.push(`${path}: expected generated page for ebook CTA check is missing`);
+      continue;
+    }
+    const html = readFileSync(file, 'utf8');
+    const block = (html.match(/<section class="ebook-cta"[\s\S]*?<\/section>/) || [])[0] || '';
+    if (!block) errors.push(`${path}: missing ebook buy CTA section`);
+    if (!block.includes(EBOOK_TITLE.replace(/&/g, '&amp;')) && !block.includes(EBOOK_TITLE)) {
+      errors.push(`${path}: ebook CTA is missing the guide title`);
+    }
+    if (!block.includes(EBOOK_PRICE_LABEL)) errors.push(`${path}: ebook CTA is missing ${EBOOK_PRICE_LABEL}`);
+    const href = (block.match(/href="([^"]+)"/) || [])[1] || '';
+    if (href !== EBOOK_PAYMENT_URL) errors.push(`${path}: ebook CTA link is ${href || '(none)'}, expected ${EBOOK_PAYMENT_URL}`);
+    if (!/rel="noopener noreferrer"/.test(block)) errors.push(`${path}: ebook CTA missing rel="noopener noreferrer"`);
+    if (html.includes(EBOOK_DOWNLOAD_SLUG) || html.includes(EBOOK_DOWNLOAD_PATH)) {
+      errors.push(`${path}: public page leaked the unguessable download path`);
+    }
+  }
+
+  const thanksFile = join(DIST, EBOOK_DOWNLOAD_PATH.replace(/^\//, ''), 'index.html');
+  const pdfFile = join(DIST, EBOOK_PDF_HREF.replace(/^\//, ''));
+  if (!existsSync(thanksFile)) errors.push(`${EBOOK_DOWNLOAD_PATH}: thank-you page is missing`);
+  else {
+    const html = readFileSync(thanksFile, 'utf8');
+    if (!/<meta name="robots" content="noindex/.test(html)) errors.push(`${EBOOK_DOWNLOAD_PATH}: thank-you page is not noindex`);
+    if (html.includes('googletagmanager.com') || html.includes('gtag/js') || html.includes('adsbygoogle.js')) {
+      errors.push(`${EBOOK_DOWNLOAD_PATH}: thank-you page should not load analytics or ads`);
+    }
+    if (!html.includes(EBOOK_PDF_HREF) && !html.includes(EBOOK_PDF_HREF.replace(/&/g, '&amp;'))) {
+      errors.push(`${EBOOK_DOWNLOAD_PATH}: thank-you page is missing the PDF download link`);
+    }
+    const h1s = (html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '').match(/<h1[\s>]/g) || []).length;
+    if (h1s !== 1) errors.push(`${EBOOK_DOWNLOAD_PATH}: thank-you page has ${h1s} <h1> elements`);
+  }
+  if (!existsSync(pdfFile)) errors.push(`${EBOOK_PDF_HREF}: PDF is missing from the unguessable path`);
+  if (sitemapUrls.some((url) => url.includes(EBOOK_DOWNLOAD_SLUG) || url.includes('/download/'))) {
+    errors.push('sitemap.xml includes the ebook download path');
+  }
+  const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
+  if (!robots.includes('Disallow: /download/')) errors.push('robots.txt does not disallow /download/');
+}
+
 console.log(`Checked ${htmlFiles.length} HTML files, ${linkCount} internal links, ${sitemapUrls.length} sitemap URLs.`);
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):`);

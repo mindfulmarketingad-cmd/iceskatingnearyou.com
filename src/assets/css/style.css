@@ -496,3 +496,20 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 .viator-book .btn { margin: 0; }
 .viator-book-disclosure { margin: 12px 0 0; font-size: .82rem; color: var(--muted); }
 .prose .viator-book { margin: 2em 0; }
+
+.ebook-cta { display: grid; grid-template-columns: 120px 1fr; gap: 20px 24px; align-items: center; background: var(--ice-50); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin: 32px 0; }
+.ebook-cta img { width: 120px; height: auto; border-radius: 6px; box-shadow: var(--shadow-sm); background: #fff; }
+.ebook-cta h2 { margin: 0 0 6px; font-size: clamp(1.2rem, 2vw, 1.55rem); }
+.ebook-cta p { margin: 0 0 10px; }
+.ebook-cta .ebook-cta-byline { color: var(--ink-2); margin-bottom: 8px; }
+.ebook-cta .ebook-cta-price { font-weight: 700; color: var(--navy); }
+.ebook-cta .btn { margin: 4px 0 0; }
+.prose .ebook-cta { margin: 2em 0; }
+.ebook-thanks-card { background: var(--ice-50); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 28px 24px; }
+.ebook-thanks-card h1 { margin-top: 0; }
+.ebook-thanks-note { color: var(--ink-2); font-size: .95rem; margin-top: 16px; margin-bottom: 0; }
+@media (max-width: 560px) {
+  .ebook-cta { grid-template-columns: 1fr; justify-items: start; }
+  .ebook-cta img { width: 110px; }
+}
+
