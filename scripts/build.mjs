@@ -60,18 +60,20 @@ const NOW = new Date();
 const BUILD_DATE = NOW.toISOString().slice(0, 10);
 const YEAR = NOW.getUTCFullYear();
 
-/* AdSense. The loader script goes on every page. Manual units render only
-   once their slot IDs are filled in here (create them under Ads > By ad unit
-   in AdSense); until then they output nothing, rather than an empty box.
+/* AdSense. The loader script goes on every page (base template). Manual
+   responsive display units, created under Ads > By ad unit in AdSense:
+     square     2166815448
+     vertical   5763666715
+     horizontal 8358040461
    Each unit sits in a container with a reserved min-height (see .ad-slot in
-   style.css) so a late fill never pushes content down. */
+   style.css) so a late fill never pushes content down, and carries a small
+   "Advertisement" label. At most 4 manual units per page. */
 const AD_CLIENT = 'ca-pub-9332749804326149';
 const AD_SLOTS = {
-  display: process.env.ADSENSE_SLOT_DISPLAY || '',
-  inFeed: process.env.ADSENSE_SLOT_INFEED || '',
-  inArticle: process.env.ADSENSE_SLOT_INARTICLE || '',
+  square: '2166815448',
+  vertical: '5763666715',
+  horizontal: '8358040461',
 };
-const AD_INFEED_LAYOUT_KEY = process.env.ADSENSE_INFEED_LAYOUT_KEY || '';
 
 /* Listing photos from Google are signed lh3.googleusercontent.com URLs.
    They expire, and hotlinking them is not a licensed photo source. The
@@ -405,36 +407,77 @@ function photoCaption(l) {
 
 /* -------------------------------------------------------------------- ads */
 
-function renderAdSlot(type) {
-  const slot = AD_SLOTS[type];
+/** Reusable manual AdSense display unit.
+ *  format: 'square' | 'vertical' | 'horizontal' (all responsive display).
+ *  position: optional label used for placement styling, e.g. 'top', 'in-list',
+ *  'bottom', 'article-top', 'article-mid', 'article-end', 'home'. */
+function renderAdSlot(format = 'square', position = '') {
+  const slot = AD_SLOTS[format];
   if (!slot) return '';
-  const format =
-    type === 'inFeed' && AD_INFEED_LAYOUT_KEY
-      ? `data-ad-format="fluid" data-ad-layout-key="${attr(AD_INFEED_LAYOUT_KEY)}"`
-      : type === 'inArticle'
-        ? 'data-ad-format="fluid" data-ad-layout="in-article"'
-        : 'data-ad-format="auto" data-full-width-responsive="true"';
-  return `<div class="ad-slot ad-slot-${type}" aria-label="Advertisement">
-  <span class="ad-label">Advertisement</span>
-  <ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CLIENT}" data-ad-slot="${attr(slot)}" ${format}></ins>
+  return `<div class="ad-slot ad-slot-${format}${position ? ` ad-pos-${position}` : ''}">
+  <span class="ad-label" aria-hidden="true">Advertisement</span>
+  <ins class="adsbygoogle" style="display:block" data-ad-client="${AD_CLIENT}" data-ad-slot="${attr(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>
   <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>`;
 }
 
-/* After the opening paragraph, and again before the middle H2 of a long
-   article: natural breaks where the reader has already committed. */
+/* Blog posts: a square after the first paragraph, one at the block boundary
+   closest to the middle of the article, and one at the end of the article
+   (before the FAQ). Ads only go between top-level blocks, never inside a
+   list, table or paragraph. */
 function injectArticleAds(bodyHtml) {
-  const ad = renderAdSlot('inArticle');
-  if (!ad) return bodyHtml;
-  let out = bodyHtml;
-  const h2s = [...out.matchAll(/<h2[\s>]/g)].map((m) => m.index);
-  if (h2s.length >= 4) {
-    const mid = h2s[Math.floor(h2s.length / 2)];
-    out = out.slice(0, mid) + ad + '\n' + out.slice(mid);
+  const blocks = [];
+  let depth = 0;
+  const tagRe = /<(\/?)(div|section|aside|ul|ol|table|figure|blockquote)\b[^>]*>/g;
+  // Collect end offsets of top-level blocks (depth 0) only.
+  const events = [];
+  for (const m of bodyHtml.matchAll(tagRe)) events.push({ i: m.index, end: m.index + m[0].length, close: m[1] === '/' });
+  for (const m of bodyHtml.matchAll(/<\/(p|h2|h3|h4|pre)>/g)) events.push({ i: m.index, end: m.index + m[0].length, close: true, leaf: true });
+  events.sort((x, y) => x.i - y.i);
+  for (const e of events) {
+    if (e.leaf) {
+      if (depth === 0) blocks.push(e.end);
+      continue;
+    }
+    if (e.close) {
+      depth = Math.max(0, depth - 1);
+      if (depth === 0) blocks.push(e.end);
+    } else depth++;
   }
-  const firstP = out.indexOf('</p>');
-  if (firstP !== -1) out = out.slice(0, firstP + 4) + '\n' + ad + out.slice(firstP + 4);
+  blocks.sort((x, y) => x - y);
+  if (!blocks.length) return bodyHtml;
+
+  const textLen = (from, to) => stripTags(bodyHtml.slice(from, to)).replace(/\s+/g, ' ').trim().length;
+  const total = textLen(0, bodyHtml.length);
+  const first = blocks[0];
+  let mid = -1;
+  let best = Infinity;
+  for (const b of blocks.slice(1, -1)) {
+    const d = Math.abs(textLen(0, b) - total / 2);
+    if (d < best) { best = d; mid = b; }
+  }
+  // Keep the middle ad away from the first-paragraph ad on short posts.
+  if (mid !== -1 && (textLen(first, mid) < 1200 || mid === first)) mid = -1;
+
+  let out = bodyHtml + '\n' + renderAdSlot('square', 'article-end');
+  if (mid !== -1) out = out.slice(0, mid) + '\n' + renderAdSlot('square', 'article-mid') + '\n' + out.slice(mid);
+  out = out.slice(0, first) + '\n' + renderAdSlot('square', 'article-top') + '\n' + out.slice(first);
   return out;
+}
+
+/* Bottom-of-content square for listing pages: directly before the FAQ when
+   the page has one, otherwise at the end of the page content (before the
+   featured-rinks block and footer). */
+const FAQ_OPEN = '<section class="faq"';
+function withBottomAd(body) {
+  const ad = renderAdSlot('square', 'bottom');
+  const at = body.indexOf(FAQ_OPEN);
+  if (at === -1) return `${body}\n${ad}`;
+  let start = at;
+  const wrapOpen = '<div class="prose">';
+  const before = body.slice(0, at);
+  if (before.trimEnd().endsWith(wrapOpen)) start = before.lastIndexOf(wrapOpen);
+  return `${body.slice(0, start)}${ad}\n${body.slice(start)}`;
 }
 
 /* ---------------------------------------------------- listing summaries */
@@ -638,7 +681,8 @@ function renderCompactEntry(l, position) {
 </li>`;
 }
 
-/** Ranked list with in-feed ads after #3, #8 and then every 10 entries.
+/** Ranked list with in-list horizontal ads after the 5th and 10th entries
+ *  (at most 2 in the list, and never after the last entry).
  *  Long lists keep full cards (and images) for the top slice only. The rest
  *  are compact links so a state page does not ship hundreds of images. */
 function entryList(items, opts) {
@@ -647,8 +691,8 @@ function entryList(items, opts) {
   items.forEach((l, i) => {
     parts.push(i < richLimit ? renderEntry(l, i + 1, opts) : renderCompactEntry(l, i + 1));
     const n = i + 1;
-    if (n < items.length && n <= richLimit && (n === 3 || n === 8 || (n > 8 && (n - 8) % 10 === 0))) {
-      const ad = renderAdSlot('inFeed');
+    if (n < items.length && (n === 5 || n === 10)) {
+      const ad = renderAdSlot('horizontal', 'in-list');
       if (ad) parts.push(`<li class="entry-ad">${ad}</li>`);
     }
   });
@@ -926,8 +970,16 @@ function layoutContent(meta, body) {
     ${heading}
   </div>
 </div>`;
+  // Listing pages: a square directly under the page intro (H1 + lede), above
+  // the filter chips, list tools and first listings.
+  const introAd = meta.adAfterIntro
+    ? `<div class="ad-band"><div class="${headWrap}">
+${renderAdSlot('square', 'top')}
+</div></div>
+`
+    : '';
   return `${head}
-<div class="section">
+${introAd}<div class="section">
   <div class="${layout === 'wide' ? 'wrap' : 'wrap-narrow prose'}">
 ${body}
   </div>
@@ -1229,6 +1281,7 @@ const topics = buildTopicPages({
   closesLate, openOnWeekend, isClosed,
   DATA_DATE, DATA_DATE_LABEL, YEAR, SITE_URL,
   listToolScripts,
+  withBottomAd,
 });
 
 /* Internal linking hubs. Each block stays short so a page does not turn
@@ -1338,6 +1391,7 @@ for (const stateName of stateNames) {
     layout: 'wide',
     nav: 'states',
     featuredState: stateName,
+    adAfterIntro: true,
     trail: [{ label: 'States', href: '/states/' }, { label: stateName }],
   };
 
@@ -1374,7 +1428,6 @@ for (const stateName of stateNames) {
   <p class="empty-state" data-empty hidden><strong>No rinks match.</strong> Try a different search or <button type="button" class="btn-link" data-reset>reset the filters</button>.</p>
 </div>
 <div class="map-view" data-view="map" hidden>${mapEmbed(items, { lazy: true })}</div>
-${renderAdSlot('display')}
 ${bookVisitSection({ state: stateName })}
 ${ebookBuySection({ esc })}
 
@@ -1416,7 +1469,7 @@ ${neighbors.map((st) => `    <li><a href="${statePath(st)}"><span>${esc(st)}</sp
     itemListJsonLd(items),
     faqJsonLd(faqItems),
   ];
-  writePage(path, render(meta, body, { jsonld, scripts: listToolScripts() }));
+  writePage(path, render(meta, withBottomAd(body), { jsonld, scripts: listToolScripts() }));
   addToSitemap(path, '0.9', DATA_DATE);
   pageIndex.push({ path, title: `Ice skating in ${stateName}`, group: 'States' });
 
@@ -1468,6 +1521,7 @@ for (const [key, items] of byCity) {
       : `The ice rink we list in ${esc(cityName)}, with hours, contact details and directions, plus the closest rinks in nearby towns.`,
     noindex: n < 2,
     layout: 'wide',
+    adAfterIntro: true,
     nav: 'states',
     featuredState: stateName,
     trail: [{ label: 'States', href: '/states/' }, { label: stateName, href: statePath(stateName) }, { label: cityName }],
@@ -1488,7 +1542,6 @@ for (const [key, items] of byCity) {
 ${cityTopics.length ? `<nav class="chip-row" aria-label="More ${attr(cityName)} pages">${cityTopics.map((l) => `<a class="chip" href="${l.href}">${esc(l.label)}</a>`).join('')}</nav>` : ''}
 ${listSection(items, { peers: byState.get(stateName), stateName, headingTag: 'h2', showCity: false })}
 <p class="crumb-links"><a href="${statePath(stateName)}">All ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> <span aria-hidden="true">&middot;</span> <a href="${mapStatePath(stateName)}">Map of ${esc(stateName)} rinks</a></p>
-${renderAdSlot('display')}
 ${bookVisitSection({ city: cityName, state: stateName })}
 ${ebookBuySection({ esc })}
 ${nearbyOther.length ? `<h2>More rinks within driving distance</h2>
@@ -1509,7 +1562,7 @@ ${near.map((c) => `  <li><a href="${cityPath(stateName, c.city)}">${esc(c.city)}
     itemListJsonLd(items),
     faqJsonLd(cityFaq),
   ];
-  writePage(path, render(meta, body, { jsonld, scripts: listToolScripts() }));
+  writePage(path, render(meta, withBottomAd(body), { jsonld, scripts: listToolScripts() }));
   // One-rink city pages duplicate that rink's listing. Keep them for people
   // following a link, but keep them out of the index and the sitemap.
   if (n >= 2) addToSitemap(path, '0.7', DATA_DATE);
@@ -1777,13 +1830,14 @@ for (const l of listings) {
       ${listingImage(l, { size: 'hero', className: 'detail-hero-img', eager: true })}
       ${photoCaption(l)}
     </figure>
+    ${renderAdSlot('square', 'top')}
     ${l.status === 'CLOSED_TEMPORARILY' ? `<div class="notice"><p><strong>Temporarily closed.</strong> Google currently marks ${esc(l.name)} as temporarily closed. Seasonal rinks often show this between seasons. Check with the rink before you go.</p></div>` : ''}
     <p class="entry-rating">${ratingHtml(l)}${l.reviews ? ` <span class="entry-reviews">${num(l.reviews)} Google ${plural(l.reviews, 'review', 'reviews')}</span>` : ''}</p>
     ${chipsHtml(l, l.state)}
     ${rinkDetailsHtml(l)}
     <h2>About ${esc(l.name)}</h2>
     <div class="prose">${summaryHtml(l, peers)}</div>
-    ${renderAdSlot('display')}
+    ${renderAdSlot('square', 'mid')}
     <h2>Hours of operation</h2>
     ${hoursTable}
     <p class="data-note">Hours from the rink's Google listing as of ${DATA_DATE_LABEL}. Public skate sessions, hockey and lessons share the ice, so confirm session times with the rink.</p>
@@ -1860,7 +1914,7 @@ ${nearby.map((x) => renderCard(x.l, { miles: x.miles })).join('\n')}
     },
     faqJsonLd(faqItems),
   ];
-  writePage(path, render(meta, body, { jsonld }));
+  writePage(path, render(meta, withBottomAd(body), { jsonld }));
   addToSitemap(path, '0.6', DATA_DATE);
 }
 
@@ -1884,6 +1938,7 @@ for (const { c: cat, n } of findCounts) {
     h1: `${cat.name} Near Me`,
     lede: esc(cat.intro),
     layout: 'wide',
+    adAfterIntro: true,
     nav: 'find',
     trail: [{ label: 'Find', href: '/find/' }, { label: cat.name }],
   };
@@ -1900,11 +1955,10 @@ ${topics.outdoorReport.added.filter((item) => item.kind === 'city').map((item) =
 ${states.map(({ s, n: k }) => `  <li><a href="${findStatePath(cat, s)}">${esc(s)}</a> <span>${k}</span></li>`).join('\n')}
 </ul>
 ${outdoorHubBlock}
-${renderAdSlot('display')}
 <h2>Top ${top.length} nationwide</h2>
 ${entryList(top, { peers: items })}
 <p class="data-note">${esc(cap(cat.plural))} are tagged from each rink's own Google listing, so the list is incomplete by design: a rink that offers this without saying so in its listing will not appear. Data last updated ${DATA_DATE_LABEL}.</p>`;
-  writePage(path, render(meta, body, { jsonld: [{ '@type': 'CollectionPage', name: meta.title, description: meta.description, url: SITE_URL + path }, itemListJsonLd(top)] }));
+  writePage(path, render(meta, withBottomAd(body), { jsonld: [{ '@type': 'CollectionPage', name: meta.title, description: meta.description, url: SITE_URL + path }, itemListJsonLd(top)] }));
   addToSitemap(path, '0.6', DATA_DATE);
   pageIndex.push({ path, title: cat.name, group: 'Find by type' });
 
@@ -1922,6 +1976,7 @@ ${entryList(top, { peers: items })}
       h1: `${cat.name} in ${stateName}: ${k} Ranked`,
       lede: esc(cat.intro),
       layout: 'wide',
+      adAfterIntro: true,
       nav: 'find',
       featuredState: stateName,
       trail: [{ label: 'Find', href: '/find/' }, { label: cat.name, href: findPath(cat) }, { label: stateName }],
@@ -1936,10 +1991,9 @@ ${entryList(top, { peers: items })}
     const sBody = `${stateFilterChips(byState.get(stateName), stateName, cat.slug)}
 ${outdoorHere.length ? `<nav class="chip-row" aria-label="Outdoor hubs">${outdoorHere.map((l) => `<a class="chip" href="${l.href}">${esc(l.label)}</a>`).join('')}<a class="chip" href="/outdoor-ice-skating/">Outdoor ice skating near me</a></nav>` : ''}
 ${listSection(sItems, { peers: byState.get(stateName), stateName, headingTag: 'h2' })}
-${renderAdSlot('display')}
 <p class="crumb-links"><a href="${findPath(cat)}">${esc(cat.name)} in other states</a></p>
 <p class="data-note">Tagged from each rink's own Google listing, so this list may be incomplete. See <a href="${statePath(stateName)}">all ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> for the full picture. Data last updated ${DATA_DATE_LABEL}.</p>`;
-    writePage(sPath, render(sMeta, sBody, {
+    writePage(sPath, render(sMeta, withBottomAd(sBody), {
       jsonld: [{ '@type': 'CollectionPage', name: sMeta.title, description: sMeta.description, url: SITE_URL + sPath }, itemListJsonLd(sItems)],
       scripts: listToolScripts(),
     }));
@@ -2012,7 +2066,7 @@ const tokens = {
     : posts.slice(0, 3).map((p) => `<a href="${p.path}">${esc(p.meta.h1 || p.meta.title)}</a>`).join(' <span aria-hidden="true">&middot;</span> '),
   '{{HAS_DATA_ATTR}}': hasData ? 'true' : 'false',
   '{{FAQ}}': faqBlock(faqs, null),
-  '{{AD_DISPLAY}}': renderAdSlot('display'),
+  '{{AD_HOME}}': renderAdSlot('square', 'home'),
   '{{TOP_RATED}}': topRated.length
     ? `<div class="card-row" data-near-list>\n${topRated.map((l) => renderCard(l)).join('\n')}\n</div>`
     : '<div class="card-row" data-near-list></div>',
@@ -2443,4 +2497,4 @@ if (!hasData) console.log('  note: data/listings.json is empty. Run `npm run imp
   if (worst.n) console.log(`  photo variety: busiest repeat is ${worst.city} (${worst.unique} different photos across ${worst.n} rinks)`);
 }
 console.log('  note: Google listing photo URLs are not published. Cards use hosted Pexels photos, not hotlinked images.');
-if (!AD_SLOTS.display && !AD_SLOTS.inFeed && !AD_SLOTS.inArticle) console.log('  note: no AdSense slot IDs set; manual ad units are off (the AdSense loader is still on every page).');
+console.log(`  manual AdSense units: square ${AD_SLOTS.square}, vertical ${AD_SLOTS.vertical}, horizontal ${AD_SLOTS.horizontal}`);

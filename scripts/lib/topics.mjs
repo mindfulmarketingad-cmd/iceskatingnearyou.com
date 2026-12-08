@@ -38,6 +38,8 @@ export function buildTopicPages(ctx) {
     findStateHref, codeOf, esc, num, plural, joinNatural, fitTitle, fitDescription,
     listSection, faqBlock, faqJsonLd, itemListJsonLd, writePage, render, addToSitemap, pageIndex,
     closesLate, openOnWeekend, isClosed, DATA_DATE, DATA_DATE_LABEL, YEAR, SITE_URL,
+    listToolScripts,
+    withBottomAd,
   } = ctx;
 
   const fillers = [`Updated ${YEAR}.`, 'Free to use.', 'Plan your skate.', 'Check before you go.'];
@@ -729,6 +731,7 @@ ${plan.extraLinks.map((l) => `  <li><a href="${l.href}">${esc(l.label)}</a>${l.n
       ogTitle: plan.ogTitle || plan.h1,
       noFeatured: Boolean(plan.noFeatured),
       layout: 'wide',
+      adAfterIntro: !plan.bodyHtml,
       nav: plan.cityName ? 'states' : 'find',
       featuredState: plan.stateName || null,
       ogDescription: plan.description,
@@ -744,7 +747,7 @@ ${plan.extraLinks.map((l) => `  <li><a href="${l.href}">${esc(l.label)}</a>${l.n
       itemListJsonLd(shown),
       faqJsonLd(faq),
     ];
-    writePage(plan.path, render(meta, body, { jsonld, scripts: plan.skipListTools ? '' : ctx.listToolScripts() }));
+    writePage(plan.path, render(meta, plan.bodyHtml ? body : ctx.withBottomAd(body), { jsonld, scripts: plan.skipListTools ? '' : ctx.listToolScripts() }));
     addToSitemap(plan.path, plan.priority, DATA_DATE);
     pageIndex.push({ path: plan.path, title: plan.h1, group: 'Topics' });
     searchEntries.push({ t: 'Topic', n: plan.h1, p: plan.description, u: plan.path });

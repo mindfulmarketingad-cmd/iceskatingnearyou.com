@@ -342,13 +342,23 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 
 /* -------------------------------------------------------------------- ads
    Space is reserved before the ad loads so a late fill never pushes the
-   content below it down. */
-.ad-slot { margin: 28px auto; text-align: center; contain: layout; }
-.ad-slot-display { min-height: 280px; }
-.ad-slot-inFeed { min-height: 200px; margin: 0; }
-.ad-slot-inArticle { min-height: 250px; }
-.ad-label { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: #95a3b6; margin-bottom: 4px; }
-.ad-slot ins { min-height: inherit; }
+   content below it down. Manual units: square and vertical reserve 280px,
+   horizontal 100px (plus the small label). */
+.ad-slot { margin: 32px auto; text-align: center; contain: layout; max-width: 100%; clear: both; }
+.ad-slot-square { min-height: 300px; }
+.ad-slot-vertical { min-height: 300px; }
+.ad-slot-horizontal { min-height: 120px; }
+.ad-label { display: block; font-size: .68rem; line-height: 1.4; text-transform: uppercase; letter-spacing: .1em; color: #95a3b6; margin-bottom: 4px; }
+.ad-slot ins { display: block; min-height: calc(100% - 20px); }
+.ad-slot-square ins, .ad-slot-vertical ins { min-height: 280px; }
+.ad-slot-horizontal ins { min-height: 100px; }
+/* Band between the page intro and the content on listing pages. */
+.ad-band { padding: 8px 0 0; }
+.ad-band .ad-slot { margin: 16px auto 0; }
+.ad-band + .section { padding-top: 28px; }
+.ad-band-home { background: #fff; }
+/* In-list ads sit between ranked entries, away from the list controls. */
+.entry-ad .ad-slot { margin: 6px auto; }
 
 /* ------------------------------------------------------------ listing page */
 .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 36px; align-items: start; }
