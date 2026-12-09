@@ -292,6 +292,7 @@ export function nationalGuideBody(ctx) {
   sections.push(`<nav class="chip-row" aria-label="On this page">${jump.map(([id, label]) => `<a class="chip" href="#${id}">${label}</a>`).join('')}</nav>`);
   sections.push(p(`Outdoor ice skating near you, for the ${year} holiday season, starts with the wording on the rink's own listing. This guide links every city and metro page we can support from that wording, and it says plainly where the directory does not have enough listings for a page.`));
   sections.push(p(`Some of these rinks are seasonal holiday pop-ups. A listing that says "holiday ice," "Christmas village," or "seasonal ice" is not the same as a listing that says the ice is outdoors, and it is not a promise that the rink is open this week. Opening dates and ticket prices are not in our data. Confirm both with the rink before you travel. Hours on a rink page, when they exist, come from the Google listing and can describe the building rather than public skate.`));
+  sections.push(p(`A few December 2026 openings are not in the October import at all. <a href="/blog/holiday-ice-skating-december-2026/">Holiday ice skating near me this December</a> quotes the operator or a news report for Fields of Ice in Turlock, new rinks in Selma, Thousand Oaks, West Hollywood, Martinsville, and Chadds Ford, and the Empire State Plaza season page. That page is not a second copy of this directory.`));
   sections.push(p(`A hub page needs at least three qualifying listings. One famous rink stays on its own page. The test looks at the name and the description: outdoor ice, a skating ribbon or ice trail, a skating pond, or seasonal and holiday ice that is not described as indoor. An outdoor pool, an outdoor playground, or a shop category does not qualify.`));
 
   sections.push(`<h2 id="new-york">New York</h2>`);
@@ -453,7 +454,7 @@ export function nationalGuideFaq(year, dataDateLabel) {
     },
     {
       q: `Are these rinks open for the ${year} holidays?`,
-      a: `We do not have ${year} opening dates or closing dates. Listings that say seasonal or holiday ice are pop-ups or winter-only sheets, and the season changes every year. Hours on a rink page, if any, are from the Google listing as of ${dataDateLabel}. Confirm the date, the session, and the price with the rink.`,
+      a: `The October import does not include opening dates. The December 2026 holiday page lists a few rinks whose operator or a cited news report published dates, and it tells you to confirm before you go. Hours on a rink page, if any, are from the Google listing as of ${dataDateLabel}.`,
     },
     {
       q: 'Why is there no outdoor page for my city?',

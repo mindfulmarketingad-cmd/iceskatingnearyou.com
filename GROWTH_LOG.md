@@ -15,7 +15,7 @@ Goal: grow organic traffic until AdSense earns about $500 a month. The publisher
 4. Do not invent hours, prices, or dates. A fact needs a field in `data/listings.json` or a public page you checked, with the date written on the page. Hedge when the listing and the operator disagree.
 5. Keep ads within the existing slots in `AD_SLOTS`. Do not add more units to chase revenue. `ads.txt` must stay exactly `google.com, pub-9332749804326149, DIRECT, f08c47fec0942fa0`.
 6. `npm test` (build, then `scripts/check.mjs`). Titles must be 60 characters or fewer. Meta descriptions must be 150 to 160.
-7. Branch from production with the required `cursor/<name>-5bae` prefix. Open the PR against `claude/gifted-knuth-eswxtl` and merge it when checks pass.
+7. Branch from production with the `cursor/<name>-<suffix>` prefix required for that run. Open the PR against `claude/gifted-knuth-eswxtl` and merge it when checks pass.
 8. Append the day's entry here in the same commit as the work. Name the live URLs.
 
 ## How the site is built
@@ -45,52 +45,53 @@ Confirmed from Vercel project `iceskatingnearyou.com` (`prj_wMadVo8IpzDktbi25xoO
 
 ## Baseline
 
-Source: `uploads/gsc-2026-11-08_to_12-07.json` (page + query rows). The file has 200 rows, so this is the head of the distribution, not the whole property. Window: 2026-11-08 to 2026-12-07.
+Source: Search Console export `gsc-2026-12-09.json` for `sc-domain:iceskatingnearyou.com`. Current window 2026-11-10 to 2026-12-07 versus prior window 2026-10-13 to 2026-11-09. Page, query, and page+query tables in that file are the top 1,000 rows, not every URL. The totals below are the property totals.
 
-- 185 clicks, 3,620 impressions, 5.11% CTR across those rows.
-- Host split: www 3,547 impressions, apex 73. The apex rows are mostly old `/blog/best-*-in-<state>/` URLs that already 301 to `/states/<state>/`. Not a missing redirect.
+- Clicks 753 vs 311 (+142%). Impressions 136,824 vs 59,878 (+128%). Average position 16.5 vs 12.3. CTR about 0.55% vs 0.52%.
+- The earlier 200-row sample (185 clicks, 3,620 impressions) is retired. Do not plan from it.
 
-### Top pages
+### Top pages in the current window
 
 | Impr. | Clicks | CTR | Pos. | URL |
 | ---: | ---: | ---: | ---: | --- |
-| 615 | 2 | 0.33% | 9.2 | `/colorado/lakewood/the-rink-at-belmar/` |
-| 407 | 6 | 1.47% | 8.3 | `/california/turlock/fields-of-ice-outdoor-seasonal-ice-skating-rink/` |
-| 368 | 5 | 1.36% | 8.6 | `/states/north-carolina/` |
-| 180 | 3 | 1.67% | 9.1 | `/states/missouri/` |
-| 172 | 8 | 4.65% | 9.5 | `/new-york/hewlett/grant-park-skating-rink/` |
-| 169 | 6 | 3.55% | 8.1 | `/new-york/tuxedo-park/the-village-at-tuxedo-reserve/` |
-| 90 | 1 | 1.11% | 6.9 | `/minnesota/maple-grove/osseo-ice-arena/` |
-| 83 | 2 | 2.41% | 7.9 | `/washington/mountlake-terrace/olympic-view-arena-ova/` |
-| 82 | 1 | 1.22% | 10.1 | `/kansas/leawood/the-ice-at-park-place/` |
-| 81 | 4 | 4.94% | 5.7 | `/oregon/eugene/lane-ice-center/` |
+| 1,578 | 2 | 0.13% | 9.1 | `/colorado/lakewood/the-rink-at-belmar/` |
+| 1,574 | 7 | 0.44% | 9.1 | `/california/turlock/fields-of-ice-outdoor-seasonal-ice-skating-rink/` |
+| 1,221 | 6 | 0.49% | 10.8 | `/states/north-carolina/` |
+| 1,071 | 1 | 0.09% | 7.4 | `/blog/ice-skating-with-kids/` |
+| 1,009 | 47 | 4.66% | 7.5 | `/new-york/tuxedo-park/the-village-at-tuxedo-reserve/` |
+| 1,006 | 2 | 0.20% | 10.4 | `/kansas/leawood/the-ice-at-park-place/` |
+| 906 | 0 | 0.00% | 13.7 | `/hawaii/honolulu/ice-palace-hawaii/` |
+| 835 | 3 | 0.36% | 10.5 | `/california/city-of-atwater/the-rink-at-castle/` |
+
+Belmar was rewritten on the morning of 2026-12-09. This window ends 2026-12-07, so that rewrite is not in these numbers.
 
 ### Top queries
 
 | Impr. | Clicks | CTR | Pos. | Query |
 | ---: | ---: | ---: | ---: | --- |
-| 767 | 19 | 2.48% | 9.3 | ice skating near me (18 pages, mostly state hubs) |
-| 389 | 1 | 0.26% | 9.5 | belmar ice rink |
-| 238 | 1 | 0.42% | 8.6 | fields of ice |
-| 226 | 1 | 0.44% | 8.8 | belmar ice skating |
-| 174 | 8 | 4.60% | 9.3 | grant park ice skating |
-| 90 | 1 | 1.11% | 6.9 | osseo ice arena |
-| 85 | 2 | 2.35% | 8.6 | tuxedo reserve ice rink |
-| 83 | 3 | 3.61% | 7.5 | tuxedo ice rink |
-| 61 | 1 | 1.64% | 7.0 | ice skating rinks near me |
-| 50 | 2 | 4.00% | 9.3 | outdoor ice skating near me |
+| 2,938 | 17 | 0.58% | 9.6 | ice skating near me |
+| 693 | 1 | 0.14% | 10.6 | ice skating |
+| 678 | 3 | 0.44% | 8.7 | ice rinks near me |
+| 560 | 2 | 0.36% | 8.1 | ice rink near me |
+| 456 | 1 | 0.22% | 8.1 | ice skating rinks near me |
+| 428 | 2 | 0.47% | 9.7 | outdoor ice skating near me |
+| 403 | 4 | 0.99% | 7.6 | ice skating rink near me |
+| 234 | 1 | 0.43% | 8.7 | fields of ice |
+| 145 | 6 | 4.14% | 9.8 | grant park ice skating |
+| 32 | 2 | 6.25% | 8.7 | holiday ice skating near me |
 
-Theme totals inside this export: "near me" 1,128 impressions, hours and schedules 164, outdoor or holiday 100. Lessons, hockey, rentals, and cost are each under 15 impressions here. December demand is local and seasonal, not informational.
+"Outdoor ice skating near me" still lands on state find pages (New Jersey had the largest page+query row in the top 1,000). "Holiday ice skating near me" landed mostly on `/find/seasonal-ice-rinks/illinois/`. The national outdoor guide was not in the top pages.
 
 ### Striking distance and weak CTR
 
-Position 5 to 20 with real impressions is almost the whole property. The CTR problems, not the position-30 problems, are the click gap:
+Position 5 to 20 with real impressions is still where the clicks are. CTR on the biggest URLs is under 1%:
 
-- Belmar at position 9 with 0.33% CTR. The title was "The Rink at Belmar, Lakewood, CO: Hours & Reviews" and never said ice skating. The import also linked a summer roller page.
-- Fields of Ice at position 8.3 with 1.47% CTR, on an already descriptive outdoor-seasonal name.
-- North Carolina and Missouri state hubs rank for "ice skating near me" around position 9 with CTR under 2%. Titles already lead with "Ice Skating Near Me".
-- Herbert Wells Ice Rink, 77 impressions at position 6.2 for "herbert wells ice rink public skate hours", 1.3% CTR.
-- "outdoor ice skating near me", 50 impressions at position 9.3, landing on `/find/outdoor-ice-rinks/new-jersey/` rather than `/outdoor-ice-skating/`. The national guide had no row in this export.
+- Belmar, 1,578 impressions, 0.13% CTR, position 9.1. Rewritten the morning of 2026-12-09, after this window closed. Do not rewrite it again unless the operator page changes.
+- Fields of Ice, 1,574 impressions, 0.44% CTR, position 9.1. Updated in the later 2026-12-09 ship.
+- North Carolina, 1,221 impressions, 0.49% CTR, position 10.8, mostly "ice skating near me" and "ice rinks near me". The state description now names Charlotte, Greensboro, and Raleigh.
+- Missouri, 732 impressions, 0.55% CTR, position 18.8. Virginia, 774 impressions, 0.65% CTR, position 20.7. Same description change.
+- `/blog/ice-skating-with-kids/`, 1,071 impressions, 0.09% CTR, position 7.4. The top 1,000 page+query rows do not explain the query. Leave it until a later export shows the queries.
+- The Ice at Park Place, 1,006 impressions, 0.20% CTR, position 10.4. Ice Palace Hawaii, 906 impressions, 0 clicks, position 13.7. The Rink at Castle in Atwater, 835 impressions, 0.36% CTR, position 10.5.
 
 ## Backlog
 
@@ -101,7 +102,7 @@ Status values: `ready`, `shipped`, `blocked`. Ship from the top of each list. Re
 | ID | Status | Item |
 | --- | --- | --- |
 | S1 | shipped 2026-12-09 | Rink titles and meta descriptions now say "ice skating" when the business name does not. See `rinkPageTitle` in `scripts/build.mjs`. |
-| S2 | ready | State-hub snippets for "ice skating near me". North Carolina (368 impr., 1.36% CTR, pos. 8.6) and Missouri (180, 1.67%, 9.1) already have the head term in the title. Next lever is a description that names the biggest cities, not another title rewrite. Idaho (51) and Tennessee (40) are the same pattern, smaller. |
+| S2 | shipped 2026-12-09 | State-hub descriptions now name the cities with the most listings and say "ice rinks near you". North Carolina (1,221 impr., 0.49% CTR, pos. 10.8) is the largest hub in the new export. See `stateHubDescription` in `scripts/build.mjs`. |
 | S3 | ready | Hours queries at positions 5 to 10. Herbert Wells (77 impr., "public skate hours"), Grant Park hours (24), Butte schedule (22). Only rewrite the hours block when a primary source distinguishes public skate from building hours. Do not put "public skate hours" in a title if the only source is the Google weekly string. |
 | S4 | ready | Review-intent snippets. "elk grove ice arena reviews" is position 5.2 with 1.27% CTR (79 impr.). Brewster reviews is 48 impr. at 7.5. The rating is in the body, not the snippet. |
 | S5 | ready | `/outdoor-ice-skating/` got no rows in this export while `/find/outdoor-ice-rinks/new-jersey/` took "outdoor ice skating near me" (41 of the 50 impressions). Inspect indexation and internal links before creating a second national URL. |
@@ -112,14 +113,14 @@ Status values: `ready`, `shipped`, `blocked`. Ship from the top of each list. Re
 | ID | Status | Item |
 | --- | --- | --- |
 | U1 | shipped 2026-12-09 | `/colorado/lakewood/the-rink-at-belmar/`. Season copy, operator URL, and query title. Note stays in `scripts/lib/rink-notes.mjs`. |
-| U2 | ready | `/california/turlock/fields-of-ice-outdoor-seasonal-ice-skating-rink/`. 407 impr., 1.47% CTR, pos. 8.3. Queries: "fields of ice" (238), "turlock ice skating rink" (53), "fields of ice reviews" (25 at pos. 5.3). Confirm the current season on the rink's own site before writing dates or prices. |
+| U2 | shipped 2026-12-09 | `/california/turlock/fields-of-ice-outdoor-seasonal-ice-skating-rink/`. In the full export: 1,574 impr., 0.44% CTR, pos. 9.1. Queries include "fields of ice" (234), "turlock ice skating rink" (49), "fields of ice reviews" (27 at pos. 5.1), "ram farms ice skating" (33). Note stays in `scripts/lib/rink-notes.mjs`. |
 | U3 | ready | `/maryland/college-park/herbert-wells-ice-rink/`. 77 impr. at pos. 6.2 for public skate hours, 1.3% CTR. |
-| U4 | ready | `/states/north-carolina/`. 368 impr. for "ice skating near me" and "ice skating rinks near me". |
-| U5 | ready | `/states/missouri/`. 180 impr., same query family. |
+| U4 | ready | `/states/north-carolina/`. 1,221 impr., 0.49% CTR, pos. 10.8. S2 already changed the description. Do not rewrite the title again unless a newer export shows the new snippet failed. |
+| U5 | ready | `/states/missouri/`. 732 impr., 0.55% CTR, pos. 18.8. Same as U4: description already shipped in S2. |
 | U6 | ready | `/new-york/tuxedo-park/the-village-at-tuxedo-reserve/`. 169 impr. ("tuxedo ice rink", "tuxedo reserve ice rink"). CTR is already 3.55%. S1 changes the title. Re-check before a content rewrite. |
 | U7 | ready | `/illinois/chicago/millennium-park-ice-rink/`. 41 impr., "millennium park ice skating", pos. 11.5. |
 | U8 | ready | `/states/south-carolina/`. The old blog URL still shows 31 impr. at pos. 6.8 for "ice skating sc" and "ice skating in south carolina", and it 301s here. The state title should meet that query once Google swaps the URL. |
-| U9 | ready | `/minnesota/maple-grove/osseo-ice-arena/` (90 impr., pos. 6.9, 1.11% CTR) and `/kansas/leawood/the-ice-at-park-place/` (82, pos. 10.1). |
+| U9 | ready | `/kansas/leawood/the-ice-at-park-place/` is now 1,006 impr., 0.20% CTR, pos. 10.4. `/minnesota/maple-grove/osseo-ice-arena/` was 90 impr. in the old sample. Do Park Place first. |
 | U10 | ready | `/oregon/eugene/lane-ice-center/`. 81 impr. at pos. 5.7 and 4.94% CTR. Closest branded page to a move up. Light touch only. |
 
 ### New pages
@@ -127,10 +128,11 @@ Status values: `ready`, `shipped`, `blocked`. Ship from the top of each list. Re
 | ID | Status | Item |
 | --- | --- | --- |
 | N1 | shipped 2026-12-09 | `/blog/ice-skating-near-denver-this-winter/`. Denver has no outdoor hub, and Belmar was missing from that guide. |
-| N2 | ready | A Turlock or Central Valley seasonal page only if U2 shows Fields of Ice is one of several outdoor listings. Do not split the Fields of Ice URL while it holds 407 impressions. |
+| N2 | ready | A Turlock or Central Valley seasonal page only if a later export shows Fields of Ice is one of several outdoor listings sharing the query. Do not split the Fields of Ice URL while it holds 1,574 impressions. |
 | N3 | ready | Charlotte or Raleigh "near me" pages only if a newer export shows those metros, not the North Carolina state URL, collecting impressions. Both metros already exist under `/near/` when they clear three rinks. |
 | N4 | ready | One more December city guide after Denver, chosen from a state that has both seasonal listings and impressions (New Jersey outdoor find page is the current outdoor "near me" landing). Do not duplicate `/outdoor-ice-skating/`. |
-| N5 | ready | A public-skate-hours explainer already exists at `/blog/public-skating-sessions-explained/` and got no rows. Do not write a second generic hours guide. Put hours on the rink pages in S3 instead. |
+| N5 | ready | A public-skate-hours explainer already exists at `/blog/public-skating-sessions-explained/` and got no rows in the old sample. In the full export that URL has 642 impressions, 0.78% CTR, position 8.4. Do not write a second generic hours guide. Put hours on the rink pages in S3 instead, or rewrite this URL's snippet if a later export shows the queries. |
+| N6 | shipped 2026-12-09 | `/blog/holiday-ice-skating-december-2026/`. "Holiday ice skating near me" (32 impr., pos. 8.7) had no dedicated page. December 2026 openings that are missing from the October import are quoted from operator or news pages checked December 9, 2026. |
 
 ## Daily ships
 
@@ -143,3 +145,13 @@ Search Console window used: 2026-11-08 to 2026-12-07 (200 page + query rows).
 - New page: N1. [Ice skating near Denver this winter](https://www.iceskatingnearyou.com/blog/ice-skating-near-denver-this-winter/). Linked from the homepage hub, the Colorado state page, the Lakewood city page, the Denver metro page, the national outdoor guide, and the Belmar rink page. In the sitemap via the blog build.
 - Build: `npm test`.
 - Next up if the export is unchanged: U2 Fields of Ice, then S2 North Carolina snippet, then N4 or S5. Do not rewrite Belmar again unless the operator page changes.
+
+### 2026-12-09 (full Search Console export)
+
+Search Console window: 2026-11-10 to 2026-12-07 versus 2026-10-13 to 2026-11-09. Property totals: clicks 753 vs 311 (+142%), impressions 136,824 vs 59,878 (+128%), average position 16.5 vs 12.3, CTR about 0.55%. Page and query tables are the top 1,000 rows.
+
+- Site improvement: S2. State-hub meta descriptions now name the cities with the most listings and say "ice rinks near you", which matches "ice skating near me" (2,938 impressions, position 9.6) and "ice rinks near me" (678 impressions, position 8.7). Example: North Carolina's description is "Find ice rinks near you in North Carolina: Charlotte, Greensboro and Raleigh. 22 listings with hours, phones and addresses. Check session times first." Titles were left alone. No new ad units.
+- Updated page: U2. [Fields of Ice in Turlock](https://www.iceskatingnearyou.com/california/turlock/fields-of-ice-outdoor-seasonal-ice-skating-rink/). 1,574 impressions, 0.44% CTR, position 9.1. Title is now "Fields of Ice Turlock: Hours & Reviews". The season section quotes turlockfieldsofice.com, checked December 9, 2026: weekday hours, weekend session times, holiday hours, the two unlabeled admission pairs, season passes, and the December 24, 2026 bundle deadline. The Google "temporarily closed" banner is suppressed because that flag is the October 8 import and the operator page is written as the current season. The homepage does not print an opening or closing date. The Modesto Bee's November 17, 2026 report (planned open November 22 through January 18) is cited as a news report, not as an operator date. R.A.M. Farms is linked as a separate listing at the same address.
+- New page: N6. [Holiday ice skating near me in December 2026](https://www.iceskatingnearyou.com/blog/holiday-ice-skating-december-2026/). Fills "holiday ice skating near me" (32 impressions, position 8.7), which had been landing on the Illinois seasonal list. Quotes, with the check date: Fields of Ice; the Mid Valley Times report on Selma (November 30, 2026); Ice at The Oaks (opens December 11, 2026); the City of West Hollywood news post for the WeHo Winter Ice Rink (November 5, 2026); Empire State Plaza (already in the directory); the City of Martinsville page for Uptown Nights on Ice; and the Brandywine Museum announcement (opens December 18, 2026). Linked from the homepage hub, the outdoor guide, outdoor and seasonal find pages, the California, New York, Virginia, and Pennsylvania state pages, and the Fields of Ice rink page. In the sitemap.
+- Build: `npm test` (build, then `scripts/check.mjs`). All checks passed.
+- Next up: U9 The Ice at Park Place (1,006 impressions, 0.20% CTR, position 10.4), then The Rink at Castle in Atwater or Ice Palace Hawaii, then S5 if the outdoor guide is still absent from Search Console. Do not rewrite Belmar, Fields of Ice, or the state descriptions unless the source page changes. N4 (a New Jersey December city guide) is still open. N2 stays blocked while Fields of Ice holds the Turlock query.
