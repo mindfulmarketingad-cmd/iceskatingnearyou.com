@@ -53,6 +53,59 @@ const NOTES = {
       <p>Other ice nearby: <a href="/blog/ice-skating-near-denver-this-winter/">ice skating near Denver this winter</a>, <a href="/near/denver/">rinks within 30 miles of downtown Denver</a>, and <a href="/colorado/lakewood/">Lakewood rinks</a>.</p>
     </section>`,
   },
+
+  // Fields of Ice, Turlock, CA. Operator homepage checked 2026-12-09:
+  // https://turlockfieldsofice.com/
+  // The October 2026 import marks the listing CLOSED_TEMPORARILY and has no hours.
+  'ChIJ_d2_cQ0GkYAReJSw4manwjs': {
+    website: 'https://turlockfieldsofice.com/',
+    title: 'Fields of Ice Turlock: Hours & Reviews',
+    description: 'Fields of Ice in Turlock, CA is a 4.5-star outdoor seasonal rink at R.A.M. Farms (115 Google reviews). Operator sessions include skate rental. Confirm hours.',
+    lede: 'Outdoor seasonal ice skating at R.A.M. Farms in Turlock, California. Also searched as Turlock on Ice.',
+    suppressClosedNotice: true,
+    hoursCaution: 'The October 8, 2026 Google import has no weekly hours for this rink and still marks it temporarily closed. Use the operator schedule above. Weekend sessions are listed as weather permitting.',
+    whereFaq: 'Google and the operator homepage both list Fields of Ice at 716 N. Daubenberger Rd, Turlock, CA 95380, on the R.A.M. Farms property.',
+    hoursFaq: 'The operator homepage, checked December 9, 2026, lists weekday sessions Monday through Thursday, 12pm to 8pm, except holiday weeks (November 23 to 27, December 21 to January 1, and January 18). Weekend and holiday session start times are 10:00 AM, 11:30 AM, 1:00 PM, 2:30 PM, 4:00 PM, 5:30 PM, 7:00 PM, and 8:30 PM, weather permitting. Posted holiday hours are Thanksgiving Day 4pm to 10pm, Christmas Eve 10am to 5:30pm, Christmas Day 2pm to 10pm, and New Year\'s Day 10am to 10pm. The homepage does not print an opening or closing date.',
+    phoneFaq: 'The Google listing and the operator homepage both use (209) 668-2425.',
+    extraLinks: [
+      { href: '/blog/holiday-ice-skating-december-2026/', label: 'Holiday ice skating near me this December' },
+      { href: '/california/turlock/r-a-m-farms-inc/', label: 'R.A.M. Farms in Turlock' },
+      { href: '/states/california/', label: 'Ice skating rinks in California' },
+    ],
+    extraFaqs: [
+      {
+        q: 'Is Fields of Ice open for ice skating in December 2026?',
+        a: 'The operator homepage, checked December 9, 2026, is written as the current season: it sells a 10-session bundle through December 24, 2026 and posts Christmas and New Year hours. Google\'s October 8, 2026 import still marks the listing temporarily closed and has no hours. The Modesto Bee reported on November 17, 2026 that the rink planned to open November 22, weather permitting, and run through January 18. The operator homepage does not print those dates, so confirm the day you go.',
+      },
+      {
+        q: 'How much does Fields of Ice cost?',
+        a: 'On December 9, 2026 the operator homepage listed admission that includes skate rental: $14 for ages 3 to 12 and $16 for ages 13 and older, plus a per-session pair at $16 for ages 3 to 12 and $18 for ages 13 and older. The page does not label which pair is the weekday unlimited ticket and which is a weekend session. A regular season pass is $450 and a child season pass (ages 3 to 12) is $400. A 10-session bundle is $140 through December 24, 2026. Skate checkout needs an ID, a credit card, or a $20 bill. Prices change, so check the homepage before you go.',
+      },
+      {
+        q: 'What do Fields of Ice reviews say?',
+        a: 'Google rates Fields of Ice 4.5 out of 5 from 115 reviews as of the October 8, 2026 import. The import has no review-topic tags, so this page does not quote reviewers or summarize what they liked. Use the Google reviews link for the actual comments.',
+      },
+      {
+        q: 'Is Fields of Ice the same as R.A.M. Farms ice skating?',
+        a: 'Fields of Ice is the seasonal rink at R.A.M. Farms, 716 N. Daubenberger Rd, Turlock. R.A.M. Farms is a separate Google listing at the same address, with its own hours. Those farm hours are not the skating schedule. Use the operator schedule on this page for ice.',
+      },
+    ],
+    extraHtml: `<section class="rink-season" aria-labelledby="fields-of-ice-season">
+      <h2 id="fields-of-ice-season">Fields of Ice this season</h2>
+      <p>People searching for Fields of Ice, Turlock ice skating, Turlock on Ice, or R.A.M. Farms ice skating mean this listing: the outdoor seasonal rink at R.A.M. Farms in Turlock, California.</p>
+      <p>On December 9, 2026 the operator's <a href="https://turlockfieldsofice.com/" target="_blank" rel="nofollow noopener noreferrer">homepage</a> listed current-season sessions, holiday hours, and a 10-session bundle on sale through December 24, 2026. The October 8, 2026 Google import still marks the rink temporarily closed and has no weekly hours. This page follows the operator homepage for the schedule and keeps the Google rating.</p>
+      <h3>Sessions from the operator</h3>
+      <p>Weekdays: Monday through Thursday, 12pm to 8pm. The page calls this unlimited skating on one ticket, and it excludes holiday weeks: November 23 to 27, December 21 through January 1, and January 18.</p>
+      <p>Weekend and holiday session start times, weather permitting: 10:00 AM, 11:30 AM, 1:00 PM, 2:30 PM, 4:00 PM, 5:30 PM, 7:00 PM, and 8:30 PM.</p>
+      <p>Posted holiday hours: Thanksgiving Day 4pm to 10pm, Christmas Eve 10am to 5:30pm, Christmas Day 2pm to 10pm, New Year's Day 10am to 10pm.</p>
+      <p>The homepage does not print a season opening date or a closing date. The Modesto Bee, on November 17, 2026, reported that Fields of Ice planned to open November 22, depending on the weather, and run through January 18, at this same address. Treat that as a news report, not as a date printed on the rink's own homepage.</p>
+      <h3>Prices and reviews</h3>
+      <p>The same homepage says admission includes skate rental. It shows $14 for ages 3 to 12 and $16 for ages 13 and older, and a per-session pair of $16 for ages 3 to 12 and $18 for ages 13 and older. It does not label which pair applies to weekday skating and which applies to weekend sessions. A regular season pass is $450. A child season pass, ages 3 to 12, is $400. A bundle of 10 sessions is $140, and the page says that bundle is only available through December 24, 2026. Checking out skates requires an ID, a credit card, or a $20 bill.</p>
+      <p>Google's rating in our import is 4.5 from 115 reviews. There are no review-topic tags in the import, so this page does not describe what reviewers said. The Google reviews link is in the visit card.</p>
+      <p>R.A.M. Farms is a separate listing at the same street address. Its Google hours are the farm's hours, not this skating schedule. See <a href="/california/turlock/r-a-m-farms-inc/">R.A.M. Farms</a> if that is the listing you meant.</p>
+      <p>Other December skating: <a href="/blog/holiday-ice-skating-december-2026/">holiday ice skating near me this December</a>, <a href="/california/turlock/">Turlock rinks</a>, and <a href="/states/california/">ice skating in California</a>.</p>
+    </section>`,
+  },
 };
 
 export function noteFor(listing) {
