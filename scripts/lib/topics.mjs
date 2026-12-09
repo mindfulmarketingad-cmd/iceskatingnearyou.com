@@ -296,6 +296,7 @@ export function buildTopicPages(ctx) {
         { href: statePath(metro.state), label: `All rinks in ${metro.state}` },
         { href: '/near/', label: 'Other major cities' },
         cityKey ? { href: cityPath(...cityKey.split('|')), label: `Ice skating in ${metro.name}` } : null,
+        metro.slug === 'denver' ? { href: '/blog/ice-skating-near-denver-this-winter/', label: 'Ice skating near Denver this winter' } : null,
         holiday.length >= MIN_TOPIC ? { href: `/near/${metro.slug}/christmas-ice-skating/`, label: `Christmas skating near ${metro.name}` } : null,
       ].filter(Boolean),
       faqSeed: { what: 'ice rinks', where: metro.name },
@@ -595,6 +596,7 @@ export function buildTopicPages(ctx) {
         springfield: springfield ? { listing: springfield, miles: milesFrom('columbus', springfield) } : null,
         skateTheStation: listings.find((l) => l.name === 'Skate the Station') || null,
         jacksonvilleRink: (bySlug.get('jacksonville')?.items || [])[0] || null,
+        belmar: listings.find((l) => l.name === 'The Rink at Belmar' && l.stateCode === 'CO') || null,
       },
     }),
     faqOverride: nationalGuideFaq(YEAR, DATA_DATE_LABEL),
@@ -603,6 +605,7 @@ export function buildTopicPages(ctx) {
       { href: '/find/outdoor-ice-rinks/', label: 'Outdoor tag index' },
       { href: '/near/', label: 'Metro hubs' },
       { href: '/states/', label: 'Browse by state' },
+      { href: '/blog/ice-skating-near-denver-this-winter/', label: 'Ice skating near Denver this winter' },
     ],
     faqSeed: { what: 'outdoor ice rinks', where: 'the United States' },
   });
