@@ -371,8 +371,9 @@ export function nationalGuideBody(ctx) {
   sections.push(p(sentenceList([
     denver ? `Denver's 30-mile circle has ${denver.items.length} qualifying listing${denver.items.length === 1 ? '' : 's'}, which is not enough for an outdoor hub.` : '',
     findName(denver?.items || [], 'Parker') ? `${link(findName(denver.items, 'Parker'), esc)} in Parker is named as an ice trail. The listing has no weekly hours.` : '',
+    asides.belmar ? `${link(asides.belmar, esc)} in Lakewood is the rink people search for as Belmar ice skating. Its imported listing does not say the ice is outdoors, so it is not in this outdoor count. The operator's season page, checked December 9, 2026, says public skating runs November 20, 2026 through January 31, 2027.` : '',
     asides.howelsen ? `${link(asides.howelsen.listing, esc)} in Steamboat Springs is named as an outdoor rink. It is about ${asides.howelsen.miles} miles from downtown Denver, outside this circle, and its listing has no hours and no Google rating.` : '',
-    `Colorado still has those rink pages. It does not have a Denver outdoor guide, because one suburban ice trail is not a metro page.`,
+    `Colorado still has those rink pages. It does not have a Denver outdoor guide, because one suburban ice trail is not a metro page. The <a href="/blog/ice-skating-near-denver-this-winter/">Denver winter guide</a> is the December roundup.`,
   ])));
   sections.push(hubLinks(denver));
 

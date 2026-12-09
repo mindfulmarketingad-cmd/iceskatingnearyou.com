@@ -39,6 +39,7 @@ import { buildTopicPages } from './lib/topics.mjs';
 import { featuredImageForBlogPost, imageForListing, isOwnHostedPhoto, loadLifestylePhotos } from './lib/lifestyle.mjs';
 import { viatorBookSection, viatorPlaceFromText } from './lib/viator.mjs';
 import { ebookBuySection, EBOOK_AUTHOR, EBOOK_COVER_HEIGHT, EBOOK_COVER_SRC, EBOOK_COVER_WIDTH, EBOOK_DOWNLOAD_PATH, EBOOK_DOWNLOAD_SLUG, EBOOK_OG_IMAGE, EBOOK_PAGE_DESCRIPTION, EBOOK_PAGE_PATH, EBOOK_PAGE_TITLE, EBOOK_PAYMENT_URL, EBOOK_PDF_HREF, EBOOK_PDF_NAME, EBOOK_PREVIEWS, EBOOK_PRICE_LABEL, EBOOK_SOURCE_PDF, EBOOK_TITLE } from './lib/ebook.mjs';
+import { applyRinkNotes, noteFor } from './lib/rink-notes.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -120,6 +121,7 @@ const featuredConfig = existsSync(featuredFile) ? JSON.parse(readFileSync(featur
 const faqs = JSON.parse(readFileSync(join(SRC, 'data/faqs.json'), 'utf8'));
 const template = readFileSync(join(SRC, 'templates/base.html'), 'utf8');
 const hasData = listings.length > 0;
+applyRinkNotes(listings);
 
 /* --------------------------------------------------------------- utilities */
 
@@ -1333,6 +1335,7 @@ function homeHubLinks() {
   if (guide && !metroLinks.some((l) => l.href === guide)) {
     metroLinks.push({ href: guide, label: 'Outdoor ice skating near me' });
   }
+  metroLinks.push({ href: '/blog/ice-skating-near-denver-this-winter/', label: 'Ice skating near Denver this winter' });
   if (!stateLinks.length && !metroLinks.length) return '';
   return `<section class="section section-tint directory-hubs" aria-labelledby="directory-hubs-heading">
   <div class="wrap">
@@ -1449,6 +1452,7 @@ ${stateGuides.map((p) => `    <li><a href="${p.href}">${esc(p.label)}</a></li>`)
 <section class="hub-block prose" aria-labelledby="planning">
   <h2 id="planning">Planning an ice skating trip in ${esc(stateName)}</h2>
   <p>Most rinks split their ice between public skating, hockey, figure skating and lessons, so a rink can be open all day with only a few hours of public skate. Of the ${n} ${plural(n, 'rink', 'rinks')} we list in ${esc(stateName)}, ${withHours} publish opening hours on Google and ${sundayCount} list Sunday hours. Use those as a starting point, then check the rink's own session calendar.</p>
+  ${stateName === 'Colorado' ? '<p>December skaters around Denver should start with <a href="/blog/ice-skating-near-denver-this-winter/">ice skating near Denver this winter</a>. It uses The Rink at Belmar\'s published season dates and links the other rinks within 30 miles of downtown.</p>' : ''}
   <p>${outdoorish ? `${outdoorish} ${esc(stateName)} ${plural(outdoorish, 'listing describes itself', 'listings describe themselves')} as outdoor or seasonal. Outdoor ice depends on the weather, so check for closures on mild or rainy days.` : `None of the rinks we list in ${esc(stateName)} describe themselves as outdoor or seasonal, so plan on indoor ice. Indoor rinks stay cold, so bring layers even in summer.`} ${countOf('skate-rentals') ? `${countOf('skate-rentals')} ${plural(countOf('skate-rentals'), 'rink mentions', 'rinks mention')} skate rental in ${plural(countOf('skate-rentals'), 'its', 'their')} listing.` : 'Most public rinks rent skates, but call ahead if you need a particular size.'}</p>
   <p>Bring gloves, wear warm layers you can move in, and arrive a little early on weekends, when public sessions fill fastest. New to the ice? Read <a href="/blog/how-to-ice-skate-for-beginners/">how to ice skate for the first time</a> before you go.</p>
   <p><a class="btn btn-outline" href="${mapStatePath(stateName)}">Search the ${esc(stateName)} map</a></p>
@@ -1541,6 +1545,7 @@ for (const [key, items] of byCity) {
   const body = `${stateFilterChips(byState.get(stateName), stateName)}
 ${cityTopics.length ? `<nav class="chip-row" aria-label="More ${attr(cityName)} pages">${cityTopics.map((l) => `<a class="chip" href="${l.href}">${esc(l.label)}</a>`).join('')}</nav>` : ''}
 ${listSection(items, { peers: byState.get(stateName), stateName, headingTag: 'h2', showCity: false })}
+${stateName === 'Colorado' && cityName === 'Lakewood' ? '<p>For the holiday season, read <a href="/blog/ice-skating-near-denver-this-winter/">ice skating near Denver this winter</a>. It includes The Rink at Belmar\'s operator-published dates, hours, and prices.</p>' : ''}
 <p class="crumb-links"><a href="${statePath(stateName)}">All ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> <span aria-hidden="true">&middot;</span> <a href="${mapStatePath(stateName)}">Map of ${esc(stateName)} rinks</a></p>
 ${bookVisitSection({ city: cityName, state: stateName })}
 ${ebookBuySection({ esc })}
@@ -1756,6 +1761,38 @@ function nearestMetroHub(l) {
   return hubs.find((hub) => hub.state === l.state && hub.name.toLowerCase() === city) || null;
 }
 
+/** Names that already say ice or skating do not need those words forced into the title. */
+function saysIceSkating(name) {
+  return /\b(ice|skating|skates?)\b/i.test(name || '');
+}
+
+/**
+ * Rink titles were "{name}, {city}: Hours & Reviews". That never says "ice
+ * skating" when the business name does not, so a query like "belmar ice
+ * skating" saw a title with no "ice" in it. Put the words in front when they
+ * fit in 60 characters, and keep the old hours-and-reviews title otherwise.
+ */
+function rinkPageTitle(l, where) {
+  const place = `${l.city}, ${l.stateCode}`;
+  const candidates = [];
+  if (!saysIceSkating(l.name)) {
+    candidates.push(
+      `${l.name}: Ice Skating in ${place}`,
+      `${l.name} Ice Skating, ${place}`,
+      `Ice Skating at ${l.name}, ${l.stateCode}`,
+      `${l.name} Ice Rink, ${place}`,
+    );
+  }
+  candidates.push(
+    `${l.name}, ${where}: Hours & Reviews`,
+    `${l.name}, ${where}: Hours`,
+    `${l.name}, ${where}`,
+    `${l.name}, ${l.stateCode}`,
+    l.name,
+  );
+  return fitTitle(...candidates);
+}
+
 function nearbyRelatedLinks(l) {
   const links = [];
   const metro = nearestMetroHub(l);
@@ -1763,6 +1800,8 @@ function nearbyRelatedLinks(l) {
   links.push({ href: statePath(l.state), label: `Ice skating rinks in ${l.state}` });
   links.push({ href: cityPath(l.state, l.city), label: `Ice skating in ${l.city}, ${l.stateCode}` });
   for (const post of guidesForRink(l)) links.push({ href: post.path, label: post.meta.h1 || post.meta.title });
+  const note = noteFor(l);
+  if (note?.extraLinks) links.unshift(...note.extraLinks);
   return uniqueLinks(links);
 }
 
@@ -1774,21 +1813,26 @@ for (const l of listings) {
   const peers = byState.get(l.state);
   const cityItems = byCity.get(`${l.state}|${l.city}`);
   const nearby = nearestListings(l.lat, l.lng, 6, new Set([l.slug]), 60);
+  const note = noteFor(l);
+  const iceLead = saysIceSkating(l.name)
+    ? null
+    : `${l.name} is an ice skating rink in ${l.city}, ${l.stateCode}. ${l.rating ? `${l.rating.toFixed(1)} stars from ${num(l.reviews || 0)} Google reviews` : 'See the Google listing'}, with the address, phone and directions.`;
 
   const meta = {
     path,
-    title: fitTitle(`${l.name}, ${where}: Hours & Reviews`, `${l.name}, ${where}: Hours`, `${l.name}, ${where}`, `${l.name}, ${l.stateCode}`, l.name),
-    description: fitDescription(
+    title: note?.title || rinkPageTitle(l, where),
+    description: note?.description || fitDescription(
       [
+        iceLead,
         `${l.name} in ${where}: ${l.hours ? 'opening hours, ' : ''}${l.rating ? `${l.rating.toFixed(1)}-star rating from ${num(l.reviews || 0)} Google ${plural(l.reviews || 0, 'review', 'reviews')}` : 'Google listing'}, address, phone and directions.`,
         `${l.name}, ${where}: ${l.hours ? 'hours, ' : ''}${l.rating ? `${l.rating.toFixed(1)}-star Google rating` : 'Google listing'}, address, phone and directions.`,
         `${l.name}, ${l.stateCode}: ${l.hours ? 'hours, ' : ''}rating, address and directions.`,
         `${l.name}: hours, rating and directions.`,
-      ],
+      ].filter(Boolean),
       ['Plus nearby ice rinks.', 'Check before you skate.', `Updated ${YEAR}.`]
     ),
     h1: l.name,
-    lede: `${cap(venueNoun(l))} in ${esc(place)}`,
+    lede: note?.lede ? esc(note.lede) : `${cap(venueNoun(l))} in ${esc(place)}`,
     layout: 'wide',
     nav: 'states',
     ogType: 'place',
@@ -1810,18 +1854,19 @@ for (const l of listings) {
   const payments = l.about ? Object.entries(l.about).filter(([g]) => /^payments?$/i.test(g)).flatMap(([, v]) => v) : [];
 
   const faqItems = [
-    { q: `Where is ${l.name}?`, a: l.street || l.fullAddress ? `${l.name} is at ${address}.` : `${l.name} is in ${place}. Its street address is not listed in our data, so use the directions link or the map to find it.` },
+    { q: `Where is ${l.name}?`, a: note?.whereFaq || (l.street || l.fullAddress ? `${l.name} is at ${address}.` : `${l.name} is in ${place}. Its street address is not listed in our data, so use the directions link or the map to find it.`) },
     {
       q: `What are ${l.name}'s hours?`,
-      a: l.hours
+      a: note?.hoursFaq || (l.hours
         ? `Its Google listing shows: ${groupedHours(l.hours).map((g) => `${g.label} ${g.value}`).join('; ')}. Public skate sessions run within those hours and change often, so check the rink's schedule.`
-        : `Hours are not listed for ${l.name}. Call the rink or check its website before you go.`,
+        : `Hours are not listed for ${l.name}. Call the rink or check its website before you go.`),
     },
-    { q: `What is ${l.name}'s phone number?`, a: l.phone ? `The listed phone number is ${l.phone}.` : `No phone number is listed for ${l.name}.` },
+    { q: `What is ${l.name}'s phone number?`, a: note?.phoneFaq || (l.phone ? `The listed phone number is ${l.phone}.` : `No phone number is listed for ${l.name}.`) },
     {
       q: `How is ${l.name} rated?`,
       a: l.rating ? `${l.rating.toFixed(1)} out of 5 on Google, from ${num(l.reviews || 0)} ${plural(l.reviews || 0, 'review', 'reviews')} as of ${DATA_DATE_LABEL}.` : `${l.name} has no Google rating on file yet.`,
     },
+    ...(note?.extraFaqs || []),
   ];
 
   const body = `<div class="detail-grid">
@@ -1835,12 +1880,14 @@ for (const l of listings) {
     <p class="entry-rating">${ratingHtml(l)}${l.reviews ? ` <span class="entry-reviews">${num(l.reviews)} Google ${plural(l.reviews, 'review', 'reviews')}</span>` : ''}</p>
     ${chipsHtml(l, l.state)}
     ${rinkDetailsHtml(l)}
+    ${note?.extraHtml || ''}
     <h2>About ${esc(l.name)}</h2>
     <div class="prose">${summaryHtml(l, peers)}</div>
     ${renderAdSlot('square', 'mid')}
     <h2>Hours of operation</h2>
     ${hoursTable}
     <p class="data-note">Hours from the rink's Google listing as of ${DATA_DATE_LABEL}. Public skate sessions, hockey and lessons share the ice, so confirm session times with the rink.</p>
+    ${note?.hoursCaution ? `<p class="data-note">${esc(note.hoursCaution)}</p>` : ''}
     ${l.rating && l.reviewsPerScore ? `<h2>Rating breakdown</h2>\n    ${ratingBars(l)}` : ''}
     ${(l.reviewTags || []).length ? `<h2>What reviewers mention</h2>
     <p>Google groups reviews of ${esc(l.name)} by topic. These are the topics, not quotes:</p>
@@ -1902,7 +1949,7 @@ ${nearby.map((x) => renderCard(x.l, { miles: x.miles })).join('\n')}
       ...(l.phone ? { telephone: l.phone } : {}),
       ...(website ? { sameAs: [website] } : {}),
       ...(l.mapsUrl ? { hasMap: l.mapsUrl } : {}),
-      ...(hoursSpec && hoursSpec.length ? { openingHoursSpecification: hoursSpec } : {}),
+      ...(hoursSpec && hoursSpec.length && !note?.suppressOpeningHours ? { openingHoursSpecification: hoursSpec } : {}),
       ...(price ? { priceRange: price.range } : {}),
       ...(amenities.length ? {
         amenityFeature: amenities.map((name) => ({
