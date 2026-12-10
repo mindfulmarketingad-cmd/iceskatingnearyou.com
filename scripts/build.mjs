@@ -1338,6 +1338,7 @@ function homeHubLinks() {
   }
   metroLinks.push({ href: '/blog/ice-skating-near-denver-this-winter/', label: 'Ice skating near Denver this winter' });
   metroLinks.push({ href: '/blog/holiday-ice-skating-december-2026/', label: 'Holiday ice skating near me this December' });
+  metroLinks.push({ href: '/blog/outdoor-ice-skating-central-iowa-december-2026/', label: 'Outdoor ice skating in central Iowa' });
   if (!stateLinks.length && !metroLinks.length) return '';
   return `<section class="section section-tint directory-hubs" aria-labelledby="directory-hubs-heading">
   <div class="wrap">
@@ -1387,6 +1388,7 @@ function stateHubDescription(stateName, items) {
 }
 
 const HOLIDAY_GUIDE_PATH = '/blog/holiday-ice-skating-december-2026/';
+const IOWA_GUIDE_PATH = '/blog/outdoor-ice-skating-central-iowa-december-2026/';
 
 function holidayGuideBlurb(stateName) {
   const href = HOLIDAY_GUIDE_PATH;
@@ -1395,8 +1397,42 @@ function holidayGuideBlurb(stateName) {
     'New York': `For the Albany holiday season, see <a href="${href}">holiday ice skating near me this December</a>. It quotes the Empire State Plaza season page checked December 9, 2026, including free skating and the published holiday hours.`,
     Virginia: `Martinsville's temporary outdoor rink is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the city's Uptown Nights on Ice page for dates, hours, and ticket prices.`,
     Pennsylvania: `The Brandywine Museum rink in Chadds Ford is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the museum's November 16, 2026 announcement, which sets opening day as December 18, 2026.`,
+    Iowa: `December outdoor skating in Ames, Des Moines, and Johnston is on <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>. It quotes city pages checked December 10, 2026, plus KCCI's December 2, 2026 list of free Iowa Wild community rinks.`,
   }[stateName];
   return text ? `<p>${text}</p>` : '';
+}
+
+/**
+ * Missouri's state hub is the landing page for "ice skating near me" (148
+ * impressions, position 9.7 in the window ending 2026-12-09) and the target
+ * of the old /blog/best-ice-skating-rinks-in-missouri/ redirect (183
+ * impressions, position 16.7). "Ice skating in Missouri" was instead sitting
+ * on the indoor find page at position 87.9. Name the cities and the outdoor
+ * tags using this directory's own listings. No hours or prices are invented.
+ */
+function missouriIceSection(items) {
+  const byName = (name) => items.find((l) => l.name === name);
+  const link = (l) => (l ? `<a href="${l.url}">${esc(l.name)}</a>` : '');
+  const rated = (l) => (l?.rating ? `${l.rating.toFixed(1)} from ${num(l.reviews || 0)} Google ${plural(l.reviews || 0, 'review', 'reviews')}` : 'no Google rating on file');
+  const steinberg = byName('Steinberg Skating Rink');
+  const crown = byName('Crown Center Ice Terrace');
+  const centene = byName('Centene Community Ice Center');
+  const bright = byName('Brightspeed Ice Park');
+  const bode = byName('Bode Ice Arena St. Joseph, MO');
+  const queeny = byName('Queeny Park Rink');
+  const kinderhook = byName('Old Kinderhook Resort, Golf Club');
+  const kinderhookIce = byName('The Ice at Old Kinderhook');
+  const cities = new Set(items.map((l) => l.city)).size;
+  const top = items[0];
+  const outdoorNamed = [crown, steinberg, kinderhook].filter(Boolean);
+  return `<section class="hub-block prose" aria-labelledby="missouri-ice">
+  <h2 id="missouri-ice">Ice skating in Missouri</h2>
+  <p>Ice skating in Missouri is split between St. Louis, Kansas City, and smaller cities. This page lists ${items.length} rinks in ${cities} cities. An older address, /blog/best-ice-skating-rinks-in-missouri/, still appears in Google for some of those searches and redirects here.</p>
+  <p>${top ? `The ranked list leads with ${link(top)} in ${esc(top.city)}, ${rated(top)}. Rankings weigh the Google rating by how many reviews it has. A high score is not a public-skate schedule.` : ''}</p>
+  <p>${steinberg ? `${link(steinberg)} in St. Louis is tagged both indoor and outdoor on its own listing, ${rated(steinberg)}.` : ''} ${crown ? `${link(crown)} in Kansas City is tagged outdoor, ${rated(crown)}.` : ''} ${centene ? `${link(centene)} in Maryland Heights is tagged indoor, ${rated(centene)}.` : ''} ${bright ? `${link(bright)} in Springfield is tagged indoor and hockey, ${rated(bright)}.` : ''} ${bode ? `${link(bode)} in St. Joseph is tagged indoor, ${rated(bode)}.` : ''} ${queeny ? `${link(queeny)} in Manchester is ${rated(queeny)}.` : ''}</p>
+  ${outdoorNamed.length ? `<p>Listings that carry an outdoor or seasonal tag are ${outdoorNamed.map((l) => `${link(l)} in ${esc(l.city)} (${esc((l.features || []).filter((f) => f === 'Outdoor rink' || f === 'Seasonal rink' || f === 'Indoor rink').join(' and ') || 'tagged')})`).join(', ')}. ${kinderhookIce ? `${link(kinderhookIce)} is a separate Camdenton listing and is not tagged seasonal.` : ''} A tag is the wording on the Google listing, not a check that the ice is open this week.</p>` : ''}
+  <p>Public skate hours are not collected on this state page. Open a rink for the hours in the October 8, 2026 Google import, then confirm the session, because hockey and lessons share the ice. City pages: <a href="/missouri/st-louis/">St. Louis</a>, <a href="/missouri/kansas-city/">Kansas City</a>, <a href="/missouri/springfield/">Springfield</a>.</p>
+</section>`;
 }
 
 for (const stateName of stateNames) {
@@ -1435,6 +1471,12 @@ for (const stateName of stateNames) {
 
   const neighbors = (STATE_NEIGHBORS[code] || []).map((c) => STATES[c]).filter((s) => byState.has(s));
   const faqItems = stateFaq(stateName, items);
+  if (stateName === 'Missouri') {
+    faqItems.push({
+      q: 'Where can I go ice skating in Missouri?',
+      a: `This page lists ${items.length} rinks. Steinberg Skating Rink in St. Louis is tagged both indoor and outdoor, and Crown Center Ice Terrace in Kansas City is tagged outdoor. Centene Community Ice Center in Maryland Heights, Brightspeed Ice Park in Springfield, and Bode Ice Arena in St. Joseph are indoor listings with large review counts. An older "best ice skating rinks in Missouri" address redirects here. Confirm public skate times with the rink.`,
+    });
+  }
   const sundayCount = items.filter((l) => l.hours && l.hours.sunday && !isClosed(l.hours.sunday)).length;
   const countOf = (slug) => featureCount(items, categories.find((c) => c.slug === slug));
   const outdoorish = items.filter((l) => (l.features || []).some((f) => f === 'Outdoor rink' || f === 'Seasonal rink')).length;
@@ -1484,6 +1526,7 @@ ${stateGuides.length ? `<section class="hub-block" aria-labelledby="guides">
 ${stateGuides.map((p) => `    <li><a href="${p.href}">${esc(p.label)}</a></li>`).join('\n')}
   </ul>
 </section>` : ''}
+${stateName === 'Missouri' ? missouriIceSection(items) : ''}
 <section class="hub-block prose" aria-labelledby="planning">
   <h2 id="planning">Planning an ice skating trip in ${esc(stateName)}</h2>
   <p>Most rinks split their ice between public skating, hockey, figure skating and lessons, so a rink can be open all day with only a few hours of public skate. Of the ${n} ${plural(n, 'rink', 'rinks')} we list in ${esc(stateName)}, ${withHours} publish opening hours on Google and ${sundayCount} list Sunday hours. Use those as a starting point, then check the rink's own session calendar.</p>
@@ -1582,6 +1625,7 @@ for (const [key, items] of byCity) {
 ${cityTopics.length ? `<nav class="chip-row" aria-label="More ${attr(cityName)} pages">${cityTopics.map((l) => `<a class="chip" href="${l.href}">${esc(l.label)}</a>`).join('')}</nav>` : ''}
 ${listSection(items, { peers: byState.get(stateName), stateName, headingTag: 'h2', showCity: false })}
 ${stateName === 'Colorado' && cityName === 'Lakewood' ? '<p>For the holiday season, read <a href="/blog/ice-skating-near-denver-this-winter/">ice skating near Denver this winter</a>. It includes The Rink at Belmar\'s operator-published dates, hours, and prices.</p>' : ''}
+${stateName === 'Iowa' && (cityName === 'Ames' || cityName === 'Des Moines') ? `<p>For December outdoor skating, read <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>. It quotes city pages checked December 10, 2026, including River Valley Park in Ames and Brenton Skating Plaza in Des Moines.</p>` : ''}
 <p class="crumb-links"><a href="${statePath(stateName)}">All ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> <span aria-hidden="true">&middot;</span> <a href="${mapStatePath(stateName)}">Map of ${esc(stateName)} rinks</a></p>
 ${bookVisitSection({ city: cityName, state: stateName })}
 ${ebookBuySection({ esc })}
@@ -2008,6 +2052,17 @@ ${nearby.map((x) => renderCard(x.l, { miles: x.miles })).join('\n')}
 
 /* --- /find/ feature pages ------------------------------------------------- */
 
+/**
+ * "Outdoor ice skating near me" (437 impressions, position 9.7) and "indoor
+ * ice skating near me" (144 impressions, position 7.3) land on these find
+ * pages. The titles said "Ice Rinks" and never "ice skating".
+ */
+function findQueryLabel(cat) {
+  if (cat.slug === 'outdoor-ice-rinks') return 'Outdoor Ice Skating';
+  if (cat.slug === 'indoor-ice-rinks') return 'Indoor Ice Skating';
+  return null;
+}
+
 const findCounts = categories.map((c) => ({ c, n: featureCount(listings, c) }));
 
 for (const { c: cat, n } of findCounts) {
@@ -2016,14 +2071,26 @@ for (const { c: cat, n } of findCounts) {
   const states = stateNames.map((s) => ({ s, n: featureCount(byState.get(s), cat) })).filter((x) => x.n);
   const path = findPath(cat);
   const top = items.slice(0, 25);
+  const queryLabel = findQueryLabel(cat);
   const meta = {
     path,
-    title: fitTitle(`${cat.name} Near Me: ${n} Ranked (${YEAR})`, `${cat.name} Near Me: ${n} Ranked`, `${cat.name} Near Me`),
-    description: fitDescription(
-      `Find ${cat.plural} near you: ${num(n)} across ${states.length} ${plural(states.length, 'state', 'states')}, ranked by Google reviews, with hours, phone numbers and directions.`,
-      [`Updated ${YEAR}.`, 'Free to use.', 'Check hours before you go.', 'Browse by state.', 'Plan your next skate.']
-    ),
-    h1: `${cat.name} Near Me`,
+    title: queryLabel
+      ? fitTitle(`${queryLabel} Near Me: ${n} Ranked (${YEAR})`, `${queryLabel} Near Me: ${n} Ranked`, `${queryLabel} Near Me`)
+      : fitTitle(`${cat.name} Near Me: ${n} Ranked (${YEAR})`, `${cat.name} Near Me: ${n} Ranked`, `${cat.name} Near Me`),
+    description: queryLabel
+      ? fitDescription(
+        [
+          `${queryLabel} near you: ${num(n)} ${cat.plural} across ${states.length} states, ranked by Google reviews, with hours, phones and directions.`,
+          `${queryLabel} near you. ${num(n)} listings across ${states.length} states, with hours, phone numbers and directions.`,
+          `Find ${queryLabel.toLowerCase()} near you. ${num(n)} listings, with hours and directions.`,
+        ],
+        [`Updated ${YEAR}.`, 'Confirm the ice is open.', 'Free to use.', 'Check before you go.']
+      )
+      : fitDescription(
+        `Find ${cat.plural} near you: ${num(n)} across ${states.length} ${plural(states.length, 'state', 'states')}, ranked by Google reviews, with hours, phone numbers and directions.`,
+        [`Updated ${YEAR}.`, 'Free to use.', 'Check hours before you go.', 'Browse by state.', 'Plan your next skate.']
+      ),
+    h1: queryLabel ? `${queryLabel} Near Me` : `${cat.name} Near Me`,
     lede: esc(cat.intro),
     layout: 'wide',
     adAfterIntro: true,
@@ -2057,12 +2124,23 @@ ${entryList(top, { peers: items })}
     const sPath = findStatePath(cat, stateName);
     const sMeta = {
       path: sPath,
-      title: fitTitle(`${cat.name} Near Me in ${stateName} (${YEAR})`, `${cat.name} Near Me in ${stateName}`, `${cat.name} in ${stateName}`, `${cat.name} in ${code}`),
-      description: fitDescription(
-        `${k} ${plural(k, cat.singular, cat.plural)} in ${stateName}, ranked by Google reviews, with hours, phone numbers, addresses and directions.`,
-        [`Updated ${YEAR}.`, 'Free to use.', 'Check hours before you go.', 'Plan your next skate.', 'See every rink in the state too.', 'Find one near you.']
-      ),
-      h1: `${cat.name} in ${stateName}: ${k} Ranked`,
+      title: queryLabel
+        ? fitTitle(`${queryLabel} Near Me in ${stateName} (${YEAR})`, `${queryLabel} Near Me in ${stateName}`, `${queryLabel} in ${stateName}`, `${queryLabel} in ${code}`)
+        : fitTitle(`${cat.name} Near Me in ${stateName} (${YEAR})`, `${cat.name} Near Me in ${stateName}`, `${cat.name} in ${stateName}`, `${cat.name} in ${code}`),
+      description: queryLabel
+        ? fitDescription(
+          [
+            `${queryLabel} near you in ${stateName}: ${k} ${plural(k, cat.singular, cat.plural)}, ranked by Google reviews, with hours, phones and addresses.`,
+            `${queryLabel} near you in ${stateName}. ${k} listings with hours, phone numbers and addresses.`,
+            `${k} ${queryLabel.toLowerCase()} listings in ${stateName}, with hours, phones and addresses.`,
+          ],
+          ['Confirm the ice is open.', 'Check before you go.', `Updated ${YEAR}.`, 'Free to use.']
+        )
+        : fitDescription(
+          `${k} ${plural(k, cat.singular, cat.plural)} in ${stateName}, ranked by Google reviews, with hours, phone numbers, addresses and directions.`,
+          [`Updated ${YEAR}.`, 'Free to use.', 'Check hours before you go.', 'Plan your next skate.', 'See every rink in the state too.', 'Find one near you.']
+        ),
+      h1: queryLabel ? `${queryLabel} Near Me in ${stateName}` : `${cat.name} in ${stateName}: ${k} Ranked`,
       lede: esc(cat.intro),
       layout: 'wide',
       adAfterIntro: true,
@@ -2080,6 +2158,7 @@ ${entryList(top, { peers: items })}
     const sBody = `${stateFilterChips(byState.get(stateName), stateName, cat.slug)}
 ${outdoorHere.length ? `<nav class="chip-row" aria-label="Outdoor hubs">${outdoorHere.map((l) => `<a class="chip" href="${l.href}">${esc(l.label)}</a>`).join('')}<a class="chip" href="/outdoor-ice-skating/">Outdoor ice skating near me</a></nav>` : ''}
 ${cat.slug === 'outdoor-ice-rinks' || cat.slug === 'seasonal-ice-rinks' ? `<p>Pop-up rinks that opened after the October import are not in this list. See <a href="${HOLIDAY_GUIDE_PATH}">holiday ice skating near me this December</a> for the ones with a cited 2026 date.</p>` : ''}
+${cat.slug === 'outdoor-ice-rinks' && stateName === 'Iowa' ? `<p>Central Iowa's December outdoor rinks, including free community ice and Brenton Skating Plaza's city-page prices, are on <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>.</p>` : ''}
 ${listSection(sItems, { peers: byState.get(stateName), stateName, headingTag: 'h2' })}
 <p class="crumb-links"><a href="${findPath(cat)}">${esc(cat.name)} in other states</a></p>
 <p class="data-note">Tagged from each rink's own Google listing, so this list may be incomplete. See <a href="${statePath(stateName)}">all ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> for the full picture. Data last updated ${DATA_DATE_LABEL}.</p>`;

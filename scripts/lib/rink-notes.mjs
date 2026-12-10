@@ -170,6 +170,26 @@ const NOTES = {
       <p>Other December skating: <a href="/blog/holiday-ice-skating-december-2026/">holiday ice skating near me this December</a>, <a href="/california/turlock/">Turlock rinks</a>, and <a href="/states/california/">ice skating in California</a>.</p>
     </section>`,
   },
+
+  // North River Seasonal Ice Skating Rink, Ames, IA. Full detail is in
+  // data/enrichment.json. City page checked 2026-12-10:
+  // https://www.cityofames.org/My-Government/Departments/Parks-and-Recreation/Parks/River-Valley-Park
+  // Google has no street and no weekly hours. The city address is 725 E 13th St.
+  'ChIJU2wLJwBx7ocRddjpZJdry2M': {
+    website: 'https://www.cityofames.org/My-Government/Departments/Parks-and-Recreation/Parks/River-Valley-Park',
+    street: '725 E 13th St',
+    title: 'North River Ice Skating in Ames: Free Rink',
+    description: 'Free outdoor ice skating at River Valley Park in Ames, IA. Two portable rinks, no skate rental. Park hours are 6 a.m. to 10:30 p.m. Confirm the ice is in.',
+    lede: 'Free seasonal outdoor ice skating at River Valley Park in Ames, Iowa. Google lists it as the North River rink.',
+    whereFaq: 'The City of Ames lists the rinks at River Valley Park, 725 E 13th St, Ames, IA 50010, on the south side of 13th Street. Google\'s listing leaves out the street and calls the place North River Seasonal Ice Skating Rink. Use 725 E 13th St.',
+    hoursFaq: 'The city page, checked December 10, 2026, lists park hours of 6 a.m. to 10:30 p.m. daily and says the two winter rinks are open, weather permitting. It does not publish a public-skate session schedule or a 2026-27 opening date. Google\'s October import has no weekly hours.',
+    phoneFaq: 'Ames Parks and Recreation is (515) 239-5101. The Google listing phone, (515) 239-5350, is the number the city prints for shelter and ball-diamond reservations.',
+    extraLinks: [
+      { href: '/blog/outdoor-ice-skating-central-iowa-december-2026/', label: 'Outdoor ice skating in central Iowa this December' },
+      { href: '/iowa/ames/ames-isu-ice-arena/', label: 'Ames/ISU Ice Arena' },
+      { href: '/states/iowa/', label: 'Ice skating rinks in Iowa' },
+    ],
+  },
 };
 
 export function noteFor(listing) {
@@ -177,10 +197,16 @@ export function noteFor(listing) {
   return NOTES[listing.placeId] || NOTES[listing.id] || null;
 }
 
-/** Apply website corrections before any page is rendered. */
+/** Apply website and address corrections before any page is rendered. */
 export function applyRinkNotes(listings) {
   for (const listing of listings) {
     const note = noteFor(listing);
-    if (note?.website) listing.website = note.website;
+    if (!note) continue;
+    if (note.website) listing.website = note.website;
+    if (note.street) {
+      listing.street = note.street;
+      const zip = listing.postalCode ? ` ${listing.postalCode}` : '';
+      listing.fullAddress = [note.street, listing.city, `${listing.stateCode || ''}${zip}`.trim()].filter(Boolean).join(', ');
+    }
   }
 }
