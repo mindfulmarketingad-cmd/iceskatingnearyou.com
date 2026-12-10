@@ -538,3 +538,17 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 }
 
 
+
+/* Enriched rink pages (data/enrichment.json) */
+
+.enrich-checked { background: var(--ice-50); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 14px; margin: 0 0 14px; }
+.enrich-glance { margin: 14px 0; }
+.enrich-glance > div { grid-template-columns: 110px 1fr; }
+.enrich-prices { max-width: 520px; }
+.enrich-prices td { font-weight: 600; }
+.enrich-list { margin: 8px 0 14px; padding-left: 20px; line-height: 1.6; }
+.enrich-places { list-style: none; margin: 10px 0 18px; padding: 0; display: grid; gap: 12px; }
+.enrich-places li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; }
+.enrich-places h3 { margin: 0 0 2px; font-size: 1.02rem; }
+.enrich-places p { margin: 4px 0 0; font-size: .93rem; line-height: 1.5; }
+.enrich-places .enrich-meta { color: var(--muted); font-size: .86rem; }

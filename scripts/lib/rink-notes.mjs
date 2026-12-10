@@ -54,6 +54,22 @@ const NOTES = {
     </section>`,
   },
 
+  // The Village Ice at The Village at Tuxedo Reserve, Tuxedo, NY. Full detail
+  // (prices, hours, parking, food, things to do) is in data/enrichment.json.
+  // Operator page checked 2026-12-09: https://www.villageattuxedoreserve.com/the-village-ice
+  // Google lists the place as open 24 hours at 115 Quail Rd, which is not the skating schedule.
+  'ChIJpaBacOrfwokR2wYUh17xxWg': {
+    title: 'Tuxedo Reserve Ice Rink: Village Ice Hours & Prices',
+    description: 'The Village Ice at Tuxedo Reserve in Tuxedo, NY is open daily Nov 21, 2026 to Feb 28, 2027. See hours, $15 admission, $7 rental, free parking and food nearby.',
+    lede: 'The Village Ice, the seasonal outdoor rink at The Village at Tuxedo Reserve in Tuxedo, New York.',
+    whereFaq: 'The operator lists The Village Ice at 5 Bridle Trail Road, Tuxedo, NY 10987, in Market Square at The Village at Tuxedo Reserve. Google lists this place at 115 Quail Rd and calls the town Tuxedo Park. Use the operator address for directions.',
+    hoursFaq: 'The operator, checked December 9, 2026, lists public skating Monday to Thursday 4 PM to 9 PM, Friday 4 PM to 10 PM, Saturday 10 AM to 10 PM and Sunday 10 AM to 9 PM, from November 21, 2026 through February 28, 2027. Holiday hours may vary. Google shows this place as open 24 hours, which is not the skating schedule.',
+    phoneFaq: 'No phone number is published for the rink. The operator lists tuxedo@icerinkevents.com for rink questions and private events, and support@icerinkevents.com for ticket support.',
+    extraLinks: [
+      { href: '/blog/holiday-ice-skating-december-2026/', label: 'Holiday ice skating near me this December' },
+    ],
+  },
+
   // Fields of Ice, Turlock, CA. Operator homepage checked 2026-12-09:
   // https://turlockfieldsofice.com/
   // The October 2026 import marks the listing CLOSED_TEMPORARILY and has no hours.

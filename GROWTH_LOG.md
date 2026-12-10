@@ -17,6 +17,7 @@ Goal: grow organic traffic until AdSense earns about $500 a month. The publisher
 6. `npm test` (build, then `scripts/check.mjs`). Titles must be 60 characters or fewer. Meta descriptions must be 150 to 160.
 7. Branch from production with the `cursor/<name>-<suffix>` prefix required for that run. Open the PR against `claude/gifted-knuth-eswxtl` and merge it when checks pass.
 8. Append the day's entry here in the same commit as the work. Name the live URLs.
+9. Enrich one rink listing a day. Pick the listing page with the most 28-day clicks (ties on impressions) that is not already under Enriched listings. Research it, add an entry to `data/enrichment.json` (see Enriched listings), and add the rink to the table below.
 
 ## How the site is built
 
@@ -117,7 +118,7 @@ Status values: `ready`, `shipped`, `blocked`. Ship from the top of each list. Re
 | U3 | ready | `/maryland/college-park/herbert-wells-ice-rink/`. 77 impr. at pos. 6.2 for public skate hours, 1.3% CTR. |
 | U4 | ready | `/states/north-carolina/`. 1,221 impr., 0.49% CTR, pos. 10.8. S2 already changed the description. Do not rewrite the title again unless a newer export shows the new snippet failed. |
 | U5 | ready | `/states/missouri/`. 732 impr., 0.55% CTR, pos. 18.8. Same as U4: description already shipped in S2. |
-| U6 | ready | `/new-york/tuxedo-park/the-village-at-tuxedo-reserve/`. 169 impr. ("tuxedo ice rink", "tuxedo reserve ice rink"). CTR is already 3.55%. S1 changes the title. Re-check before a content rewrite. |
+| U6 | shipped 2026-12-09 | `/new-york/tuxedo-park/the-village-at-tuxedo-reserve/`. Fully enriched (see Enriched listings). 47 clicks and 1,002 impr. in the 28 days to 2026-12-08, the top listing page by clicks. |
 | U7 | ready | `/illinois/chicago/millennium-park-ice-rink/`. 41 impr., "millennium park ice skating", pos. 11.5. |
 | U8 | ready | `/states/south-carolina/`. The old blog URL still shows 31 impr. at pos. 6.8 for "ice skating sc" and "ice skating in south carolina", and it 301s here. The state title should meet that query once Google swaps the URL. |
 | U9 | ready | `/kansas/leawood/the-ice-at-park-place/` is now 1,006 impr., 0.20% CTR, pos. 10.4. `/minnesota/maple-grove/osseo-ice-arena/` was 90 impr. in the old sample. Do Park Place first. |
@@ -133,6 +134,22 @@ Status values: `ready`, `shipped`, `blocked`. Ship from the top of each list. Re
 | N4 | ready | One more December city guide after Denver, chosen from a state that has both seasonal listings and impressions (New Jersey outdoor find page is the current outdoor "near me" landing). Do not duplicate `/outdoor-ice-skating/`. |
 | N5 | ready | A public-skate-hours explainer already exists at `/blog/public-skating-sessions-explained/` and got no rows in the old sample. In the full export that URL has 642 impressions, 0.78% CTR, position 8.4. Do not write a second generic hours guide. Put hours on the rink pages in S3 instead, or rewrite this URL's snippet if a later export shows the queries. |
 | N6 | shipped 2026-12-09 | `/blog/holiday-ice-skating-december-2026/`. "Holiday ice skating near me" (32 impr., pos. 8.7) had no dedicated page. December 2026 openings that are missing from the October import are quoted from operator or news pages checked December 9, 2026. |
+
+## Enriched listings
+
+One rink listing a day gets the full treatment: exact prices, public skate hours, season and holiday dates, parking and transit, lessons and parties, rules and amenities, 3 to 5 places to eat and 3 to 5 things to do nearby (each with a distance), FAQs, and a "Prices and hours last checked <date>" line.
+
+How it works:
+
+- Content lives in `data/enrichment.json`, keyed by Google place id. The renderer is `scripts/lib/rink-enrichment.mjs`, called from the rink loop in `scripts/build.mjs`. It adds the sections, appends the FAQs (which also feed FAQ JSON-LD), replaces the Google "Hours of operation" block with the operator hours, overrides the Hours row in Rink details, and writes `openingHoursSpecification` with `validFrom` and `validThrough` for the season.
+- Title, description, lede and the address, hours and phone FAQs still go in `scripts/lib/rink-notes.mjs` for the same place id. Keep the title at 60 characters or fewer and the description at 150 to 160.
+- Every block carries source links. Put anything that no public page confirms under `confirm` so the page tells visitors to ask the rink. Do not publish template placeholders from operator sites (a page that still says `[OPEN]` or `$[ ]` is not a source).
+- Keep the ad slots as they are. The enriched sections sit above the existing mid ad.
+- Pick the next rink from the Search Console page report (28 days, individual listing pages only, no hubs or guides). Candidates after Tuxedo, with 28-day clicks / impressions to 2026-12-08: Grant Park Skating Rink, Hewlett NY (12 / 347); PAYSA Ice Rink, Pierre SD (12 / 175); Centennial Park Ice Skating and Volleyball Basin, Spring TX (10 / 57); De Matteis Ice Rink, Uniondale NY (9 / 199); Tristate Ice Management, Silver Spring MD (8 / 112); Winter's Village at Green Valley Ranch, Henderson NV (8 / 120); Fields of Ice, Turlock CA (7 / 1,544, already has a hand-written note, so convert it to the data model).
+
+| Rink | Page | Enriched | 28-day clicks / impr. when picked |
+| --- | --- | --- | --- |
+| The Village Ice at The Village at Tuxedo Reserve | `/new-york/tuxedo-park/the-village-at-tuxedo-reserve/` | 2026-12-09 | 47 / 1,002 |
 
 ## Daily ships
 
@@ -155,3 +172,13 @@ Search Console window: 2026-11-10 to 2026-12-07 versus 2026-10-13 to 2026-11-09.
 - New page: N6. [Holiday ice skating near me in December 2026](https://www.iceskatingnearyou.com/blog/holiday-ice-skating-december-2026/). Fills "holiday ice skating near me" (32 impressions, position 8.7), which had been landing on the Illinois seasonal list. Quotes, with the check date: Fields of Ice; the Mid Valley Times report on Selma (November 30, 2026); Ice at The Oaks (opens December 11, 2026); the City of West Hollywood news post for the WeHo Winter Ice Rink (November 5, 2026); Empire State Plaza (already in the directory); the City of Martinsville page for Uptown Nights on Ice; and the Brandywine Museum announcement (opens December 18, 2026). Linked from the homepage hub, the outdoor guide, outdoor and seasonal find pages, the California, New York, Virginia, and Pennsylvania state pages, and the Fields of Ice rink page. In the sitemap.
 - Build: `npm test` (build, then `scripts/check.mjs`). All checks passed.
 - Next up: U9 The Ice at Park Place (1,006 impressions, 0.20% CTR, position 10.4), then The Rink at Castle in Atwater or Ice Palace Hawaii, then S5 if the outdoor guide is still absent from Search Console. Do not rewrite Belmar, Fields of Ice, or the state descriptions unless the source page changes. N4 (a New Jersey December city guide) is still open. N2 stays blocked while Fields of Ice holds the Turlock query.
+
+### 2026-12-09 (enriched listing)
+
+Search Console window used: 2026-11-11 to 2026-12-08, by page. The top individual listing page was The Village at Tuxedo Reserve, Tuxedo NY: 47 clicks, 1,002 impressions, position 7.5. Its top queries are "tuxedo ice rink" (84 impr.) and "tuxedo reserve ice rink" (85 impr.).
+
+- Enriched listing: [The Village Ice at Tuxedo Reserve](https://www.iceskatingnearyou.com/new-york/tuxedo-park/the-village-at-tuxedo-reserve/). The rink opened November 21, 2026, and the October import still shows Google's "Open 24 hours". New sections: prices (launch figures from Hudson Valley Magazine, November 16, 2026, labeled as such because the operator's ticket calendar is not readable without a browser), public skate hours and season (November 21, 2026 to February 28, 2027) from the operator page, December events, parking, transit and accessibility, lessons and parties (no prices published), amenities, five places to eat in Sloatsburg and Tuxedo, four things to do nearby with distances, visitor tips, a list of details to confirm with the rink, and nine FAQs. Every block links its sources. The line "Prices and hours last checked Dec 9, 2026" is on the page. The operator's FAQ, lessons, party, season pass and plan-your-visit pages were unfilled templates on December 9, so none of their placeholders were used.
+- Site improvement: a reusable enrichment data model (`data/enrichment.json` plus `scripts/lib/rink-enrichment.mjs`). Structured data now carries the operator hours with season validity instead of the Google 24-hour string, plus the nine FAQs.
+- Title is now "Tuxedo Reserve Ice Rink: Village Ice Hours & Prices" and the description names the season, admission, rental and parking.
+- Build: `npm test`. All checks passed.
+- Next up: the next candidate in Enriched listings.

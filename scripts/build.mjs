@@ -40,6 +40,7 @@ import { featuredImageForBlogPost, imageForListing, isOwnHostedPhoto, loadLifest
 import { viatorBookSection, viatorPlaceFromText } from './lib/viator.mjs';
 import { ebookBuySection, EBOOK_AUTHOR, EBOOK_COVER_HEIGHT, EBOOK_COVER_SRC, EBOOK_COVER_WIDTH, EBOOK_DOWNLOAD_PATH, EBOOK_DOWNLOAD_SLUG, EBOOK_OG_IMAGE, EBOOK_PAGE_DESCRIPTION, EBOOK_PAGE_PATH, EBOOK_PAGE_TITLE, EBOOK_PAYMENT_URL, EBOOK_PDF_HREF, EBOOK_PDF_NAME, EBOOK_PREVIEWS, EBOOK_PRICE_LABEL, EBOOK_SOURCE_PDF, EBOOK_TITLE } from './lib/ebook.mjs';
 import { applyRinkNotes, noteFor } from './lib/rink-notes.mjs';
+import { enrichmentFor, renderEnrichment } from './lib/rink-enrichment.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -1725,7 +1726,7 @@ function amenityNames(l) {
 function rinkDetailsHtml(l) {
   const website = officialWebsite(l.website);
   const phone = String(l.phone || '').trim();
-  const hours = hoursSummary(l);
+  const hours = enrichmentFor(l)?.hours?.summary || hoursSummary(l);
   const price = priceInfo(l);
   const amenities = amenityNames(l);
   const subtypes = listedAs(l);
@@ -1849,6 +1850,7 @@ for (const l of listings) {
   const cityItems = byCity.get(`${l.state}|${l.city}`);
   const nearby = nearestListings(l.lat, l.lng, 6, new Set([l.slug]), 60);
   const note = noteFor(l);
+  const enr = renderEnrichment(l);
   const iceLead = saysIceSkating(l.name)
     ? null
     : `${l.name} is an ice skating rink in ${l.city}, ${l.stateCode}. ${l.rating ? `${l.rating.toFixed(1)} stars from ${num(l.reviews || 0)} Google reviews` : 'See the Google listing'}, with the address, phone and directions.`;
@@ -1902,6 +1904,7 @@ for (const l of listings) {
       a: l.rating ? `${l.rating.toFixed(1)} out of 5 on Google, from ${num(l.reviews || 0)} ${plural(l.reviews || 0, 'review', 'reviews')} as of ${DATA_DATE_LABEL}.` : `${l.name} has no Google rating on file yet.`,
     },
     ...(note?.extraFaqs || []),
+    ...(enr?.faqs || []),
   ];
 
   const body = `<div class="detail-grid">
@@ -1916,13 +1919,14 @@ for (const l of listings) {
     ${chipsHtml(l, l.state)}
     ${rinkDetailsHtml(l)}
     ${note?.extraHtml || ''}
+    ${enr?.html || ''}
     <h2>About ${esc(l.name)}</h2>
     <div class="prose">${summaryHtml(l, peers)}</div>
     ${renderAdSlot('square', 'mid')}
-    <h2>Hours of operation</h2>
+    ${enr?.hoursSummary ? '' : `<h2>Hours of operation</h2>
     ${hoursTable}
     <p class="data-note">Hours from the rink's Google listing as of ${DATA_DATE_LABEL}. Public skate sessions, hockey and lessons share the ice, so confirm session times with the rink.</p>
-    ${note?.hoursCaution ? `<p class="data-note">${esc(note.hoursCaution)}</p>` : ''}
+    ${note?.hoursCaution ? `<p class="data-note">${esc(note.hoursCaution)}</p>` : ''}`}
     ${l.rating && l.reviewsPerScore ? `<h2>Rating breakdown</h2>\n    ${ratingBars(l)}` : ''}
     ${(l.reviewTags || []).length ? `<h2>What reviewers mention</h2>
     <p>Google groups reviews of ${esc(l.name)} by topic. These are the topics, not quotes:</p>
@@ -1984,7 +1988,9 @@ ${nearby.map((x) => renderCard(x.l, { miles: x.miles })).join('\n')}
       ...(l.phone ? { telephone: l.phone } : {}),
       ...(website ? { sameAs: [website] } : {}),
       ...(l.mapsUrl ? { hasMap: l.mapsUrl } : {}),
-      ...(hoursSpec && hoursSpec.length && !note?.suppressOpeningHours ? { openingHoursSpecification: hoursSpec } : {}),
+      ...(enr?.openingHoursSpec?.length
+        ? { openingHoursSpecification: enr.openingHoursSpec }
+        : hoursSpec && hoursSpec.length && !note?.suppressOpeningHours ? { openingHoursSpecification: hoursSpec } : {}),
       ...(price ? { priceRange: price.range } : {}),
       ...(amenities.length ? {
         amenityFeature: amenities.map((name) => ({

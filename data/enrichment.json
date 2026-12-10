@@ -1,0 +1,399 @@
+{
+  "_readme": "Enriched listing data, keyed by Google place id so a later Outscraper import does not wipe it. Rendered by scripts/lib/rink-enrichment.mjs. Publish only facts a public page confirms, keep a source URL on every block, and put anything unconfirmed in `confirm`. To enrich another rink, add an entry here, then add a short entry in scripts/lib/rink-notes.mjs for title, description and lede.",
+  "ChIJpaBacOrfwokR2wYUh17xxWg": {
+    "rink": "The Village Ice at The Village at Tuxedo Reserve",
+    "checked": "2026-12-09",
+    "checkedLabel": "Dec 9, 2026",
+    "operatorUrl": "https://www.villageattuxedoreserve.com/the-village-ice",
+    "bookingUrl": "https://ice-rink-events.phinch.com/p/villageice/daily-admissions",
+    "glance": [
+      {
+        "label": "Season",
+        "value": "Nov 21, 2026 to Feb 28, 2027, open daily"
+      },
+      {
+        "label": "Public skate",
+        "value": "60-minute sessions, booked online by date and time"
+      },
+      {
+        "label": "Admission",
+        "value": "$15 general, $7 skate rental (launch prices; can vary by date)"
+      },
+      {
+        "label": "Parking",
+        "value": "Free, on site behind the Market Plaza"
+      },
+      {
+        "label": "Address",
+        "value": "5 Bridle Trail Road, Tuxedo, NY 10987 (Market Square)"
+      }
+    ],
+    "intro": "The Village Ice is a seasonal outdoor rink on the Village Green in Market Square at The Village at Tuxedo Reserve, about 30 miles from Manhattan. It opened for its first season on November 21, 2026. Searches for \"Tuxedo ice rink\" and \"Tuxedo Reserve ice rink\" mean this listing.",
+    "prices": {
+      "intro": "The operator's page says you choose a date and time when you book, and that skate rentals are added at booking. It does not print a price list. The figures below were reported by Hudson Valley Magazine on November 16, 2026, before opening, and the same article says opening day (Saturday, November 21) was free. Treat them as launch prices, because the ticket calendar can price days differently.",
+      "rows": [
+        {
+          "label": "General admission",
+          "value": "$15"
+        },
+        {
+          "label": "Skate rental",
+          "value": "$7"
+        },
+        {
+          "label": "Admission for Village residents",
+          "value": "$12"
+        },
+        {
+          "label": "Season membership, one person",
+          "value": "$180"
+        },
+        {
+          "label": "Family season pass, four people",
+          "value": "$630"
+        }
+      ],
+      "notes": [
+        "Admission and skate rental are separate fees in that report, so you pay the rental only if you need skates.",
+        "The operator says season pass holders still reserve each visit online.",
+        "Children's, senior and military rates, discounts and group rates were not published on any page we could read. Ask the rink."
+      ],
+      "sources": [
+        {
+          "label": "Hudson Valley Magazine, Nov 16, 2026",
+          "url": "https://hvmag.com/things-to-do/village-tuxedo-reserve-ice-skating-rink/"
+        },
+        {
+          "label": "The Village Ice (operator)",
+          "url": "https://www.villageattuxedoreserve.com/the-village-ice"
+        }
+      ]
+    },
+    "hours": {
+      "intro": "Regular public skate hours from the operator, for the season November 21, 2026 through February 28, 2027. Opening day, November 21, ran noon to 8 PM. The operator warns that holiday hours may vary and points to its skating schedule and ticket calendar for the current day.",
+      "rows": [
+        {
+          "days": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday"
+          ],
+          "label": "Monday to Thursday",
+          "value": "4 PM to 9 PM",
+          "opens": "16:00",
+          "closes": "21:00"
+        },
+        {
+          "days": [
+            "friday"
+          ],
+          "label": "Friday",
+          "value": "4 PM to 10 PM",
+          "opens": "16:00",
+          "closes": "22:00"
+        },
+        {
+          "days": [
+            "saturday"
+          ],
+          "label": "Saturday",
+          "value": "10 AM to 10 PM",
+          "opens": "10:00",
+          "closes": "22:00"
+        },
+        {
+          "days": [
+            "sunday"
+          ],
+          "label": "Sunday",
+          "value": "10 AM to 9 PM",
+          "opens": "10:00",
+          "closes": "21:00"
+        }
+      ],
+      "validFrom": "2026-11-21",
+      "validThrough": "2027-02-28",
+      "summary": "Mon to Thu 4 to 9 PM; Fri 4 to 10 PM; Sat 10 AM to 10 PM; Sun 10 AM to 9 PM (Nov 21, 2026 to Feb 28, 2027)",
+      "googleNote": "Google lists this place as open 24 hours. That is not the skating schedule. Use the operator hours above.",
+      "holiday": [
+        "Dec 12, 2026: Christmas Tree Lighting, 5 PM to 7 PM, with free public skating and skate rentals during the event, Skate with Santa and a Grinch visit. Regular skating continues after it.",
+        "Dec 25, 2026: the event calendar lists a Holiday Music Skate from 4 PM to 10 PM. Check the ticket calendar for holiday hours."
+      ],
+      "sources": [
+        {
+          "label": "The Village Ice (operator)",
+          "url": "https://www.villageattuxedoreserve.com/the-village-ice"
+        },
+        {
+          "label": "Eventbrite: tree lighting",
+          "url": "https://www.eventbrite.com/e/the-village-ice-rink-christmas-tree-lighting-tickets-2005796394009"
+        },
+        {
+          "label": "Village events calendar",
+          "url": "https://www.villageattuxedoreserve.com/events"
+        }
+      ]
+    },
+    "events": {
+      "heading": "Skating events this December",
+      "intro": "From the Village events calendar as of Dec 9, 2026. Times can change.",
+      "items": [
+        {
+          "date": "Fri, Dec 11",
+          "name": "Holiday Pajama Skate",
+          "time": "4 PM to 10 PM"
+        },
+        {
+          "date": "Fri, Dec 11",
+          "name": "Movie night: Home Alone",
+          "time": "6 PM"
+        },
+        {
+          "date": "Sat, Dec 12",
+          "name": "Village Ice Christmas Tree Lighting with Santa and the Grinch",
+          "time": "5 PM to 7 PM"
+        },
+        {
+          "date": "Fri, Dec 18",
+          "name": "Festive Holiday Dress-Up Skate",
+          "time": "4 PM to 10 PM"
+        },
+        {
+          "date": "Sat, Dec 19",
+          "name": "Buddy the Elf meet and greet",
+          "time": "1 PM"
+        },
+        {
+          "date": "Fri, Dec 25",
+          "name": "Holiday Music Skate",
+          "time": "4 PM to 10 PM"
+        }
+      ],
+      "source": {
+        "label": "Village events calendar",
+        "url": "https://www.villageattuxedoreserve.com/events"
+      }
+    },
+    "parking": {
+      "parking": [
+        "Free on-site parking behind the Market Plaza. Follow the posted signs (operator).",
+        "Eventbrite lists free parking for the Village's skating events."
+      ],
+      "transit": [
+        "By car: the Village is right off Route 17 and I-87, about 30 miles from midtown Manhattan (operator).",
+        "By train: the operator says it is about a one-hour NJ Transit ride from New York Penn Station. The closest station is Tuxedo on the Port Jervis Line, about 2.5 miles by road. The rink's page does not say how to get from the station to the rink, so plan a taxi or ride, and check the train schedule for your day.",
+        "The Village's rental-apartment site lists a shuttle to Tuxedo station as a resident amenity. We could not confirm that skaters can use it."
+      ],
+      "access": [
+        "Google's listing shows a wheelchair accessible entrance, parking lot and restroom, plus a gender-neutral restroom, changing tables and a nursing room.",
+        "How wheelchair or mobility users get onto the ice is not published. Email the rink."
+      ],
+      "sources": [
+        {
+          "label": "The Village Ice (operator)",
+          "url": "https://www.villageattuxedoreserve.com/the-village-ice"
+        },
+        {
+          "label": "Tuxedo Reserve home page",
+          "url": "https://www.villageattuxedoreserve.com/"
+        },
+        {
+          "label": "Rental residences amenities",
+          "url": "https://tuxedoreserveapts.com/p/amenities/"
+        },
+        {
+          "label": "Tuxedo station (NJ Transit)",
+          "url": "https://www.njtransit.com/station/tuxedo-station"
+        }
+      ]
+    },
+    "programs": [
+      {
+        "title": "Lessons",
+        "text": "The operator lists Skate School, private lessons and class packages for all ages and skill levels, with gift cards. The class pages did not show dates, levels or prices on Dec 9, 2026, so ask before you plan around them. Only the opening-day learn-to-skate class was described as free."
+      },
+      {
+        "title": "Parties and private rentals",
+        "text": "Birthdays, team outings and private skates are handled by email at tuxedo@icerinkevents.com. No party or rental prices are published."
+      },
+      {
+        "title": "Hockey",
+        "text": "No hockey, stick-and-puck or figure-skating practice sessions were published. The Village describes the rink as full size with clear dasher boards, but that is not a hockey schedule."
+      },
+      {
+        "title": "Groups and season passes",
+        "text": "Season passes come as an individual pass or a family pass for four (see prices). Group rates were not published."
+      }
+    ],
+    "amenities": [
+      "Skate rental is added when you book online. Sizes are first come, first served at the rink (operator).",
+      "The events calendar mentions a Warming Room, where crafts and letters to Santa are scheduled.",
+      "The Village's events page mentions hot chocolate and a drink at Juniper Bar after your skate. Juniper, a tavern in Market Square, is listed as opening winter 2026, so confirm it is open before you plan around it.",
+      "Not published as of Dec 9, 2026: helmet rules, lockers, bag and stroller rules, outside food, skate sharpening, weather closure policy and the resurfacing schedule. Email tuxedo@icerinkevents.com before you go."
+    ],
+    "food": {
+      "intro": "Distances are approximate driving distances from Market Square, from OpenStreetMap routing. Hours are what each business posted on Dec 9, 2026.",
+      "items": [
+        {
+          "name": "Characters Restaurant and Bar",
+          "address": "94 Orange Turnpike, Sloatsburg",
+          "phone": "(845) 753-5200",
+          "distance": "About 2 miles, 7 minutes by car",
+          "hours": "Sun to Thu 11:30 AM to 9 PM; Fri and Sat 11:30 AM to 10 PM",
+          "note": "Irish-style pub plates in an early-1900s building.",
+          "url": "https://www.charactersrestaurant.net/"
+        },
+        {
+          "name": "Seven Lakes Station",
+          "address": "80 Orange Turnpike, Sloatsburg",
+          "phone": "(845) 712-5586",
+          "distance": "About 2 miles, 7 minutes by car",
+          "hours": "Closed Mon; Tue to Thu and Sun 12 PM to 10 PM (kitchen to 8:30); Fri and Sat 12 PM to 11 PM (kitchen to 9:30)",
+          "note": "Craft beer taproom and bistro with burgers.",
+          "url": "https://www.sevenlakesstation.com/"
+        },
+        {
+          "name": "The Village Blend",
+          "address": "86 Orange Turnpike, Sloatsburg (enter on Mill Street)",
+          "phone": "(845) 712-5585",
+          "distance": "About 2 miles, 7 minutes by car",
+          "hours": "Closed Mon; Tue to Thu and Sun 8 AM to 4 PM; Fri and Sat 8 AM to 8 PM",
+          "note": "Cafe for coffee and a daytime bite.",
+          "url": "https://www.thevillageblend.net/contact"
+        },
+        {
+          "name": "The Lodge Steakhouse at Valley Rock Inn",
+          "address": "66 Orange Turnpike, Sloatsburg",
+          "phone": "(845) 500-5549",
+          "distance": "About 2 miles, 7 minutes by car",
+          "hours": "Reopened Dec 3, 2026: Thu and Fri 5 PM to 9 PM; Sat 4 PM to 9 PM",
+          "note": "Sit-down steakhouse. Reservations recommended.",
+          "url": "https://valleyrockinn.com/restaurant/the-lodge-steakhouse/"
+        },
+        {
+          "name": "Dottie Audrey's Bakery Kitchen",
+          "address": "549 Route 17, Tuxedo Park",
+          "phone": "(845) 915-3088",
+          "distance": "About 4 miles, 11 minutes by car",
+          "hours": "Closed Tue; Mon and Wed to Fri 9 AM to 5 PM; Sat and Sun 8 AM to 4 PM",
+          "note": "Scratch-made bakery and kitchen.",
+          "url": "https://www.dottieaudreys.com/"
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Distances are approximate driving distances from Market Square.",
+      "items": [
+        {
+          "name": "Sterling Forest State Park and the Lautenberg Visitor Center",
+          "address": "116 Old Forge Road, Tuxedo",
+          "distance": "About 9 miles, 21 minutes by car",
+          "note": "Park open dawn to dusk. The visitor center is open daily 8 AM to 4:30 PM and overlooks Sterling Lake. The Sterling Lake Loop starts nearby and is roughly 4.5 to 5 miles. Check trail conditions before you go, especially after snow or ice.",
+          "url": "https://parks.ny.gov/visit/state-parks/sterling-forest-state-park"
+        },
+        {
+          "name": "Harriman State Park",
+          "address": "Several entrances, including one off Route 17",
+          "distance": "A few miles south on Route 17, depending on the entrance",
+          "note": "Open dawn to dusk year round, with about 200 miles of hiking trails. The park lists snowshoeing and cross-country skiing when there is snow. Some trail connections near Lake Sebago are closed into mid-2027.",
+          "url": "https://parks.ny.gov/visit/state-parks/harriman-state-park"
+        },
+        {
+          "name": "Bear Mountain Ice Rink",
+          "address": "Bear Mountain State Park",
+          "distance": "About 20 miles, 34 minutes by car",
+          "note": "Another outdoor rink, open Nov 7, 2026 to Mar 7, 2027, weather permitting. Admission $5, skate rental $10, parking $10 per car. Regular public sessions run Friday to Sunday, with extra sessions on school holidays.",
+          "url": "https://www.bearmountainicerink.org/session-hours-and-fees"
+        },
+        {
+          "name": "Woodbury Common Premium Outlets",
+          "address": "Central Valley",
+          "distance": "About 12 miles, 24 minutes by car",
+          "note": "Large outlet center. Holiday hours change, so check the center's site.",
+          "url": "https://www.simon.com/mall/woodbury-common-premium-outlets"
+        }
+      ]
+    },
+    "tips": [
+      "Book a date and time online first. Sessions are 60 minutes.",
+      "Weekday skating is evenings only (4 PM start). For daytime, go Saturday or Sunday, which open at 10 AM.",
+      "Use the operator's address, 5 Bridle Trail Road. Google lists this place at 115 Quail Rd.",
+      "The rink is open-air, so dress warmly, especially for the evening sessions.",
+      "Check the Village's site and Instagram (@thevillageattuxedoreserve) for closure notices before you leave."
+    ],
+    "confirm": [
+      "Prices by day, session and age, and discount programs",
+      "Lesson, party and rental prices",
+      "Helmet, locker, bag and outside food rules",
+      "Hockey or practice ice",
+      "A rink phone number (none is published; email only)",
+      "How to reach the rink from Tuxedo station"
+    ],
+    "contact": {
+      "email": "tuxedo@icerinkevents.com",
+      "support": "support@icerinkevents.com",
+      "instagram": "https://www.instagram.com/thevillageattuxedoreserve/"
+    },
+    "sources": [
+      {
+        "label": "The Village Ice (operator page)",
+        "url": "https://www.villageattuxedoreserve.com/the-village-ice"
+      },
+      {
+        "label": "Village events calendar",
+        "url": "https://www.villageattuxedoreserve.com/events"
+      },
+      {
+        "label": "Hudson Valley Magazine, Nov 16, 2026",
+        "url": "https://hvmag.com/things-to-do/village-tuxedo-reserve-ice-skating-rink/"
+      },
+      {
+        "label": "Opening announcement (operator news)",
+        "url": "https://www.villageattuxedoreserve.com/news-press/village-ice-opening-in-the-news"
+      },
+      {
+        "label": "The Photo News, Nov 16, 2026",
+        "url": "https://www.thephoto-news.com/news/local-news/new-seasonal-ice-rink-coming-to-tuxedo-LB6366269"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much does ice skating at The Village Ice in Tuxedo cost?",
+        "a": "Hudson Valley Magazine reported on November 16, 2026 that general admission is $15 and skate rental is $7, with a $12 admission for Village residents, $180 season memberships and $630 family season passes for four. The operator books by date and time online and does not print a price list, so the day you pick may be priced differently. Check the booking page."
+      },
+      {
+        "q": "What are the public skating hours at the Tuxedo Reserve ice rink?",
+        "a": "The operator lists Monday to Thursday 4 PM to 9 PM, Friday 4 PM to 10 PM, Saturday 10 AM to 10 PM and Sunday 10 AM to 9 PM. The season runs November 21, 2026 through February 28, 2027, and holiday hours may vary. Checked December 9, 2026."
+      },
+      {
+        "q": "Do I need to book ahead for The Village Ice?",
+        "a": "The operator sells public skating as 60-minute sessions that you choose by date and time online. It does not say whether walk-up tickets are sold, so book ahead and check the ticket calendar."
+      },
+      {
+        "q": "Is parking free at The Village Ice?",
+        "a": "Yes. The operator says parking is free on site behind the Market Plaza, and you should follow the posted signs."
+      },
+      {
+        "q": "Can I get to The Village Ice by train from New York City?",
+        "a": "The operator says the Village is about a one-hour NJ Transit train ride from New York Penn Station. The nearest station is Tuxedo on the Port Jervis Line, about 2.5 miles by road. The rink does not publish how to get from the station, so arrange a taxi or ride and check the train schedule."
+      },
+      {
+        "q": "Can I rent skates at The Village Ice?",
+        "a": "Yes. Rentals are added when you buy your ticket online, and sizes are first come, first served at the rink. Hudson Valley Magazine reported a $7 rental fee."
+      },
+      {
+        "q": "Does The Village Ice offer lessons, parties or hockey?",
+        "a": "The operator lists Skate School, private lessons, class packages, birthday parties and private rentals. Class and party prices were not published on December 9, 2026. Email tuxedo@icerinkevents.com. No hockey sessions were published."
+      },
+      {
+        "q": "Is The Village Ice wheelchair accessible?",
+        "a": "Google lists a wheelchair accessible entrance, parking lot and restroom for this location. The rink has not published how skaters with mobility needs get on the ice, so email tuxedo@icerinkevents.com first."
+      },
+      {
+        "q": "Where can I eat near The Village Ice?",
+        "a": "Closest sit-down and cafe options are in Sloatsburg, about 2 miles south: Characters, Seven Lakes Station, The Village Blend and The Lodge Steakhouse. Dottie Audrey's Bakery Kitchen is about 4 miles north on Route 17. The Village's own tavern, Juniper, is listed as opening winter 2026."
+      }
+    ]
+  }
+}
