@@ -70,6 +70,54 @@ const NOTES = {
     ],
   },
 
+  // Batch 2 enrichments (2026-12-09). Facts and sources live in data/enrichment.json.
+  'ChIJKzrc_e9kwokRvi5JQCYqOgs': {
+    title: "Grant Park Skating Rink, Hewlett NY: Hours & Prices",
+    description: "Grant Park Skating Rink in Hewlett, NY: Nassau County's 2025-26 sessions, $10 or $15 adult admission, $5 rental, no parking fee listed. Call to confirm 2026-27.",
+    lede: "Grant Park Skating Rink, the seasonal outdoor rink in Nassau County's Grant Park in Hewlett, New York.",
+    whereFaq: "Nassau County lists Grant Park at 1625 Broadway, Hewlett, NY 11557, with the park entrance on Sheridan Avenue. Phone 516-571-7821. Google shows the cross streets as Broadway and Sheridan Ave.",
+    hoursFaq: "Nassau County's flyer titled Skating Grant Park 2025-2026 lists open skating several times a day, seven days a week, for example Friday 1:15 to 3:15, 4 to 6 and 7 to 9 PM and Saturday 10:30 AM to 12:30 PM plus the same afternoon and evening sessions. The county had not posted a 2026-27 flyer as of December 9, 2026, so call 516-571-7821 first. Google's 'open 24 hours' entries describe the park, not the ice.",
+    phoneFaq: "Grant Park's on-site staff answer at 516-571-7821, according to Nassau County.",
+    suppressOpeningHours: true,
+  },
+
+  'ChIJmxaMKH8SgIcR6jIigVQlFAY': {
+    title: "PAYSA Ice Rink, Pierre SD: Hours, Prices & Contact",
+    description: "PAYSA Ice Rink in Pierre, SD: Google hours, year-round skating and programs, what we could not confirm, an email contact, plus food and sights nearby.",
+    lede: "PAYSA Ice Rink, home of the Pierre Area Youth Skating Association in Pierre, South Dakota.",
+    whereFaq: "PAYSA Ice Rink is at 1610 N. Lowell Ave., Pierre, SD 57501, which the Pierre Area Chamber described as behind Walmart. Email skatepierre1@gmail.com.",
+    hoursFaq: "Google lists Monday to Friday 3:15 PM to 9 PM and Sunday 1 PM to 3 PM, closed Saturday. Those are building hours that may include practices, and PAYSA does not post a current public skate schedule. The last open skate time we found was Sundays 1 PM to 3 PM in January 2020. Email skatepierre1@gmail.com before you go.",
+    phoneFaq: "PAYSA's website lists skatepierre1@gmail.com. The Google listing carries (605) 280-7881, which we could not confirm with the association.",
+    hoursCaution: "These are the Google listing hours for the building, not a public skate schedule. The last open skate time we found was Sundays 1 PM to 3 PM in January 2020. Email skatepierre1@gmail.com to confirm.",
+  },
+
+  'ChIJUaK41Op9wokR5dJHNdGNI9g': {
+    title: "De Matteis Ice Rink, Uniondale NY: Phone & Prices",
+    description: "De Matteis Ice Rink at RXR Plaza in Uniondale, NY: address, phone, older price reports, nearby food and Northwell Health Ice Center's public skate times.",
+    lede: "De Matteis Ice Rink, the rink at the De Matteis Pavilion at RXR Plaza in Uniondale, Long Island.",
+    whereFaq: "De Matteis Ice Rink is at 102 RXR Plaza, Uniondale, NY 11556 (formerly Reckson Plaza), near Hempstead Turnpike. Phone (516) 683-0303.",
+    hoursFaq: "No current schedule is published. Long Island Press reported weeknight public skating from 6 PM to 9:30 PM and weekend sessions every two hours from noon to 9:30 PM in January 2020. Call (516) 683-0303 to confirm this season's sessions.",
+    phoneFaq: "The rink's phone number is (516) 683-0303, listed on Google and by the Skating Club of New York.",
+  },
+
+  'ChIJKwp9xznRyIARzjeNyhMgNjo': {
+    title: "Winter's Village at Green Valley Ranch: Skating Info",
+    description: "Winter's Village ice skating at Green Valley Ranch in Henderson, NV: address, phone, the 2026-27 status we could not confirm, and holiday things to do nearby.",
+    lede: "Winter's Village, the holiday ice skating attraction listed at Green Valley Ranch Resort in Henderson, Nevada.",
+    whereFaq: "Winter's Village is listed at Green Valley Ranch Resort, 2300 Paseo Verde Pkwy, Henderson, NV 89052. Phone (702) 617-7777.",
+    hoursFaq: "No 2026-27 hours are published where we could read them, and we could not confirm that the rink is running this season. Call (702) 617-7777 before you go.",
+    phoneFaq: "The listing's phone number is (702) 617-7777. Call it to ask whether Winter's Village is running this season.",
+  },
+
+  'ChIJe8AVfbrIt4kRoaVLejQKKgg': {
+    title: "Silver Spring Ice Skating: 2026-27 Hours & Prices",
+    description: "Silver Spring Ice Skating at Veterans Plaza is open Dec 4, 2026 to Mar 1, 2027. See hours, $13 adult admission, $5 skate rental, parking and food nearby.",
+    lede: "Silver Spring Ice Skating, the covered outdoor rink at Veterans Plaza in downtown Silver Spring, Maryland, run by Tristate Ice Management.",
+    whereFaq: "The rink is at Veterans Plaza, One Veterans Place, Silver Spring, MD 20910, in downtown Silver Spring. Google lists the address as 8523 Fenton St.",
+    hoursFaq: "The 2026-27 season runs December 4, 2026 to March 1, 2027. Hours are Monday to Thursday noon to 10 PM, Friday noon to 11 PM, Saturday 10 AM to 11 PM and Sunday 10 AM to 10 PM. From December 19 to January 4 it is open 10 AM to 11 PM, and it closes at 9 PM on New Year's Eve.",
+    phoneFaq: "No phone number is listed for the rink. Use the operator's website to reserve and ask questions.",
+  },
+
   // Fields of Ice, Turlock, CA. Operator homepage checked 2026-12-09:
   // https://turlockfieldsofice.com/
   // The October 2026 import marks the listing CLOSED_TEMPORARILY and has no hours.

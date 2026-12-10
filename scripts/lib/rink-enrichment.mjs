@@ -53,14 +53,16 @@ function hoursSpec(hours) {
   const specs = [];
   for (const row of hours.rows) {
     for (const d of row.days) {
-      specs.push({
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: `https://schema.org/${cap(d)}`,
-        opens: row.opens,
-        closes: row.closes,
-        ...(hours.validFrom ? { validFrom: hours.validFrom } : {}),
-        ...(hours.validThrough ? { validThrough: hours.validThrough } : {}),
-      });
+      for (const win of row.windows || [{ opens: row.opens, closes: row.closes }]) {
+        specs.push({
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: `https://schema.org/${cap(d)}`,
+          opens: win.opens,
+          closes: win.closes,
+          ...(hours.validFrom ? { validFrom: hours.validFrom } : {}),
+          ...(hours.validThrough ? { validThrough: hours.validThrough } : {}),
+        });
+      }
     }
   }
   return specs;
@@ -70,6 +72,16 @@ function hoursSpec(hours) {
  * Returns { html, faqs, openingHoursSpec, hoursSummary } for a listing, or
  * null when it has no enrichment entry.
  */
+function contactLine(c) {
+  if (!c) return '';
+  const bits = [];
+  if (c.phone) bits.push(`Call <a href="tel:${esc(c.phone.replace(/[^+\d]/g, ''))}">${esc(c.phone)}</a>${c.phoneNote ? ` (${esc(c.phoneNote)})` : ''}.`);
+  if (c.email) bits.push(`Email <a href="mailto:${esc(c.email)}">${esc(c.email)}</a>.`);
+  if (c.support) bits.push(`Ticket support: <a href="mailto:${esc(c.support)}">${esc(c.support)}</a>.`);
+  if (c.instagram) bits.push(`<a href="${esc(c.instagram)}" ${ext}>Instagram</a>.`);
+  return bits.length ? `<p>${bits.join(' ')}</p>` : '';
+}
+
 export function renderEnrichment(listing) {
   const e = enrichmentFor(listing);
   if (!e) return null;
@@ -78,11 +90,12 @@ export function renderEnrichment(listing) {
 
   parts.push(`<section class="rink-enrich" aria-labelledby="enrich-glance">
       <h2 id="enrich-glance">${esc(name)}: prices, hours and visitor guide</h2>
-      <p class="enrich-checked"><strong>Prices and hours last checked ${esc(e.checkedLabel)}</strong>${e.operatorUrl ? ` against the <a href="${esc(e.operatorUrl)}" ${ext}>operator's page</a>` : ''}. Rinks change schedules and prices, so confirm before you go.</p>
+      <p class="enrich-checked"><strong>Prices and hours last checked ${esc(e.checkedLabel)}</strong>${e.operatorUrl ? ` against <a href="${esc(e.operatorUrl)}" ${ext}>${esc(e.operatorLabel || "the operator's page")}</a>` : ''}. Rinks change schedules and prices, so confirm before you go.</p>
+      ${e.notice ? `<div class="notice"><p>${esc(e.notice)}</p></div>` : ''}
       <p>${esc(e.intro)}</p>
-      <dl class="fact-list enrich-glance">
+      ${e.glance?.length ? `<dl class="fact-list enrich-glance">
         ${e.glance.map((g) => `<div><dt>${esc(g.label)}</dt><dd>${esc(g.value)}</dd></div>`).join('\n        ')}
-      </dl>
+      </dl>` : ''}
       ${e.bookingUrl ? `<p><a class="btn btn-primary" href="${esc(e.bookingUrl)}" ${ext}>Book tickets on the rink's site</a></p>` : ''}
     </section>`);
 
@@ -90,7 +103,7 @@ export function renderEnrichment(listing) {
     parts.push(`<section aria-labelledby="enrich-prices">
       <h2 id="enrich-prices">Prices and skate rental</h2>
       <p>${esc(e.prices.intro)}</p>
-      <table class="hours-table enrich-prices"><tbody>${e.prices.rows.map((r) => `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.value)}</td></tr>`).join('')}</tbody></table>
+      ${e.prices.rows?.length ? `<table class="hours-table enrich-prices"><tbody>${e.prices.rows.map((r) => `<tr><th scope="row">${esc(r.label)}</th><td>${esc(r.value)}</td></tr>`).join('')}</tbody></table>` : ''}
       ${list(e.prices.notes || [])}
       ${sourceLine(e.prices.sources)}
     </section>`);
@@ -100,7 +113,7 @@ export function renderEnrichment(listing) {
     parts.push(`<section aria-labelledby="enrich-hours">
       <h2 id="enrich-hours">Public skate hours and season</h2>
       <p>${esc(e.hours.intro)}</p>
-      ${hoursTable(e.hours)}
+      ${e.hours.rows?.length ? hoursTable(e.hours) : ''}
       ${e.hours.googleNote ? `<p class="data-note">${esc(e.hours.googleNote)}</p>` : ''}
       ${e.hours.holiday?.length ? `<h3>Holiday hours</h3>${list(e.hours.holiday)}` : ''}
       ${sourceLine(e.hours.sources)}
@@ -116,12 +129,21 @@ export function renderEnrichment(listing) {
     </section>`);
   }
 
+  for (const sec of e.sections || []) {
+    parts.push(`<section aria-labelledby="enrich-${esc(sec.id)}">
+      <h2 id="enrich-${esc(sec.id)}">${esc(sec.heading)}</h2>
+      ${(sec.paragraphs || []).map((t) => `<p>${esc(t)}</p>`).join('\n      ')}
+      ${sec.list?.length ? list(sec.list) : ''}
+      ${sourceLine(sec.sources)}
+    </section>`);
+  }
+
   if (e.parking) {
     parts.push(`<section aria-labelledby="enrich-parking">
       <h2 id="enrich-parking">Parking, transit and accessibility</h2>
-      <h3>Parking</h3>${list(e.parking.parking || [])}
-      <h3>Getting there</h3>${list(e.parking.transit || [])}
-      <h3>Accessibility</h3>${list(e.parking.access || [])}
+      ${e.parking.parking?.length ? `<h3>Parking</h3>${list(e.parking.parking)}` : ''}
+      ${e.parking.transit?.length ? `<h3>Getting there</h3>${list(e.parking.transit)}` : ''}
+      ${e.parking.access?.length ? `<h3>Accessibility</h3>${list(e.parking.access)}` : ''}
       ${sourceLine(e.parking.sources)}
     </section>`);
   }
@@ -154,7 +176,7 @@ export function renderEnrichment(listing) {
     parts.push(`<section aria-labelledby="enrich-tips">
       <h2 id="enrich-tips">Visitor tips</h2>
       ${e.tips?.length ? list(e.tips) : ''}
-      ${e.confirm?.length ? `<h3>Ask the rink before you go</h3><p>These details were not published on any page we could read on ${esc(e.checkedLabel)}, so we have not guessed:</p>${list(e.confirm)}${e.contact?.email ? `<p>Rink questions and private events: <a href="mailto:${esc(e.contact.email)}">${esc(e.contact.email)}</a>.${e.contact.support ? ` Ticket support: <a href="mailto:${esc(e.contact.support)}">${esc(e.contact.support)}</a>.` : ''}${e.contact.instagram ? ` <a href="${esc(e.contact.instagram)}" ${ext}>Instagram</a>.` : ''}</p>` : ''}` : ''}
+      ${e.confirm?.length ? `<h3>Ask the rink before you go</h3><p>These details were not published on any page we could read on ${esc(e.checkedLabel)}, so we have not guessed:</p>${list(e.confirm)}${contactLine(e.contact)}` : ''}
       ${sourceLine(e.sources)}
       <p class="data-note">Prices and hours last checked ${esc(e.checkedLabel)}.</p>
     </section>`);
@@ -163,7 +185,7 @@ export function renderEnrichment(listing) {
   return {
     html: parts.join('\n    '),
     faqs: e.faqs || [],
-    openingHoursSpec: e.hours ? hoursSpec(e.hours) : null,
-    hoursSummary: e.hours?.summary || null,
+    openingHoursSpec: e.hours?.rows?.length && !e.hours.noStructuredHours ? hoursSpec(e.hours) : null,
+    hoursSummary: e.hours?.rows?.length ? e.hours.summary || null : null,
   };
 }

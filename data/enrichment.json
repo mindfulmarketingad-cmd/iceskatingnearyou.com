@@ -395,5 +395,1226 @@
         "a": "Closest sit-down and cafe options are in Sloatsburg, about 2 miles south: Characters, Seven Lakes Station, The Village Blend and The Lodge Steakhouse. Dottie Audrey's Bakery Kitchen is about 4 miles north on Route 17. The Village's own tavern, Juniper, is listed as opening winter 2026."
       }
     ]
+  },
+  "ChIJKzrc_e9kwokRvi5JQCYqOgs": {
+    "rink": "Grant Park Skating Rink",
+    "checked": "2026-12-09",
+    "checkedLabel": "Dec 9, 2026",
+    "operatorUrl": "https://www.nassaucountyny.gov/2799/Grant-Park",
+    "operatorLabel": "the Nassau County Parks page",
+    "notice": "Nassau County's posted skating flyer is titled 2025-2026. We found no 2026-27 flyer and no confirmed opening date as of Dec 9, 2026, so the sessions and prices below are last season's. Call 516-571-7821 to confirm the ice is open before you drive.",
+    "intro": "Grant Park Skating Rink is the seasonal outdoor rink in Nassau County's Grant Park in Hewlett, Long Island. The county runs it with on-site staff, and the ice is weather permitting. This guide uses the county's own park page, its Ice Skating fee page and its 2025-2026 skating flyer.",
+    "glance": [
+      {
+        "label": "Address",
+        "value": "1625 Broadway, Hewlett, NY 11557 (park entrance on Sheridan Avenue)"
+      },
+      {
+        "label": "Phone",
+        "value": "516-571-7821"
+      },
+      {
+        "label": "Season",
+        "value": "About mid-November through March, weather permitting (Nassau County tourism guide)"
+      },
+      {
+        "label": "Public skate",
+        "value": "Up to 4 sessions a day, 7 days a week, on the 2025-26 county flyer"
+      },
+      {
+        "label": "Admission",
+        "value": "$15 adult and $10 child; $10 and $6 with a Nassau Leisure Pass; $5 for seniors, veterans and others listed"
+      },
+      {
+        "label": "Skate rental",
+        "value": "$5"
+      },
+      {
+        "label": "Parking",
+        "value": "No parking fee listed by the county"
+      }
+    ],
+    "prices": {
+      "intro": "These are the county's published skating fees from its Ice Skating page and the 2025-2026 flyer. The county says fees are subject to change, and no 2026-27 price list was posted on Dec 9, 2026.",
+      "rows": [
+        {
+          "label": "Adult, with Nassau Leisure Pass",
+          "value": "$10"
+        },
+        {
+          "label": "Child, with Nassau Leisure Pass",
+          "value": "$6"
+        },
+        {
+          "label": "Adult, no Leisure Pass",
+          "value": "$15"
+        },
+        {
+          "label": "Child, no Leisure Pass",
+          "value": "$10"
+        },
+        {
+          "label": "Seniors, persons with disabilities, veterans, volunteer firefighters, ambulance corps, auxiliary police",
+          "value": "$5"
+        },
+        {
+          "label": "Skate rental",
+          "value": "$5"
+        },
+        {
+          "label": "Season skating pass, child (Leisure Pass required)",
+          "value": "$50"
+        },
+        {
+          "label": "Season skating pass, adult (Leisure Pass required)",
+          "value": "$70"
+        },
+        {
+          "label": "Private ice rental, 1 hour, nonprofit group",
+          "value": "$350"
+        },
+        {
+          "label": "Private ice rental, 1 hour, proprietary group",
+          "value": "$450"
+        }
+      ],
+      "notes": [
+        "Children 15 and under must be accompanied by an adult.",
+        "Skating is weather permitting, so a mild or wet day can cancel a session."
+      ],
+      "sources": [
+        {
+          "label": "Nassau County Ice Skating fees",
+          "url": "https://www.nassaucountyny.gov/5829/Ice-Skating"
+        },
+        {
+          "label": "County skating flyer 2025-2026",
+          "url": "https://www.nassaucountyny.gov/ImageRepository/Document?documentId=50704"
+        },
+        {
+          "label": "Nassau County tourism rink guide",
+          "url": "https://nassaucountytourism.com/get-inspired/family/glide-onto-the-ice-where-to-go-ice-skating-in-nassau-county-long-island/"
+        }
+      ]
+    },
+    "hours": {
+      "intro": "This is the weekly schedule on the county's flyer titled Skating Grant Park 2025-2026, the only schedule the county has posted. Sessions can change week to week. Puck-shoot sessions are for hockey players in full gear and are not open skating.",
+      "rows": [
+        {
+          "days": [
+            "monday"
+          ],
+          "label": "Monday",
+          "value": "1:15 PM to 3:15 PM. Puck shoot only 4:00 PM to 5:30 PM"
+        },
+        {
+          "days": [
+            "tuesday"
+          ],
+          "label": "Tuesday",
+          "value": "1:15 PM to 3:15 PM and 4:00 PM to 6:00 PM"
+        },
+        {
+          "days": [
+            "wednesday"
+          ],
+          "label": "Wednesday",
+          "value": "1:15 PM to 3:15 PM and 4:00 PM to 6:00 PM"
+        },
+        {
+          "days": [
+            "thursday"
+          ],
+          "label": "Thursday",
+          "value": "1:15 PM to 3:15 PM. Puck shoot only 5:00 PM to 6:30 PM"
+        },
+        {
+          "days": [
+            "friday"
+          ],
+          "label": "Friday",
+          "value": "1:15 PM to 3:15 PM, 4:00 PM to 6:00 PM and 7:00 PM to 9:00 PM"
+        },
+        {
+          "days": [
+            "saturday"
+          ],
+          "label": "Saturday",
+          "value": "10:30 AM to 12:30 PM, 1:15 PM to 3:15 PM, 4:00 PM to 6:00 PM and 7:00 PM to 9:00 PM"
+        },
+        {
+          "days": [
+            "sunday"
+          ],
+          "label": "Sunday",
+          "value": "10:30 AM to 12:30 PM, 1:15 PM to 3:15 PM and 4:00 PM to 6:00 PM"
+        }
+      ],
+      "noStructuredHours": true,
+      "summary": "Several open-skate sessions daily on the county's 2025-26 flyer (for example Fri 1:15-3:15, 4-6 and 7-9 PM). 2026-27 schedule not posted; call to confirm.",
+      "googleNote": "Google shows this park as open 24 hours on some days. That describes the park, not the ice, so use the session times above.",
+      "holiday": [
+        "The flyer prints no holiday or school-break schedule. Ask on 516-571-7821 for Thanksgiving week, Christmas and New Year's hours."
+      ],
+      "sources": [
+        {
+          "label": "County skating flyer 2025-2026",
+          "url": "https://www.nassaucountyny.gov/ImageRepository/Document?documentId=50704"
+        },
+        {
+          "label": "Nassau County Grant Park page",
+          "url": "https://www.nassaucountyny.gov/2799/Grant-Park"
+        }
+      ]
+    },
+    "parking": {
+      "parking": [
+        "The county charges no parking fee at Grant Park on its park listings, and the skating page adds none. Confirm on 516-571-7821 if you plan to bring a bus or a large group.",
+        "The park entrance is on Sheridan Avenue, just past the police station (county directions)."
+      ],
+      "transit": [
+        "County driving directions: Southern State Parkway to Exit 19 South (Peninsula Boulevard), then Rockaway Avenue to Broadway and onto Sheridan Avenue.",
+        "The county publishes no bus or train directions for the rink."
+      ],
+      "sources": [
+        {
+          "label": "Nassau County Grant Park page",
+          "url": "https://www.nassaucountyny.gov/2799/Grant-Park"
+        }
+      ]
+    },
+    "programs": [
+      {
+        "title": "Hockey",
+        "text": "Puck-shoot sessions run on Monday afternoon and Thursday evening on the 2025-26 flyer. They require full hockey gear and open skating is not allowed during them. No league, practice or lesson schedule is listed for Grant Park."
+      },
+      {
+        "title": "Lessons",
+        "text": "The county pages do not list skating lessons at Grant Park. Ask the rink on 516-571-7821."
+      },
+      {
+        "title": "Private rentals and parties",
+        "text": "The county rents the ice by the hour: $350 for nonprofit groups and $450 for proprietary groups. It does not publish a birthday-party package, so ask what is included."
+      }
+    ],
+    "amenities": [
+      "Skate rental on site ($5)",
+      "On-site staff (county)",
+      "Season passes for child and adult skaters (Leisure Pass required)",
+      "Park on 35 acres with a lake, playground and courts (county)"
+    ],
+    "food": {
+      "intro": "Hewlett's Broadway shops are about a mile from the rink. Distances are approximate driving distances from the rink's map pin.",
+      "items": [
+        {
+          "name": "The Pizza Place",
+          "address": "1344 Broadway, Hewlett",
+          "phone": "516-374-5900",
+          "distance": "About 1.0 mile, 3 minutes by car",
+          "hours": "Mon to Thu 10:30 AM to 10 PM; Fri 10:30 AM to 11 PM; Sat 11 AM to 11 PM; Sun 11 AM to 10 PM",
+          "note": "Slices and pies, a quick stop between sessions.",
+          "url": "https://www.pizzaplacehewlett.com/"
+        },
+        {
+          "name": "Wall's Bake Shop",
+          "address": "1336 Broadway, Hewlett",
+          "phone": "516-374-3771",
+          "distance": "About 1.0 mile, 3 minutes by car",
+          "hours": "Tue to Sun 7 AM to 4:30 PM; closed Monday (per Yelp, so call to confirm)",
+          "note": "Neighborhood bakery for coffee and baked goods.",
+          "url": ""
+        },
+        {
+          "name": "Bravo Pizza (K)",
+          "address": "1270 W Broadway, Hewlett",
+          "distance": "About 1.1 miles, 3 minutes by car",
+          "hours": "Mon to Thu and Sun 11 AM to 8 PM per a place listing; Friday and Saturday hours not confirmed",
+          "note": "Kosher pizza shop. Call before you go because we could not confirm its Friday and Saturday hours.",
+          "url": ""
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Things to do near the rink, with approximate driving distances from the map pin.",
+      "items": [
+        {
+          "name": "The rest of Grant Park",
+          "address": "1625 Broadway, Hewlett",
+          "distance": "On site",
+          "note": "The county describes the park as 35 acres with lake fishing, a playground, courts and paths.",
+          "url": "https://www.nassaucountyny.gov/2799/Grant-Park"
+        },
+        {
+          "name": "Valley Stream State Park",
+          "distance": "About 3.7 miles, 10 minutes by car",
+          "note": "Open year round from sunrise to sunset, closed Dec 25 and Jan 1, with walking trails and, in snowy weather, cross-country skiing. The vehicle fee applies on listed seasonal dates, so check the park page.",
+          "url": "https://parks.ny.gov/visit/state-parks/valley-stream-state-park"
+        },
+        {
+          "name": "Christopher Morley Park rink",
+          "address": "500 Searingtown Road, Roslyn",
+          "distance": "About 11.0 miles, 23 minutes by car",
+          "note": "Another Nassau County outdoor skating rink, useful if Grant Park is closed for weather.",
+          "url": "https://www.nassaucountyny.gov/5829/Ice-Skating"
+        },
+        {
+          "name": "Cantiague Park rink",
+          "distance": "About 13.7 miles, 27 minutes by car",
+          "note": "The county's year-round indoor ice facility.",
+          "url": "https://www.nassaucountyny.gov/5829/Ice-Skating"
+        }
+      ]
+    },
+    "tips": [
+      "Call 516-571-7821 on the day, because outdoor ice sessions are weather permitting.",
+      "Bring your Nassau Leisure Pass to get the resident price or a season pass.",
+      "Dress in layers and bring gloves. This is an outdoor rink.",
+      "Check which session you want: puck-shoot times are not open skating."
+    ],
+    "confirm": [
+      "The 2026-27 opening date, session schedule and prices",
+      "Holiday and school-break hours",
+      "Whether lessons or youth hockey run at Grant Park",
+      "Helmet, locker, concession and outside food rules",
+      "Bus or train directions to the rink"
+    ],
+    "contact": {
+      "phone": "516-571-7821",
+      "phoneNote": "Grant Park on-site staff, per Nassau County"
+    },
+    "sources": [
+      {
+        "label": "Nassau County Grant Park page",
+        "url": "https://www.nassaucountyny.gov/2799/Grant-Park"
+      },
+      {
+        "label": "Nassau County Ice Skating fees",
+        "url": "https://www.nassaucountyny.gov/5829/Ice-Skating"
+      },
+      {
+        "label": "County skating flyer 2025-2026",
+        "url": "https://www.nassaucountyny.gov/ImageRepository/Document?documentId=50704"
+      },
+      {
+        "label": "Nassau County tourism rink guide",
+        "url": "https://nassaucountytourism.com/get-inspired/family/glide-onto-the-ice-where-to-go-ice-skating-in-nassau-county-long-island/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much does it cost to skate at Grant Park in Hewlett?",
+        "a": "On the county's 2025-26 fee list, adults pay $10 with a Nassau Leisure Pass or $15 without, and children pay $6 with a pass or $10 without. Seniors, persons with disabilities, veterans, volunteer firefighters, ambulance corps and auxiliary police pay $5, and skate rental is $5. The county had not posted 2026-27 prices as of December 9, 2026, so confirm on 516-571-7821."
+      },
+      {
+        "q": "What are the Grant Park skating session times?",
+        "a": "The county's 2025-2026 flyer lists open skating Monday and Thursday 1:15 to 3:15 PM, Tuesday and Wednesday 1:15 to 3:15 and 4 to 6 PM, Friday 1:15 to 3:15, 4 to 6 and 7 to 9 PM, Saturday 10:30 AM to 12:30 PM, 1:15 to 3:15, 4 to 6 and 7 to 9 PM, and Sunday 10:30 AM to 12:30 PM, 1:15 to 3:15 and 4 to 6 PM. No 2026-27 flyer had been posted on December 9, 2026."
+      },
+      {
+        "q": "Is the Grant Park ice rink open right now?",
+        "a": "We could not confirm it. The county says the outdoor rink runs during the winter months, weather permitting, and tourism listings put the season at about mid-November through March. Its posted flyer is still last season's, so call 516-571-7821 before you go."
+      },
+      {
+        "q": "Is parking free at Grant Park?",
+        "a": "The county lists no parking fee at Grant Park and its skating page mentions none. Ask the rink if you are bringing a large group."
+      },
+      {
+        "q": "Can I rent skates at Grant Park?",
+        "a": "Yes. The county lists skate rental at $5."
+      },
+      {
+        "q": "What is the age rule for skating at Grant Park?",
+        "a": "The county flyer says children 15 and under must be accompanied by an adult."
+      },
+      {
+        "q": "Can I play hockey at Grant Park?",
+        "a": "Only in the puck-shoot sessions, which on the 2025-26 flyer were Monday 4:00 to 5:30 PM and Thursday 5:00 to 6:30 PM. They require full hockey gear and no open skating takes place during them. No leagues or lessons are listed."
+      },
+      {
+        "q": "Can I rent the Grant Park rink for a party or team?",
+        "a": "Yes. The county rents the ice for $350 an hour to nonprofit groups and $450 an hour to proprietary groups. Call 516-571-7821 for availability."
+      }
+    ]
+  },
+  "ChIJmxaMKH8SgIcR6jIigVQlFAY": {
+    "rink": "PAYSA Ice Rink",
+    "checked": "2026-12-09",
+    "checkedLabel": "Dec 9, 2026",
+    "operatorUrl": "http://www.skatepierre.com/",
+    "operatorLabel": "the PAYSA website",
+    "notice": "PAYSA is a volunteer youth skating association, and we could not find a 2026-27 public skating schedule or price list online. Email skatepierre1@gmail.com or call before you go. The only public-skate times and prices we found are from 2020 and are labeled as old below.",
+    "intro": "PAYSA Ice Rink is the home of the Pierre Area Youth Skating Association in Pierre, South Dakota. Travel South Dakota says the association offers year-round public skating plus hockey, broomball, curling and figure skating programs for all ages. This guide gathers what is published and marks what is old.",
+    "glance": [
+      {
+        "label": "Address",
+        "value": "1610 N. Lowell Ave., Pierre, SD 57501 (behind Walmart, per the Pierre Area Chamber)"
+      },
+      {
+        "label": "Email",
+        "value": "skatepierre1@gmail.com"
+      },
+      {
+        "label": "Phone",
+        "value": "(605) 280-7881, from the Google listing (not on the association's site)"
+      },
+      {
+        "label": "Public skating",
+        "value": "Year-round per Travel South Dakota; the last Sunday open-skate time we found was 1 PM to 3 PM (Jan 2020)"
+      },
+      {
+        "label": "Listing hours",
+        "value": "Mon to Fri 3:15 PM to 9 PM; Sun 1 PM to 3 PM; Sat closed (Google)"
+      },
+      {
+        "label": "Beginner hockey",
+        "value": "Huff N Puff Beginners, Wednesday evenings, rink opens 6:30 PM, $8 (club site snippet)"
+      }
+    ],
+    "prices": {
+      "intro": "PAYSA does not publish a current public-skate price list that we could read. These are the last figures we found, from the Pierre Area Chamber's January 2020 newsletter, plus the current beginner hockey fee from the club's site.",
+      "rows": [
+        {
+          "label": "Sunday open skate, per skater (Jan 2020, may have changed)",
+          "value": "$3"
+        },
+        {
+          "label": "Skate rental (Jan 2020, may have changed)",
+          "value": "$2"
+        },
+        {
+          "label": "Huff N Puff Beginners, Wednesday evening (club site)",
+          "value": "$8"
+        }
+      ],
+      "notes": [
+        "Treat the 2020 figures as a floor, not a quote. Ask what admission and rental cost this season."
+      ],
+      "sources": [
+        {
+          "label": "Pierre Area Chamber newsletter, Jan 2020",
+          "url": "https://myemail.constantcontact.com/News-from-Pierre-Area-Chamber-of-Commerce.html?aid=UxCo3mJyUNg&soid=1103023679326"
+        },
+        {
+          "label": "Travel South Dakota ice skating guide",
+          "url": "https://www.travelsouthdakota.com/trip-ideas/ice-skating-ice-hockey"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "programs-pierre",
+        "heading": "Programs at the Pierre rink",
+        "paragraphs": [
+          "Travel South Dakota says PAYSA offers hockey, broomball, curling and figure skating for all ages and skill levels, and the Central South Dakota Skating Club (figure skating) skates here. The beginner hockey night called Huff N Puff Beginners runs on Wednesday evenings, with the rink opening at 6:30 PM.",
+          "Class dates, levels and fees were not readable on the association's site, which blocks automated page loads. Ask by email for the current list."
+        ],
+        "sources": [
+          {
+            "label": "Travel South Dakota",
+            "url": "https://www.travelsouthdakota.com/trip-ideas/ice-skating-ice-hockey"
+          }
+        ]
+      }
+    ],
+    "parking": {
+      "parking": [
+        "The Pierre Area Chamber described the rink as at 1610 N. Lowell Ave behind Walmart. No parking rules or fees are published."
+      ],
+      "transit": [
+        "No public transit directions are published."
+      ],
+      "sources": []
+    },
+    "amenities": [
+      "Skate rental offered in 2020 ($2); ask whether it is available now",
+      "Hockey, broomball, curling and figure skating programs (Travel South Dakota)",
+      "Home of the Central South Dakota Skating Club"
+    ],
+    "food": {
+      "intro": "Pierre restaurants closest to the Lowell Avenue rink. Approximate driving distances from the rink's map pin.",
+      "items": [
+        {
+          "name": "Pizza Ranch",
+          "address": "800 W Dakota Ave, Pierre",
+          "distance": "About 4.7 miles, 7 minutes by car",
+          "hours": "Sun to Thu 11 AM to 9 PM; Fri and Sat 11 AM to 10 PM",
+          "note": "Pizza restaurant.",
+          "url": ""
+        },
+        {
+          "name": "Mad Mary's Steakhouse & Saloon",
+          "address": "110 E Dakota Ave, Pierre",
+          "distance": "About 4.2 miles, 6 minutes by car",
+          "hours": "Mon to Sat 5 PM to 9 PM; closed Sunday",
+          "note": "Sit-down steakhouse and saloon.",
+          "url": ""
+        },
+        {
+          "name": "Perkins",
+          "address": "217 E Hustan Ave, Fort Pierre",
+          "distance": "About 5.4 miles, 8 minutes by car",
+          "hours": "Sun to Tue and Thu 6 AM to 10 PM; Wed closed; Fri and Sat 6 AM to 11 PM",
+          "note": "Family diner across the Missouri River.",
+          "url": "https://www.perkinsrestaurants.com/"
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Things to do near the rink. Approximate driving distances from the rink's map pin.",
+      "items": [
+        {
+          "name": "South Dakota State Capitol",
+          "address": "500 E Capitol Ave, Pierre",
+          "distance": "About 2.7 miles, 6 minutes by car",
+          "note": "Free self-guided tours. Christmas at the Capitol runs Dec 9 to 26, and the Capitol is open daily 8 AM to 10 PM during it.",
+          "url": "https://www.travelsouthdakota.com/events/christmas-capitol"
+        },
+        {
+          "name": "South Dakota Cultural Heritage Center",
+          "address": "900 Governors Dr, Pierre",
+          "distance": "About 2.6 miles, 6 minutes by car",
+          "note": "State history museum. Open Tue to Sat 10 AM to 4:30 PM and Sun 1 PM to 4:30 PM; closed Monday.",
+          "url": "https://history.sd.gov/Museum/"
+        },
+        {
+          "name": "Oahe Dam Visitor Center",
+          "address": "Near Pierre",
+          "distance": "About 10 miles by car (approximate, from an approximate map point)",
+          "note": "Army Corps visitor center at Oahe Dam. Winter hours are Mon to Fri 10 AM to 4 PM, so confirm before you go.",
+          "url": "https://www.sdmissouririver.com/directory/view/oahe-dam-visitor-center/"
+        }
+      ]
+    },
+    "tips": [
+      "Email before you plan a trip. The association is volunteer-run and its public schedule is not posted online.",
+      "Ask whether the ice is booked for hockey or practice on the day you want to skate.",
+      "Bring gloves, and a helmet if you have one. We could not confirm what rental gear is offered."
+    ],
+    "confirm": [
+      "The 2026-27 public skate days and times",
+      "Current admission and skate rental prices",
+      "Parking and building access details",
+      "Party, rental and lesson prices",
+      "Helmet and outside food rules"
+    ],
+    "contact": {
+      "email": "skatepierre1@gmail.com",
+      "phone": "605-280-7881",
+      "phoneNote": "from the Google listing, not confirmed by the association"
+    },
+    "sources": [
+      {
+        "label": "PAYSA website",
+        "url": "http://www.skatepierre.com/"
+      },
+      {
+        "label": "Travel South Dakota ice skating guide",
+        "url": "https://www.travelsouthdakota.com/trip-ideas/ice-skating-ice-hockey"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What are the public skating hours at PAYSA in Pierre?",
+        "a": "We could not find a current public skate schedule. Google lists the rink as open Monday to Friday 3:15 PM to 9 PM and Sunday 1 PM to 3 PM, closed Saturday, but those are building hours that may include practices. The last open-skate time we found was Sunday 1 PM to 3 PM in January 2020. Email skatepierre1@gmail.com to confirm."
+      },
+      {
+        "q": "How much does it cost to skate at the Pierre ice rink?",
+        "a": "No current price is published. A January 2020 chamber newsletter listed $3 to skate and $2 to rent skates for Sunday open skate. The club's site lists $8 for its Wednesday Huff N Puff Beginners hockey night. Ask the rink for this season's prices."
+      },
+      {
+        "q": "Is the Pierre rink open all year?",
+        "a": "Travel South Dakota says PAYSA offers year-round public skating, plus hockey, broomball, curling and figure skating programs. Confirm the schedule for the day you plan to visit."
+      },
+      {
+        "q": "Where is the PAYSA ice rink?",
+        "a": "1610 N. Lowell Avenue, Pierre, SD 57501, described by the Pierre Area Chamber as behind Walmart."
+      },
+      {
+        "q": "Does PAYSA offer hockey or figure skating lessons?",
+        "a": "Yes, in general. Travel South Dakota says the association offers hockey, broomball, curling and figure skating courses for all ages, and a Wednesday-night Huff N Puff Beginners hockey session costs $8. Current class dates are not posted, so ask by email."
+      },
+      {
+        "q": "What can we do near the Pierre ice rink?",
+        "a": "The South Dakota State Capitol is about 2.7 miles away with free self-guided tours, and the Cultural Heritage Center is about 2.6 miles away. Pizza Ranch is about 4.7 miles away."
+      }
+    ]
+  },
+  "ChIJUaK41Op9wokR5dJHNdGNI9g": {
+    "rink": "De Matteis Ice Rink",
+    "checked": "2026-12-09",
+    "checkedLabel": "Dec 9, 2026",
+    "operatorUrl": "https://thescny.org/de-matteis-ice-rink/",
+    "operatorLabel": "the Skating Club of New York page",
+    "notice": "De Matteis Ice Rink does not publish a current schedule or price list that we could find, and listings disagree on whether it is indoor or outdoor and whether it runs year-round. The figures below are from 2020 and are marked as dated. Call (516) 683-0303 before you go.",
+    "intro": "De Matteis Ice Rink is the rink at the De Matteis Pavilion at RXR Plaza (once called Reckson Plaza) in Uniondale, Long Island. The Skating Club of New York lists it on a 2018 page, which has no session times or prices. This guide shows what has been published and what to ask.",
+    "glance": [
+      {
+        "label": "Address",
+        "value": "102 RXR Plaza, Uniondale, NY 11556"
+      },
+      {
+        "label": "Phone",
+        "value": "(516) 683-0303"
+      },
+      {
+        "label": "Current hours",
+        "value": "Not published online. Call before you go."
+      },
+      {
+        "label": "Current prices",
+        "value": "Not published. Older reports: $10 adult, $6 child, $5 rental (Jan 2020)."
+      },
+      {
+        "label": "Nearby public skate alternative",
+        "value": "Northwell Health Ice Center, 1.5 miles: $16 admission, $7 rental"
+      }
+    ],
+    "prices": {
+      "intro": "No current price list is published for De Matteis. The most reliable published prices we found are from Long Island Press in January 2020, and they are likely out of date.",
+      "rows": [
+        {
+          "label": "Adult admission (Jan 2020)",
+          "value": "$10"
+        },
+        {
+          "label": "Child under 12 (Jan 2020)",
+          "value": "$6"
+        },
+        {
+          "label": "Skate rental (Jan 2020)",
+          "value": "$5"
+        }
+      ],
+      "notes": [
+        "A 2025 unofficial blog post quoted higher prices, about $16 for adults, $15 for children and $8 for rentals. We did not use those as current because the rink does not confirm them.",
+        "Ask whether walk-ups, season passes or group rates are available this season."
+      ],
+      "sources": [
+        {
+          "label": "Long Island Press, Jan 16, 2020",
+          "url": "https://www.longislandpress.com/2020/01/16/where-to-ice-skate-on-long-island/"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "sessions",
+        "heading": "Public skating sessions",
+        "paragraphs": [
+          "Long Island Press reported in January 2020 that public skating ran 6 PM to 9:30 PM on weeknights, with weekend sessions every two hours from noon to 9:30 PM. That schedule is more than six years old, and we found no current one, so call the rink for this season's session times and dates.",
+          "Third-party rink directories tag this rink for public sessions, birthday parties and hockey, but none that we found show dates or prices."
+        ],
+        "sources": [
+          {
+            "label": "Long Island Press, Jan 16, 2020",
+            "url": "https://www.longislandpress.com/2020/01/16/where-to-ice-skate-on-long-island/"
+          },
+          {
+            "label": "Skating Club of New York",
+            "url": "https://thescny.org/de-matteis-ice-rink/"
+          }
+        ]
+      }
+    ],
+    "parking": {
+      "parking": [
+        "We found no published parking details for the rink. Ask which lot to use and whether there is a fee when you call."
+      ],
+      "transit": [
+        "No bus or train directions are published for the rink."
+      ],
+      "sources": []
+    },
+    "amenities": [
+      "Concessions were reported in 2020 (Long Island Press)",
+      "Skate rental was offered in 2020 ($5)",
+      "Listed with the Skating Club of New York (2018 page)"
+    ],
+    "food": {
+      "intro": "Fast, casual places a short drive away on Hempstead Turnpike and in Mitchel Field. Approximate driving distances from the rink's map pin.",
+      "items": [
+        {
+          "name": "Chipotle",
+          "address": "1166 Hempstead Tpke, Uniondale",
+          "distance": "About 0.9 mile, 3 minutes by car",
+          "hours": "Daily 10:45 AM to 11 PM",
+          "note": "Quick burritos and bowls.",
+          "url": "https://locations.chipotle.com/ny/uniondale/1166-hempstead-tpke"
+        },
+        {
+          "name": "Pantano's Gourmet Eats",
+          "address": "1150 Hempstead Tpke, Uniondale",
+          "distance": "About 0.9 mile, 2 minutes by car",
+          "hours": "Mon to Fri 6:45 AM to 4:45 PM; Sat 7 AM to 3:45 PM; Sun 8 AM to 3 PM (place listing, so call to confirm)",
+          "note": "Gourmet deli.",
+          "url": ""
+        },
+        {
+          "name": "BelCrest Deli",
+          "address": "621 Chestnut St, Mitchel Field",
+          "distance": "About 2.3 miles, 6 minutes by car",
+          "hours": "Mon to Fri 6 AM to 5 PM; weekends 7 AM to 2 PM (place listing, so call to confirm)",
+          "note": "Deli.",
+          "url": ""
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Things to do near the rink. Approximate driving distances from the rink's map pin.",
+      "items": [
+        {
+          "name": "Nassau Veterans Memorial Coliseum",
+          "address": "1255 Hempstead Tpke, Uniondale",
+          "distance": "About 1.3 miles, 4 minutes by car",
+          "note": "The county arena on Hempstead Turnpike. Event schedules vary, so check its calendar before you go.",
+          "url": ""
+        },
+        {
+          "name": "Northwell Health Ice Center",
+          "address": "Eisenhower Park, 200 Merrick Ave, East Meadow",
+          "distance": "About 1.5 miles, 4 minutes by car",
+          "note": "Public skate is $16 with $7 skate rental. Sessions sell out, so buy online. Upcoming: Fri Dec 11 9:15 to 11:15 PM, Sat Dec 12 1 to 3 PM, Sun Dec 13 6:15 to 8:15 PM. Phone 516-441-0070.",
+          "url": "https://www.northwellhealthicecenter.com/publicskating"
+        },
+        {
+          "name": "Cradle of Aviation Museum",
+          "address": "Charles Lindbergh Blvd, Garden City",
+          "distance": "About 1.8 miles, 5 minutes by car",
+          "note": "Aerospace museum with 75+ aircraft and a planetarium. Open Tue to Sun 10 AM to 5 PM; planetarium shows $12 adults, $11 children and seniors.",
+          "url": "https://www.cradleofaviation.org/"
+        }
+      ]
+    },
+    "tips": [
+      "Call (516) 683-0303 before you go, since we could not verify current sessions.",
+      "If De Matteis is not skating, Northwell Health Ice Center in Eisenhower Park has posted public sessions this week, but buy tickets online first."
+    ],
+    "confirm": [
+      "Whether the rink is open this season and on which dates",
+      "Current public skate sessions and prices",
+      "Skate rental price and size range",
+      "Lessons, hockey, party and private rental options",
+      "Parking location and fees",
+      "Whether the rink is indoor or outdoor"
+    ],
+    "contact": {
+      "phone": "(516) 683-0303"
+    },
+    "sources": [
+      {
+        "label": "Skating Club of New York, De Matteis page",
+        "url": "https://thescny.org/de-matteis-ice-rink/"
+      },
+      {
+        "label": "Long Island Press, Jan 16, 2020",
+        "url": "https://www.longislandpress.com/2020/01/16/where-to-ice-skate-on-long-island/"
+      },
+      {
+        "label": "Northwell Health Ice Center",
+        "url": "https://www.northwellhealthicecenter.com/publicskating"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much does De Matteis Ice Rink cost?",
+        "a": "No current price is published. Long Island Press reported $10 for adults, $6 for children under 12 and $5 skate rental in January 2020, and those prices are likely to have changed. Call (516) 683-0303 for current rates."
+      },
+      {
+        "q": "What are the public skating hours at De Matteis Ice Rink?",
+        "a": "We found no current schedule. In January 2020 Long Island Press reported weeknight sessions from 6 PM to 9:30 PM and weekend sessions every two hours from noon to 9:30 PM. Call (516) 683-0303 to confirm this season's sessions."
+      },
+      {
+        "q": "Where is De Matteis Ice Rink?",
+        "a": "At the De Matteis Pavilion at 102 RXR Plaza, Uniondale, NY 11556 (formerly Reckson Plaza), near Hempstead Turnpike and Nassau Coliseum."
+      },
+      {
+        "q": "Is De Matteis Ice Rink indoors or outdoors?",
+        "a": "Sources disagree. Long Island Press described it as an outdoor rink, while some directories describe it as a covered pavilion. Ask the rink before you go."
+      },
+      {
+        "q": "Is there another ice rink near Uniondale?",
+        "a": "Yes. Northwell Health Ice Center in Eisenhower Park, about 1.5 miles away, sells public skate tickets for $16 plus $7 skate rental. It lists sessions on Dec 11, 12 and 13 and sells out, so buy online."
+      },
+      {
+        "q": "What is there to eat near De Matteis Ice Rink?",
+        "a": "Chipotle and Pantano's Gourmet Eats are both about 0.9 mile away on Hempstead Turnpike, and BelCrest Deli is about 2.3 miles away in Mitchel Field."
+      }
+    ]
+  },
+  "ChIJKwp9xznRyIARzjeNyhMgNjo": {
+    "rink": "Winter's Village at Green Valley Ranch",
+    "checked": "2026-12-09",
+    "checkedLabel": "Dec 9, 2026",
+    "operatorUrl": "http://www.wintersvillage.com/gvr/",
+    "operatorLabel": "the Winter's Village page",
+    "notice": "We could not confirm that Winter's Village at Green Valley Ranch is operating this season. Its website could not be read from our tools, no 2026-27 dates or prices were found, and the Green Valley holiday calendar (published Nov 2026) lists other resort attractions but no ice rink. Call (702) 617-7777 before you go.",
+    "intro": "Winter's Village is the holiday ice skating attraction listed at Green Valley Ranch Resort in Henderson, Nevada, a Station Casinos property. This page records what we could verify and what to ask, and it lists what is happening nearby this season so a trip is not wasted.",
+    "glance": [
+      {
+        "label": "Address",
+        "value": "2300 Paseo Verde Pkwy, Henderson, NV 89052 (Green Valley Ranch Resort)"
+      },
+      {
+        "label": "Phone",
+        "value": "(702) 617-7777"
+      },
+      {
+        "label": "2026-27 season",
+        "value": "Not confirmed"
+      },
+      {
+        "label": "Hours and prices",
+        "value": "Not published where we could read. Ask before you go."
+      }
+    ],
+    "sections": [
+      {
+        "id": "status",
+        "heading": "Is the rink open this winter?",
+        "paragraphs": [
+          "As of Dec 9, 2026 we found no 2026-27 opening date, session schedule or ticket price for Winter's Village at Green Valley Ranch. A review once mentioned $25 tickets, but we could not confirm it and it may be old.",
+          "The resort's holiday attractions that we could confirm this season are listed under Things to do. If the rink is closed, those are the nearby options."
+        ],
+        "sources": [
+          {
+            "label": "Green Valley holiday calendar",
+            "url": "https://kristibadolato.com/blog/green-valleys-holiday-calendar-from-thanksgiving-weekend-through-jan-3"
+          },
+          {
+            "label": "Winter's Village at GVR",
+            "url": "http://www.wintersvillage.com/gvr/"
+          }
+        ]
+      }
+    ],
+    "parking": {
+      "parking": [
+        "The rink is on the Green Valley Ranch Resort grounds. Parking rules and fees are not published for the rink, so ask at the resort."
+      ],
+      "transit": [
+        "No transit directions are published."
+      ],
+      "sources": []
+    },
+    "amenities": [],
+    "food": {
+      "intro": "Dining inside Green Valley Ranch Resort, as listed by a local holiday guide. Hours were not published, so call the resort.",
+      "items": [
+        {
+          "name": "Hank's Fine Steaks & Martinis",
+          "address": "Green Valley Ranch Resort",
+          "distance": "On the resort grounds",
+          "note": "Resort restaurant. Ask for current hours.",
+          "url": ""
+        },
+        {
+          "name": "Pizza Rock",
+          "address": "Green Valley Ranch Resort",
+          "distance": "On the resort grounds",
+          "note": "Resort restaurant. Ask for current hours.",
+          "url": ""
+        },
+        {
+          "name": "Bottiglia",
+          "address": "Green Valley Ranch Resort",
+          "distance": "On the resort grounds",
+          "note": "Resort restaurant. Ask for current hours.",
+          "url": ""
+        },
+        {
+          "name": "Lucky Penny",
+          "address": "Green Valley Ranch Resort",
+          "distance": "On the resort grounds",
+          "note": "Resort restaurant. Ask for current hours.",
+          "url": ""
+        },
+        {
+          "name": "The Bake Shop",
+          "address": "Green Valley Ranch Resort",
+          "distance": "On the resort grounds",
+          "note": "Resort bake shop. Ask for current hours.",
+          "url": ""
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Holiday attractions near the rink, from a Green Valley holiday calendar published in November 2026.",
+      "items": [
+        {
+          "name": "Winter at the Terrace",
+          "address": "The Backyard Terrace, Green Valley Ranch Resort",
+          "distance": "On the resort grounds",
+          "hours": "Nov 27 to Dec 27. Sun to Thu 4 PM to 9 PM; Fri and Sat 4 PM to 11 PM",
+          "note": "A 21+ pop-up lounge with fire pits and igloos; reservations 702-617-7744; listed at $100 to $250.",
+          "url": "https://kristibadolato.com/blog/green-valleys-holiday-calendar-from-thanksgiving-weekend-through-jan-3"
+        },
+        {
+          "name": "The District at Green Valley Ranch",
+          "address": "2240 Village Walk Dr, Henderson",
+          "distance": "About 0.6 mile, 3 minutes by car",
+          "note": "Thursday farmers market, last one Dec 17, 10 AM to 2 PM, and Makers Hive Market on Dec 19 from 11 AM to 4 PM.",
+          "url": "https://kristibadolato.com/blog/green-valleys-holiday-calendar-from-thanksgiving-weekend-through-jan-3"
+        },
+        {
+          "name": "Ethel M Holiday Cactus Garden",
+          "address": "Ethel M Chocolates, Henderson",
+          "distance": "About 5.0 miles, 11 minutes by car",
+          "hours": "Until Jan 3, 5 PM to 10 PM; closes 8 PM on Dec 24, Dec 31 and Jan 1; closed Dec 25",
+          "note": "Admission $3; children under 2 and ages 65+ free.",
+          "url": "https://kristibadolato.com/blog/green-valleys-holiday-calendar-from-thanksgiving-weekend-through-jan-3"
+        }
+      ]
+    },
+    "tips": [
+      "Call (702) 617-7777 first. If Winter's Village is not running, the Terrace and The District are close by.",
+      "Winter at the Terrace is 21 and over."
+    ],
+    "confirm": [
+      "Whether Winter's Village is running in 2026-27, and its dates",
+      "Session times and ticket prices",
+      "Skate rental and lesson options",
+      "Parking location and fees",
+      "Restaurant hours in the resort"
+    ],
+    "contact": {
+      "phone": "(702) 617-7777"
+    },
+    "sources": [
+      {
+        "label": "Winter's Village at GVR",
+        "url": "http://www.wintersvillage.com/gvr/"
+      },
+      {
+        "label": "Green Valley holiday calendar",
+        "url": "https://kristibadolato.com/blog/green-valleys-holiday-calendar-from-thanksgiving-weekend-through-jan-3"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is Winter's Village at Green Valley Ranch open this winter?",
+        "a": "We could not confirm it. As of December 9, 2026 we found no 2026-27 dates or prices, and a Green Valley holiday calendar published in November lists other resort attractions but no ice rink. Call (702) 617-7777 before you go."
+      },
+      {
+        "q": "How much does it cost to ice skate at Winter's Village?",
+        "a": "No current price is published where we could read it. A past review mentioned $25 tickets, which we could not confirm. Ask the resort for this season's price."
+      },
+      {
+        "q": "Where is Winter's Village ice skating?",
+        "a": "At Green Valley Ranch Resort, 2300 Paseo Verde Pkwy, Henderson, NV 89052."
+      },
+      {
+        "q": "What else is happening at Green Valley Ranch this holiday season?",
+        "a": "Winter at the Terrace, a 21+ pop-up lounge with fire pits and igloos, runs Nov 27 to Dec 27. The District at Green Valley Ranch has a Thursday farmers market through Dec 17 and a Makers Hive Market on Dec 19. Ethel M's Holiday Cactus Garden runs until Jan 3."
+      },
+      {
+        "q": "Is there parking at Winter's Village?",
+        "a": "The rink is on the resort grounds. Parking details and fees were not published, so ask the resort."
+      }
+    ]
+  },
+  "ChIJe8AVfbrIt4kRoaVLejQKKgg": {
+    "rink": "Silver Spring Ice Skating at Veterans Plaza",
+    "checked": "2026-12-09",
+    "checkedLabel": "Dec 9, 2026",
+    "operatorUrl": "https://visitmontgomery.com/events/ice-skating-at-veterans-plaza-2/",
+    "operatorLabel": "the Visit Montgomery 2026-27 listing",
+    "intro": "Silver Spring Ice Skating, run by Tristate Ice Management, is the covered outdoor rink at Veterans Plaza in downtown Silver Spring, Maryland. The 2026-27 season runs Dec 4, 2026 to Mar 1, 2027. The operator's own site was not readable from our tools, so these prices and hours come from Visit Montgomery and a rink guide that checked the operator's price list and hours on Nov 21, 2026.",
+    "glance": [
+      {
+        "label": "Address",
+        "value": "One Veterans Place (8523 Fenton St listing address), Silver Spring, MD 20910"
+      },
+      {
+        "label": "2026-27 season",
+        "value": "Dec 4, 2026 to Mar 1, 2027"
+      },
+      {
+        "label": "Admission",
+        "value": "Adults $13; children $12; seniors $12"
+      },
+      {
+        "label": "Skate rental",
+        "value": "$5"
+      },
+      {
+        "label": "Session length",
+        "value": "Tickets valid for up to 2 hours; online reservations open 2 weeks ahead"
+      },
+      {
+        "label": "Holiday hours",
+        "value": "Dec 19 to Jan 4: 10 AM to 11 PM daily"
+      },
+      {
+        "label": "Parking",
+        "value": "Town Square Garage, $1.25 an hour Mon to Sat; free Sundays and after 10 PM"
+      }
+    ],
+    "prices": {
+      "intro": "Prices from the operator's price list as reported by Ice Rink Guide (checked Nov 21, 2026) and Visit Montgomery. Reserved online tickets are discounted, according to the rink guide, so book ahead.",
+      "rows": [
+        {
+          "label": "Adults",
+          "value": "$13"
+        },
+        {
+          "label": "Children (under 18)",
+          "value": "$12"
+        },
+        {
+          "label": "Seniors (65+)",
+          "value": "$12"
+        },
+        {
+          "label": "Skate rental",
+          "value": "$5"
+        }
+      ],
+      "notes": [
+        "Admission tickets are valid for up to two hours.",
+        "The rink has more than 400 pairs of rental hockey and figure skates, toddler size 7 to adult size 14, including double blades for toddlers (Ice Rink Guide).",
+        "Group, party and private pricing were not published where we could read them."
+      ],
+      "sources": [
+        {
+          "label": "Visit Montgomery 2026-27 listing",
+          "url": "https://visitmontgomery.com/events/ice-skating-at-veterans-plaza-2/"
+        },
+        {
+          "label": "Ice Rink Guide, checked Nov 21, 2026",
+          "url": "https://icerinkguide.com/rinks/silver-spring-ice-skating"
+        }
+      ]
+    },
+    "hours": {
+      "intro": "Public skating hours for the 2026-27 season. Reserve online when you can.",
+      "rows": [
+        {
+          "days": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday"
+          ],
+          "label": "Monday and Tuesday and Wednesday and Thursday",
+          "value": "12:00 PM to 10:00 PM",
+          "opens": "12:00",
+          "closes": "22:00"
+        },
+        {
+          "days": [
+            "friday"
+          ],
+          "label": "Friday",
+          "value": "12:00 PM to 11:00 PM",
+          "opens": "12:00",
+          "closes": "23:00"
+        },
+        {
+          "days": [
+            "saturday"
+          ],
+          "label": "Saturday",
+          "value": "10:00 AM to 11:00 PM",
+          "opens": "10:00",
+          "closes": "23:00"
+        },
+        {
+          "days": [
+            "sunday"
+          ],
+          "label": "Sunday",
+          "value": "10:00 AM to 10:00 PM",
+          "opens": "10:00",
+          "closes": "22:00"
+        }
+      ],
+      "validFrom": "2026-12-04",
+      "validThrough": "2027-03-01",
+      "summary": "Mon to Thu 12-10 PM, Fri 12-11 PM, Sat 10 AM-11 PM, Sun 10 AM-10 PM, Dec 4, 2026 to Mar 1, 2027",
+      "googleNote": "These match the hours on the Google listing. The dates above are the 2026-27 season.",
+      "holiday": [
+        "Dec 19 to Jan 4: open 10 AM to 11 PM.",
+        "New Year's Eve: the rink closes at 9 PM.",
+        "Christmas Day hours were not listed. Ask before you go."
+      ],
+      "sources": [
+        {
+          "label": "Visit Montgomery 2026-27 listing",
+          "url": "https://visitmontgomery.com/events/ice-skating-at-veterans-plaza-2/"
+        }
+      ]
+    },
+    "events": {
+      "heading": "At Veterans Plaza this month",
+      "intro": "A weekly market at the plaza, from Downtown Silver Spring.",
+      "items": [
+        {
+          "date": "Sat, Dec 12",
+          "name": "FRESHFARM Market at Veterans Plaza",
+          "time": "9 AM to 1 PM"
+        },
+        {
+          "date": "Sat, Dec 19",
+          "name": "FRESHFARM Market at Veterans Plaza",
+          "time": "9 AM to 1 PM"
+        },
+        {
+          "date": "Sat, Dec 26",
+          "name": "FRESHFARM Market at Veterans Plaza",
+          "time": "9 AM to 1 PM"
+        }
+      ],
+      "source": {
+        "label": "Downtown Silver Spring",
+        "url": "https://silverspringdowntown.com/do/freshfarm-market-2"
+      }
+    },
+    "parking": {
+      "parking": [
+        "Town Square Garage (Garage 61), 801 Ellsworth Dr, is about 0.06 mile (straight line) from the rink. Montgomery County charges $1.25 an hour Mon to Sat, 7 AM to 10 PM. Parking is free on Sundays and after 10 PM.",
+        "Cameron Street garages charge $1.00 an hour Mon to Sat, 7 AM to 10 PM."
+      ],
+      "transit": [
+        "The Silver Spring Red Line Metro station is at 8400 Colesville Rd. Estimates of the walk to Veterans Place range from a short stroll (Downtown Silver Spring says downtown is about two blocks from the station) to about 15 minutes (Moovit), so allow extra time."
+      ],
+      "sources": [
+        {
+          "label": "Montgomery County Silver Spring parking",
+          "url": "https://www.montgomerycountymd.gov/department-transportation/about-mcdot/divisions/division-parking-management-dpm/silver-spring-facilities"
+        },
+        {
+          "label": "Downtown Silver Spring directions",
+          "url": "https://www.downtownsilverspring.com/hours-directions/"
+        }
+      ]
+    },
+    "programs": [
+      {
+        "title": "Lessons",
+        "text": "Last season (2025-26) the rink listed weekend classes: Saturday children-with-parents 8:25 to 8:50 AM, youth 7 to 15 at 9:00 to 9:25 AM, youth 4 to 6 at 9:25 to 9:50 AM; Sunday adult group 8:00 to 8:50 AM, youth 7 to 15 at 9:00 to 9:25 AM, youth 4 to 6 at 9:25 to 9:50 AM. The 2026-27 class schedule and prices were not confirmed, so ask before you plan around them."
+      },
+      {
+        "title": "Hockey, parties and private rentals",
+        "text": "The rink rents both hockey and figure skates. We found no published hockey sessions, party packages or private rental prices. Ask the rink."
+      }
+    ],
+    "amenities": [
+      "More than 400 rental skates, toddler size 7 to adult 14, with double blades for toddlers (Ice Rink Guide)",
+      "Covered pavilion rink at Veterans Plaza, next to the Civic Building (Ice Rink Guide)"
+    ],
+    "food": {
+      "intro": "Downtown Silver Spring restaurants within a short walk of the rink. Distances are approximate straight-line distances from the rink's map pin.",
+      "items": [
+        {
+          "name": "Chick-fil-A",
+          "address": "825 Ellsworth Dr, Silver Spring",
+          "distance": "About 0.05 mile (straight line), a one-minute walk",
+          "hours": "Mon to Sat 7:30 AM to 10 PM; closed Sunday",
+          "note": "Quick bites on the plaza block.",
+          "url": "https://www.chick-fil-a.com/locations/md/silver-spring-in-line"
+        },
+        {
+          "name": "Nando's PERi-PERi",
+          "address": "924 Ellsworth Dr, Silver Spring",
+          "distance": "About 0.13 mile (straight line)",
+          "hours": "Sun to Thu 10:30 AM to 10 PM; Fri and Sat 10:30 AM to 11 PM",
+          "note": "Peri-peri chicken restaurant.",
+          "url": "https://www.nandosperiperi.com/restaurants/silver-spring"
+        },
+        {
+          "name": "Lebanese Taverna",
+          "address": "8535 Fenton St, Silver Spring",
+          "distance": "About 0.07 mile (straight line)",
+          "hours": "Sun to Thu 11 AM to 8 PM; Fri and Sat 11 AM to 8:30 PM",
+          "note": "Lebanese mezze and grills.",
+          "url": "https://www.lebtav.com/"
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Things to do around the rink. Distances are approximate straight-line distances from the rink's map pin.",
+      "items": [
+        {
+          "name": "AFI Silver Theatre and Cultural Center",
+          "address": "8633 Colesville Rd, Silver Spring",
+          "distance": "About 0.13 mile (straight line)",
+          "note": "Tickets: $14 general, $11 seniors, students and military, $10 weekday matinees, $8 children 12 and under.",
+          "url": "https://silver.afi.com/how-to-buy-tickets/"
+        },
+        {
+          "name": "The Fillmore Silver Spring",
+          "address": "8656 Colesville Rd, Silver Spring",
+          "distance": "About 0.16 mile (straight line)",
+          "note": "Live Nation concert hall with December shows. Check its calendar for dates and ticket prices.",
+          "url": "https://www.fillmoresilverspring.com/"
+        },
+        {
+          "name": "FRESHFARM Market at Veterans Plaza",
+          "address": "Veterans Plaza",
+          "distance": "At the rink",
+          "note": "Saturdays Dec 12, 19 and 26, 9 AM to 1 PM.",
+          "url": "https://silverspringdowntown.com/do/freshfarm-market-2"
+        }
+      ]
+    },
+    "tips": [
+      "Book online ahead. Tickets are valid for up to two hours and reservations open two weeks before.",
+      "Saturday parking in the garages is charged ($1.25 an hour), so the free Sunday and after-10 PM rates can save money."
+    ],
+    "confirm": [
+      "Christmas Day and other holiday hours not listed",
+      "2026-27 lesson schedule and prices",
+      "Party, hockey and private rental information",
+      "Whether walk-up tickets are sold when sessions are reserved",
+      "Helmet, locker and outside food rules"
+    ],
+    "contact": {},
+    "sources": [
+      {
+        "label": "Visit Montgomery 2026-27 listing",
+        "url": "https://visitmontgomery.com/events/ice-skating-at-veterans-plaza-2/"
+      },
+      {
+        "label": "Ice Rink Guide",
+        "url": "https://icerinkguide.com/rinks/silver-spring-ice-skating"
+      },
+      {
+        "label": "Downtown Silver Spring 2025-26 classes",
+        "url": "https://silverspringdowntown.com/do/silver-spring-outdoor-ice-skating-rink-1"
+      },
+      {
+        "label": "Montgomery County parking",
+        "url": "https://www.montgomerycountymd.gov/department-transportation/about-mcdot/divisions/division-parking-management-dpm/silver-spring-facilities"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How much does ice skating cost at Veterans Plaza in Silver Spring?",
+        "a": "Adults pay $13, children $12 and seniors $12, and skate rental is $5, per the operator's price list as reported by Ice Rink Guide on November 21, 2026. Tickets are valid for up to two hours."
+      },
+      {
+        "q": "What are the Silver Spring ice skating hours?",
+        "a": "The 2026-27 season runs December 4, 2026 to March 1, 2027. Hours are Monday to Thursday noon to 10 PM, Friday noon to 11 PM, Saturday 10 AM to 11 PM and Sunday 10 AM to 10 PM. From December 19 to January 4 the rink is open 10 AM to 11 PM, and it closes at 9 PM on New Year's Eve."
+      },
+      {
+        "q": "Do I need to reserve tickets for Silver Spring Ice Skating?",
+        "a": "Online reservations open two weeks in advance, and Ice Rink Guide says reserved tickets are discounted. We could not confirm whether walk-up tickets are sold, so reserve online."
+      },
+      {
+        "q": "Where do I park for the Silver Spring ice rink?",
+        "a": "Town Square Garage at 801 Ellsworth Dr is next to the plaza and costs $1.25 an hour Monday to Saturday from 7 AM to 10 PM, with free parking on Sundays and after 10 PM. Cameron Street garages are $1.00 an hour."
+      },
+      {
+        "q": "Can I rent skates at Veterans Plaza?",
+        "a": "Yes, for $5. The rink has more than 400 pairs of hockey and figure skates from toddler size 7 to adult size 14, with double blades for toddlers."
+      },
+      {
+        "q": "Does Silver Spring Ice Skating offer lessons?",
+        "a": "Last season it listed weekend classes for children and adults: Saturday mornings from 8:25 AM and Sunday mornings from 8:00 AM. The 2026-27 class schedule and prices were not confirmed, so ask the rink."
+      },
+      {
+        "q": "What is near the Silver Spring ice rink?",
+        "a": "Chick-fil-A, Nando's and Lebanese Taverna are all within about 0.15 mile. AFI Silver Theatre is about 0.13 mile away and The Fillmore is about 0.16 mile away."
+      }
+    ]
   }
 }

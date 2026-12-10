@@ -145,11 +145,18 @@ How it works:
 - Title, description, lede and the address, hours and phone FAQs still go in `scripts/lib/rink-notes.mjs` for the same place id. Keep the title at 60 characters or fewer and the description at 150 to 160.
 - Every block carries source links. Put anything that no public page confirms under `confirm` so the page tells visitors to ask the rink. Do not publish template placeholders from operator sites (a page that still says `[OPEN]` or `$[ ]` is not a source).
 - Keep the ad slots as they are. The enriched sections sit above the existing mid ad.
-- Pick the next rink from the Search Console page report (28 days, individual listing pages only, no hubs or guides). Candidates after Tuxedo, with 28-day clicks / impressions to 2026-12-08: Grant Park Skating Rink, Hewlett NY (12 / 347); PAYSA Ice Rink, Pierre SD (12 / 175); Centennial Park Ice Skating and Volleyball Basin, Spring TX (10 / 57); De Matteis Ice Rink, Uniondale NY (9 / 199); Tristate Ice Management, Silver Spring MD (8 / 112); Winter's Village at Green Valley Ranch, Henderson NV (8 / 120); Fields of Ice, Turlock CA (7 / 1,544, already has a hand-written note, so convert it to the data model).
+- Pick the next rink from the Search Console page report (28 days, individual listing pages only, no hubs or guides). Candidates after the first six, with 28-day clicks / impressions to 2026-12-08: Fields of Ice, Turlock CA (7 / 1,544, already has a hand-written note, so convert it to the data model); LA Kings Holiday Ice at Pike Outlets, Long Beach CA (6 / 208); Butte Community Ice Center, Chico CA (6 / 188); North River Ames, Ames IA (6 / 26); Bobby Hull Ice Arena, Cicero IL (4 / 424). Skipped on purpose: Centennial Park Ice Skating and Volleyball Basin, Spring TX (10 / 57), which has no website, phone, rating or other sign that a rink exists. Consider a noindex or blocklist entry for it instead of enriching it.
+- Some operator sites block automated fetches (skatepierre.com, skatingatsilverspring.com, wintersvillage.com, thescny.org is a 2018 stub). When that happens, use tourism boards, county and city pages and dated news, label each fact with its source and date, and list the rest under `confirm`. Do not present old or unofficial prices as current.
+- Renderer options added with the second batch: `notice` (a boxed status line, used when a rink's season is unconfirmed), `operatorLabel`, `sections[]` (free paragraphs and lists), several sessions per day via `rows[].windows`, `hours.noStructuredHours` (show the table but skip JSON-LD when the schedule is last season's), optional `prices.rows`, `contact.phone`, and the `hours` block may be omitted so the Google hours stay (add `hoursCaution` in rink-notes).
 
 | Rink | Page | Enriched | 28-day clicks / impr. when picked |
 | --- | --- | --- | --- |
 | The Village Ice at The Village at Tuxedo Reserve | `/new-york/tuxedo-park/the-village-at-tuxedo-reserve/` | 2026-12-09 | 47 / 1,002 |
+| Grant Park Skating Rink, Hewlett NY | `/new-york/hewlett/grant-park-skating-rink/` | 2026-12-09 | 12 / 347 |
+| PAYSA Ice Rink, Pierre SD | `/south-dakota/pierre/paysa-ice-rink/` | 2026-12-09 | 12 / 175 |
+| De Matteis Ice Rink, Uniondale NY | `/new-york/uniondale/de-matteis-ice-rink/` | 2026-12-09 | 9 / 199 |
+| Winter's Village at Green Valley Ranch, Henderson NV | `/nevada/henderson/winter-s-village-at-green-valley-ranch/` | 2026-12-09 | 8 / 120 |
+| Silver Spring Ice Skating (Tristate Ice Management), MD | `/maryland/silver-spring/tristate-ice-management-ice-skating/` | 2026-12-09 | 8 / 112 |
 
 ## Daily ships
 
@@ -182,3 +189,16 @@ Search Console window used: 2026-11-11 to 2026-12-08, by page. The top individua
 - Title is now "Tuxedo Reserve Ice Rink: Village Ice Hours & Prices" and the description names the season, admission, rental and parking.
 - Build: `npm test`. All checks passed.
 - Next up: the next candidate in Enriched listings.
+
+### 2026-12-09 (enriched listings, batch of five)
+
+Search Console window used: 2026-11-11 to 2026-12-08, by page. The next five individual rink pages after Village Ice were: Grant Park Skating Rink (12 clicks / 347 impressions), PAYSA Ice Rink (12 / 175), De Matteis Ice Rink (9 / 199), Winter's Village at Green Valley Ranch (8 / 120) and Tristate Ice Management in Silver Spring (8 / 112). Centennial Park Ice Skating and Volleyball Basin, Spring TX (10 / 57) was skipped because no evidence of a real rink exists.
+
+- Grant Park: Nassau County fees ($10 / $6 with Leisure Pass, $15 / $10 without, $5 for seniors, veterans and others, $5 rental, season passes, ice rental) and the county's session flyer, which is titled 2025-2026. No 2026-27 flyer was posted, so the page says so and tells visitors to call 516-571-7821. Structured hours are skipped on purpose. The Google "Open 24 hours" entries are replaced by the flyer table.
+- PAYSA: only the building hours on Google, year-round public skating and programs from Travel South Dakota, and the 2020 Sunday open-skate times and prices (labeled old). Email skatepierre1@gmail.com is the contact. The Google hours table stays.
+- De Matteis: no current schedule or prices exist online. The page uses Long Island Press (Jan 2020) as dated figures, notes that sources disagree on indoor or outdoor, and points to the Northwell Health Ice Center public sessions 1.5 miles away.
+- Winter's Village: could not confirm the rink is running in 2026-27, and says so in a notice. The page lists resort dining and the confirmed holiday attractions nearby.
+- Silver Spring (Veterans Plaza): season Dec 4, 2026 to Mar 1, 2027, per-day hours, holiday hours, $13 / $12 / $12 admission, $5 rental, county garage rates, and last season's weekend classes (labeled 2025-26).
+- Each page has 5 or more FAQs, food and things to do with approximate distances, a "confirm with the rink" list, and the line "Prices and hours last checked Dec 9, 2026".
+- Build: `npm test`. All checks passed.
+- Next up: Fields of Ice (convert its hand-written note to the data model), then LA Kings Holiday Ice at Pike Outlets.
