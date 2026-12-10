@@ -20,6 +20,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLOG_FEATURED_POOL, DEFAULT_BLOG_FEATURED_ID, featuredImageForBlogPost, featuredImageForPath, loadLifestylePhotos, OUTDOOR_FEATURED_PAGES } from './lib/lifestyle.mjs';
+import { directionsTargets, telHref } from './lib/directions.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -32,6 +33,11 @@ const DATA_DATE_LABEL = importedAt && !Number.isNaN(importedAt.getTime())
   : null;
 loadLifestylePhotos(ROOT);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const decodeEntities = (s) => String(s || '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+function attrOf(tag, name) {
+  const match = tag.match(new RegExp(`\\s${name}="([^"]*)"`));
+  return match ? decodeEntities(match[1]) : '';
+}
 const ADS_TXT = 'google.com, pub-9332749804326149, DIRECT, f08c47fec0942fa0';
 const EMOJI = /\p{Extended_Pictographic}/u;
 
@@ -143,6 +149,139 @@ function checkRinkPage(file, html, path, rinkNodes) {
   } else if (node.priceRange) {
     warn(file, 'priceRange is set without a visible price');
   }
+
+  const aside = (html.match(/<aside class="detail-side">[\s\S]*?<\/aside>/) || [])[0] || '';
+  if (!aside) {
+    warn(file, 'rink page is missing the visit sidebar');
+    return;
+  }
+  const directions = (aside.match(/<a class="btn btn-primary btn-block"[^>]*>Get directions<\/a>/) || [])[0] || '';
+  if (!directions) {
+    warn(file, 'rink page sidebar is missing Get directions');
+  } else {
+    const href = attrOf(directions, 'href');
+    const apple = attrOf(directions, 'data-apple-maps');
+    const aria = attrOf(directions, 'aria-label');
+    const dest = `${node.geo?.latitude},${node.geo?.longitude}`;
+    if (!href.startsWith(`https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving`)) {
+      warn(file, `Get directions href is ${href}`);
+    }
+    if (/[?&]origin=/.test(href)) warn(file, 'Get directions sets an origin');
+    if (apple !== `https://maps.apple.com/?daddr=${dest}&dirflg=d`) warn(file, `Apple Maps href is ${apple}`);
+    if (/[?&]saddr=/.test(apple)) warn(file, 'Apple Maps sets a start address');
+    if (aria !== `Get directions to ${node.name}`) warn(file, `directions aria-label is ${aria}`);
+    if (!/target="_blank"/.test(directions) || !/rel="nofollow noopener noreferrer"/.test(directions)) {
+      warn(file, 'Get directions is missing a new-tab rel');
+    }
+  }
+  const call = (aside.match(/<a class="btn btn-outline btn-block"[^>]*>Call Now<\/a>/) || [])[0] || '';
+  const phoneHref = decodeEntities((aside.match(/<dt>Phone<\/dt><dd><a href="(tel:[^"]+)"/) || [])[1] || '');
+  if (phoneHref) {
+    if (!call) warn(file, 'sidebar phone has no Call Now button');
+    else if (attrOf(call, 'href') !== phoneHref) warn(file, `Call Now href ${attrOf(call, 'href')} != ${phoneHref}`);
+    else if (attrOf(call, 'aria-label') !== `Call ${node.name}`) warn(file, `Call Now aria-label is ${attrOf(call, 'aria-label')}`);
+    if (directions && call && aside.indexOf(directions) > aside.indexOf(call)) warn(file, 'Call Now is before Get directions');
+  } else if (call) {
+    warn(file, 'Call Now is present without a phone number');
+  } else if (!aside.includes('<dt>Phone</dt><dd><span class="missing">Not listed</span>')) {
+    warn(file, 'phone fact is neither a number nor Not listed');
+  }
+}
+
+function checkListingCtas(file, html) {
+  if (!html.includes('class="entry') && !html.includes('rink-card')) return;
+  const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+  let entryWarned = false;
+  for (const match of markup.matchAll(/<li class="entry(?: entry-compact)?"[\s\S]*?<\/li>/g)) {
+    if (entryWarned) break;
+    const entry = match[0];
+    const directions = (entry.match(/<a class="btn btn-outline btn-sm"[^>]*>Get directions<\/a>/) || [])[0] || '';
+    if (!directions) {
+      warn(file, 'rink listing is missing Get directions');
+      entryWarned = true;
+      break;
+    }
+    const href = attrOf(directions, 'href');
+    const apple = attrOf(directions, 'data-apple-maps');
+    const aria = attrOf(directions, 'aria-label');
+    if (!href.startsWith('https://www.google.com/maps/dir/?api=1&destination=') || !href.includes('travelmode=driving') || /[?&]origin=/.test(href)) {
+      warn(file, `listing Get directions URL is ${href}`);
+      entryWarned = true;
+    }
+    if (!apple.startsWith('https://maps.apple.com/?daddr=') || !apple.includes('dirflg=d') || /[?&]saddr=/.test(apple)) {
+      warn(file, `listing Apple Maps URL is ${apple}`);
+      entryWarned = true;
+    }
+    if (!aria.startsWith('Get directions to ')) {
+      warn(file, `listing directions aria-label is ${aria}`);
+      entryWarned = true;
+    }
+    if (entry.includes('Phone not listed') && entry.includes('>Call Now</a>')) {
+      warn(file, 'Call Now is shown for a rink with no phone');
+      entryWarned = true;
+    }
+    const numberLink = entry.match(/<a href="(tel:[^"]+)">/);
+    if (numberLink && !entry.includes('>Call Now</a>')) {
+      warn(file, 'listing with a phone number is missing Call Now');
+      entryWarned = true;
+    }
+    const call = (entry.match(/<a class="btn btn-outline btn-sm"[^>]*>Call Now<\/a>/) || [])[0] || '';
+    if (call) {
+      const tel = attrOf(call, 'href');
+      if (!/^tel:\+?\d{10,}$/.test(tel)) {
+        warn(file, `Call Now href is ${tel}`);
+        entryWarned = true;
+      }
+      if (!attrOf(call, 'aria-label').startsWith('Call ')) {
+        warn(file, 'Call Now aria-label is missing the rink name');
+        entryWarned = true;
+      }
+      if (entry.indexOf('>Get directions</a>') > entry.indexOf('>Call Now</a>')) {
+        warn(file, 'Call Now appears before Get directions');
+        entryWarned = true;
+      }
+    }
+  }
+  let cardWarned = false;
+  for (const match of markup.matchAll(/<article class="card rink-card[\s\S]*?<\/article>/g)) {
+    if (cardWarned) break;
+    const card = match[0];
+    const directions = (card.match(/<a class="btn btn-outline btn-sm"[^>]*>Get directions<\/a>/) || [])[0] || '';
+    if (!directions) {
+      warn(file, 'rink card is missing Get directions');
+      cardWarned = true;
+      break;
+    }
+    const href = attrOf(directions, 'href');
+    const apple = attrOf(directions, 'data-apple-maps');
+    if (!href.startsWith('https://www.google.com/maps/dir/?api=1&destination=') || !href.includes('travelmode=driving') || /[?&]origin=/.test(href)) {
+      warn(file, `rink card Get directions URL is ${href}`);
+      cardWarned = true;
+    }
+    if (!apple.startsWith('https://maps.apple.com/?daddr=') || !apple.includes('dirflg=d')) {
+      warn(file, `rink card Apple Maps URL is ${apple}`);
+      cardWarned = true;
+    }
+    if (!attrOf(directions, 'aria-label').startsWith('Get directions to ')) {
+      warn(file, 'rink card directions aria-label is missing the rink name');
+      cardWarned = true;
+    }
+    const call = (card.match(/<a class="btn btn-outline btn-sm"[^>]*>Call Now<\/a>/) || [])[0] || '';
+    if (call) {
+      if (!/^tel:\+?\d{10,}$/.test(attrOf(call, 'href'))) {
+        warn(file, `rink card Call Now href is ${attrOf(call, 'href')}`);
+        cardWarned = true;
+      }
+      if (!attrOf(call, 'aria-label').startsWith('Call ')) {
+        warn(file, 'rink card Call Now aria-label is missing the rink name');
+        cardWarned = true;
+      }
+      if (card.indexOf('>Get directions</a>') > card.indexOf('>Call Now</a>')) {
+        warn(file, 'rink card Call Now appears before Get directions');
+        cardWarned = true;
+      }
+    }
+  }
 }
 
 const urlPathFor = (file) => {
@@ -223,6 +362,7 @@ for (const file of htmlFiles) {
     }
   }
   if (rinkNodes.length) checkRinkPage(file, html, path, rinkNodes);
+  checkListingCtas(file, html);
 
   if (path === '/') {
     for (const img of markup.matchAll(/<img\b[^>]*>/g)) {
@@ -507,6 +647,37 @@ for (const pagePath of blogPostPaths) {
   }
   const robots = readFileSync(join(DIST, 'robots.txt'), 'utf8');
   if (!robots.includes('Disallow: /download/')) errors.push('robots.txt does not disallow /download/');
+}
+
+{
+  const coords = directionsTargets({
+    name: 'Test Rink', lat: 34.6, lng: -86.5, placeId: 'ChIJtest',
+    fullAddress: '1 Main St, City, AL 35000', street: '1 Main St', phone: '+1 256-555-0100',
+  });
+  if (!coords || coords.kind !== 'coordinates') errors.push('directions: coordinates were not preferred');
+  if (coords?.google !== 'https://www.google.com/maps/dir/?api=1&destination=34.6,-86.5&travelmode=driving&destination_place_id=ChIJtest') {
+    errors.push(`directions: google coordinate URL is ${coords?.google}`);
+  }
+  if (coords?.apple !== 'https://maps.apple.com/?daddr=34.6,-86.5&dirflg=d') errors.push(`directions: apple coordinate URL is ${coords?.apple}`);
+  if (/[?&]origin=/.test(coords?.google || '') || /[?&]saddr=/.test(coords?.apple || '')) errors.push('directions: a start point was set');
+
+  const addressed = directionsTargets({ name: 'Pond Rink', city: 'Anchorage', stateCode: 'AK', fullAddress: 'Anchorage, AK 99501' });
+  const query = encodeURIComponent('Pond Rink, Anchorage, AK 99501');
+  if (addressed?.kind !== 'address' || addressed.google !== `https://www.google.com/maps/dir/?api=1&destination=${query}&travelmode=driving`) {
+    errors.push(`directions: google address URL is ${addressed?.google}`);
+  }
+  if (addressed?.apple !== `https://maps.apple.com/?daddr=${query}&dirflg=d`) errors.push(`directions: apple address URL is ${addressed?.apple}`);
+
+  const streetOnly = directionsTargets({ name: 'Street Rink', street: '10 Ice Rd', city: 'Boise', stateCode: 'ID', postalCode: '83702' });
+  if (!streetOnly?.google.includes(encodeURIComponent('Street Rink, 10 Ice Rd, Boise, ID, 83702'))) {
+    errors.push(`directions: street fallback is ${streetOnly?.google}`);
+  }
+  const zero = directionsTargets({ name: 'Zero', lat: 0, lng: 0, fullAddress: '1 Main St, City, AL 35000' });
+  if (zero?.kind !== 'address') errors.push('directions: 0,0 should use the address');
+  if (directionsTargets({ name: 'Nowhere', city: 'Boise', stateCode: 'ID' })) errors.push('directions: city alone should not build a destination');
+  if (directionsTargets({ name: '', fullAddress: '1 Main St' })) errors.push('directions: a nameless address should not build a destination');
+  if (telHref('+1 256-883-3774') !== 'tel:+12568833774') errors.push('tel: formatting failed');
+  if (telHref('') !== '' || telHref('555') !== '') errors.push('tel: accepted a missing or short number');
 }
 
 console.log(`Checked ${htmlFiles.length} HTML files, ${linkCount} internal links, ${sitemapUrls.length} sitemap URLs.`);

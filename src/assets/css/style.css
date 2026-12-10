@@ -151,6 +151,8 @@ button { font: inherit; }
 .card-body h3 a { color: var(--ink); text-decoration: none; }
 .card-body h3 a:hover { color: var(--blue-600); }
 .card-place, .card-rating { font-size: .88rem; color: var(--muted); margin: 0; line-height: 1.5; }
+.card-actions { display: flex; flex-direction: column; align-items: stretch; gap: 8px; margin-top: 10px; }
+.card-actions .btn { width: 100%; margin-top: 0; }
 .card-miles { display: inline-block; margin-left: 4px; font-weight: 600; color: var(--blue-600); }
 .carousel { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 6px; }
 .card-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 16px; }
@@ -449,6 +451,8 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 .entry-thumb img { width: 130px; height: 82px; object-fit: cover; border-radius: var(--radius-sm); background: var(--ice); }
 .entry-title { font-size: 1.12rem; margin: 0 0 4px; }
 .entry-line { margin: 0 0 2px; font-size: .9rem; line-height: 1.6; color: var(--ink-2); }
+.entry-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+.entry-actions .btn { margin-top: 0; }
 .entry-line a { color: var(--blue-600); }
 .entry-hours { margin: 6px 0 4px; font-size: .86rem; line-height: 1.55; color: var(--ink-2); }
 .entry-fit { margin: 0 0 4px; font-size: .9rem; font-weight: 600; color: var(--ink); line-height: 1.55; }
