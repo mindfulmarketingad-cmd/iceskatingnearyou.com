@@ -1616,5 +1616,275 @@
         "a": "Chick-fil-A, Nando's and Lebanese Taverna are all within about 0.15 mile. AFI Silver Theatre is about 0.13 mile away and The Fillmore is about 0.16 mile away."
       }
     ]
+  },
+  "ChIJU2wLJwBx7ocRddjpZJdry2M": {
+    "rink": "North River Seasonal Ice Skating Rink",
+    "checked": "2026-12-10",
+    "checkedLabel": "Dec 10, 2026",
+    "operatorUrl": "https://www.cityofames.org/My-Government/Departments/Parks-and-Recreation/Parks/River-Valley-Park",
+    "operatorLabel": "the City of Ames River Valley Park page",
+    "notice": "The city page does not give a 2026-27 opening date. KCCI's Dec 2, 2026 guide lists this as a weather-dependent Iowa Wild community rink. Confirm the ice is in before you go.",
+    "intro": "Google lists this place as North River Seasonal Ice Skating Rink in Ames, with no street address. The City of Ames calls it River Valley Park and puts two portable winter rinks on the south side of 13th Street at 725 E 13th St. One rink is for figure skating and one is for hockey. People searching for free outdoor ice skating in Ames mean this listing.",
+    "glance": [
+      {
+        "label": "Admission",
+        "value": "Free, per KCCI's Dec 2, 2026 guide (Iowa Wild community rink)"
+      },
+      {
+        "label": "Skate rental",
+        "value": "None. The city says bring your own skates"
+      },
+      {
+        "label": "Park hours",
+        "value": "6 a.m. to 10:30 p.m. daily, weather permitting for the ice"
+      },
+      {
+        "label": "Address",
+        "value": "725 E 13th St, Ames, IA 50010 (River Valley Park)"
+      },
+      {
+        "label": "2026-27 ice",
+        "value": "Opening date not published. Confirm before you go"
+      }
+    ],
+    "prices": {
+      "intro": "The city park page does not print a ticket price. It says no skate rentals and no concessions are available. KCCI's December 2, 2026 guide groups this rink with the Iowa Wild community rinks and says those rinks are free if you bring your own skates.",
+      "rows": [
+        {
+          "label": "Admission",
+          "value": "Free (KCCI, Dec 2, 2026)"
+        },
+        {
+          "label": "Skate rental",
+          "value": "Not available. Bring your own skates"
+        },
+        {
+          "label": "Concessions",
+          "value": "None at the rink"
+        }
+      ],
+      "notes": [
+        "Shelter reservations are separate from skating. Hawthorn and Cottonwood shelters are reserved by calling 515-239-5350. That call is not a skate ticket.",
+        "The indoor Ames/ISU Ice Arena, about 3.2 miles away, does charge admission. Those prices are on the things-to-do list below, not this rink."
+      ],
+      "sources": [
+        {
+          "label": "City of Ames, River Valley Park",
+          "url": "https://www.cityofames.org/My-Government/Departments/Parks-and-Recreation/Parks/River-Valley-Park"
+        },
+        {
+          "label": "KCCI, Dec 2, 2026",
+          "url": "https://www.kcci.com/article/central-iowa-outdoor-ice-skating-guide/74580598"
+        }
+      ]
+    },
+    "hours": {
+      "intro": "The only hours the city prints are the park hours, 6 a.m. to 10:30 p.m. daily. The same page says the two rinks are open for use during the winter, weather permitting. It does not publish a public-skate session grid, a lights-out time, or holiday hours that differ from the park day. These rows are the park hours, not a session schedule, and they are not marked up as structured opening hours because the city has not said the ice is in for 2026-27.",
+      "rows": [
+        {
+          "days": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "label": "Every day",
+          "value": "Park hours 6 AM to 10:30 PM",
+          "opens": "06:00",
+          "closes": "22:30"
+        }
+      ],
+      "noStructuredHours": true,
+      "summary": "Park hours 6 AM to 10:30 PM daily. Ice is weather permitting; no public-skate session list is published.",
+      "googleNote": "Google's October 8, 2026 import has no weekly hours for this rink. Do not read the park hours as a promise that the ice is open.",
+      "sources": [
+        {
+          "label": "City of Ames, River Valley Park",
+          "url": "https://www.cityofames.org/My-Government/Departments/Parks-and-Recreation/Parks/River-Valley-Park"
+        }
+      ]
+    },
+    "parking": {
+      "parking": [
+        "The city lists off-street parking at River Valley Park. It does not say whether the lot is free or metered, so do not assume there is no fee.",
+        "Hawthorn and Cottonwood shelters can be reserved at 515-239-5350. A shelter reservation is not required to skate."
+      ],
+      "access": [
+        "Google's listing says the place has a wheelchair accessible entrance and a wheelchair accessible parking lot. The city park page does not add an accessibility description for the rinks."
+      ],
+      "sources": [
+        {
+          "label": "City of Ames, River Valley Park",
+          "url": "https://www.cityofames.org/My-Government/Departments/Parks-and-Recreation/Parks/River-Valley-Park"
+        }
+      ]
+    },
+    "programs": [
+      {
+        "title": "Two rinks, no rentals",
+        "text": "The city says one portable rink is for figure skating and one is for hockey, set up on the south side of 13th Street in winter. It does not publish separate hours for each sheet. Skate rental and concessions are not available."
+      },
+      {
+        "title": "Lessons and the indoor arena",
+        "text": "The River Valley Park page does not list lessons. Ames/ISU Ice Arena, at 1507 Gateway Hills Park Drive, publishes public-skate prices and figure freestyle rates. Its page does not print a weekly public-skate grid. See things to do below, and call 515-239-5110 before you count on a session."
+      }
+    ],
+    "amenities": [
+      "Off-street parking, restrooms, a drinking fountain, picnic tables, a playground, and a walking and biking path (City of Ames)",
+      "Two rental shelters, Hawthorn and Cottonwood (reserve at 515-239-5350)",
+      "No skate rental and no concessions at the outdoor rinks (City of Ames)",
+      "Google's listing also marks a wheelchair accessible entrance and a wheelchair accessible parking lot"
+    ],
+    "food": {
+      "intro": "Restaurants with an address we could verify. Distances are straight-line miles from the OpenStreetMap point for North River Valley Park (about 0.3 mile from the Google listing pin), not driving distance. Checked Dec 10, 2026.",
+      "items": [
+        {
+          "name": "Rico's Tacos",
+          "address": "624 East Lincoln Way, Ames, IA 50010",
+          "distance": "About 1.0 mile (straight line)",
+          "hours": "Tue to Sat 11 AM to 8 PM; closed Monday and Sunday",
+          "phone": "(515) 975-9825",
+          "note": "Address, phone, and hours are from the restaurant's own site.",
+          "url": "https://ricostacosiowa.com/"
+        },
+        {
+          "name": "Botanero Latino",
+          "address": "604 E. Lincoln Way, Ames, IA 50010",
+          "distance": "About 1.0 mile (straight line)",
+          "note": "Listed at this address in the 2026 Discover Ames visitor guide. Hours were not on a page we could verify, so none are shown.",
+          "url": "https://discoverames.com/wp-content/uploads/2026/01/2026-AmesVisitorsGuide-final-web.pdf"
+        },
+        {
+          "name": "The Boulder Tap House",
+          "address": "114 S. Duff Ave., Ames, IA 50010",
+          "distance": "About 1.1 miles (straight line)",
+          "note": "The 2026 Discover Ames visitor guide lists Boulder Tap House at this address, and the map label there is The Boulder Tap House. Hours were not verified.",
+          "url": "https://discoverames.com/wp-content/uploads/2026/01/2026-AmesVisitorsGuide-final-web.pdf"
+        },
+        {
+          "name": "El Jefe Authentic Mexican Cuisine",
+          "address": "524 Lincoln Way, Ames, IA 50010",
+          "distance": "About 1.3 miles (straight line)",
+          "note": "The restaurant's contact page lists 524 Lincoln Way. That page also prints a 555 placeholder phone, so no phone number is shown here. The 2026 Discover Ames guide lists the same address.",
+          "url": "https://eljefeauthenticmexicancuisine.com/?page_id=60"
+        },
+        {
+          "name": "Hickory Park",
+          "address": "1404 S Duff Ave, Ames, IA 50010",
+          "distance": "About 1.9 miles (straight line)",
+          "phone": "(515) 232-8940",
+          "note": "Barbecue restaurant. Address and phone are from Hickory Park's own site. The 2026 Discover Ames guide lists the same address. Hours were not printed on the page we read.",
+          "url": "https://hickoryparkbbq.com/"
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Things to do with a verified address. Distances are straight-line miles from the OpenStreetMap point for North River Valley Park, not driving distance.",
+      "items": [
+        {
+          "name": "Ames History Museum",
+          "address": "416 Douglas Ave, Ames, IA 50010",
+          "distance": "About 1.0 mile (straight line)",
+          "hours": "Tuesday to Saturday, 10 AM to 4 PM",
+          "phone": "(515) 232-2148",
+          "note": "Downtown Ames, entrance under the Pantorium sign on Douglas. Admission is $8 general, $5 for ages 12 to 17, students with ID, and educators with ID. Members, children under 12, SNAP/EBT, WIC, and Medicaid recipients, and active military and families are free. The contact page also said admission was free in July 2026, which has passed.",
+          "url": "https://www.ameshistory.org/content/contact-us"
+        },
+        {
+          "name": "Reiman Gardens",
+          "address": "1407 University Blvd, Ames",
+          "distance": "About 2.7 miles (straight line)",
+          "note": "Discover Ames describes a 17-acre botanical garden with an indoor butterfly wing. The street address is the one on the June 28, 2022 Ames City Council agenda. The gardens' site did not return an address when we checked, and the map label is still Reiman Gardens at 1407. Confirm the gate before you go.",
+          "url": "https://discoverames.com/wp-content/uploads/2026/01/2026-AmesVisitorsGuide-final-web.pdf"
+        },
+        {
+          "name": "Ada Hayden Heritage Park",
+          "address": "5205 Grand Ave, Ames, IA 50010",
+          "distance": "About 2.8 miles (straight line)",
+          "hours": "6 AM to 10:30 PM daily",
+          "note": "City park of about 190 acres with trails, fishing, and a canoe and kayak launch. Swimming is not allowed. Off-street parking and restrooms are listed. Phone for the parks office is (515) 239-5101.",
+          "url": "https://www.cityofames.org/My-Government/Departments/Parks-and-Recreation/Parks/Ada-Hayden-Heritage-Park"
+        },
+        {
+          "name": "Ames/ISU Ice Arena",
+          "address": "1507 Gateway Hills Park Drive, Ames, IA 50014",
+          "distance": "About 3.2 miles (straight line)",
+          "phone": "515-239-5110",
+          "note": "Indoor rink with public-skate admission of $7 for ages 16 and older, $6 for ages 4 to 15, $4.50 under 4, and $4 skate rental. An Iowa State student special is $5 on Wednesday night public skate only. The city page does not print a weekly session grid. Google's October import lists Friday 12 to 2 p.m., Saturday and Sunday 2 to 4 p.m., and Monday to Thursday closed, which leaves out Wednesday night. Confirm before you go.",
+          "url": "https://www.cityofames.org/My-Government/Departments/Parks-and-Recreation/Facilities/AmesISU-Ice-Arena"
+        }
+      ]
+    },
+    "tips": [
+      "Bring your own skates. The city says the outdoor rinks do not rent skates or sell concessions.",
+      "There are two sheets, one for figure skating and one for hockey. The city does not post separate hours for each.",
+      "Park hours run until 10:30 p.m., but that is not a published evening public-skate session. Ask whether the ice is lit.",
+      "A wider central Iowa roundup, with Brenton Skating Plaza's prices and the Ankeny closure heading, is on our December guide."
+    ],
+    "confirm": [
+      "Whether the ice is in for 2026-27, and the opening date",
+      "A public-skate session schedule separate from the park's 6 a.m. to 10:30 p.m. hours",
+      "Helmet rules, and whether the rinks are lit for evening skating",
+      "Parking cost. Off-street parking is listed, and a price is not",
+      "Bus or CyRide service to 725 E 13th St",
+      "Accessibility details beyond Google's entrance and parking-lot notes",
+      "Holiday hours that differ from the daily park hours",
+      "Lessons at this outdoor rink. The park page does not list any"
+    ],
+    "contact": {
+      "phone": "(515) 239-5101",
+      "phoneNote": "Ames Parks and Recreation. Shelter reservations use 515-239-5350, which is also the number on the Google listing"
+    },
+    "sources": [
+      {
+        "label": "City of Ames, River Valley Park",
+        "url": "https://www.cityofames.org/My-Government/Departments/Parks-and-Recreation/Parks/River-Valley-Park"
+      },
+      {
+        "label": "KCCI, Dec 2, 2026",
+        "url": "https://www.kcci.com/article/central-iowa-outdoor-ice-skating-guide/74580598"
+      },
+      {
+        "label": "Ames/ISU Ice Arena",
+        "url": "https://www.cityofames.org/My-Government/Departments/Parks-and-Recreation/Facilities/AmesISU-Ice-Arena"
+      },
+      {
+        "label": "2026 Discover Ames visitor guide",
+        "url": "https://discoverames.com/wp-content/uploads/2026/01/2026-AmesVisitorsGuide-final-web.pdf"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is North River ice skating in Ames free?",
+        "a": "KCCI's December 2, 2026 guide says the Iowa Wild community rinks, including River Valley Park in Ames, are free and that you should bring your own skates. The City of Ames page does not print a ticket price. It says no skate rentals and no concessions are available."
+      },
+      {
+        "q": "What are the North River ice rink hours?",
+        "a": "The city lists River Valley Park hours as 6 a.m. to 10:30 p.m. daily and says the two winter rinks are open, weather permitting. It does not publish a public-skate session schedule. Google's October 8, 2026 import has no weekly hours. Confirm the ice is in before you go."
+      },
+      {
+        "q": "Can I rent skates at River Valley Park in Ames?",
+        "a": "No. The City of Ames says no skate rentals and no concessions are available at the portable rinks. Ames/ISU Ice Arena, about 3.2 miles away, lists skate rental at $4."
+      },
+      {
+        "q": "Is the Ames outdoor rink open in December 2026?",
+        "a": "The city page does not give a 2026-27 opening date. It says the rinks are set up in the winter and open weather permitting. KCCI listed the rink on December 2, 2026 as a weather-dependent community rink. Call (515) 239-5101 to ask whether the ice is in."
+      },
+    {
+      "q": "Is there food at the Ames outdoor rink?",
+        "a": "No concessions at the rink. Rico's Tacos is about 1.0 mile away, Botanero Latino about 1.0 mile, Boulder Tap House about 1.1 miles, El Jefe about 1.3 miles, and Hickory Park about 1.9 miles. Distances are straight-line, not driving."
+      },
+      {
+        "q": "Where can I skate indoors in Ames if the outdoor ice is closed?",
+        "a": "Ames/ISU Ice Arena is at 1507 Gateway Hills Park Drive, about 3.2 miles from the park, phone 515-239-5110. Public-skate admission is $7, $6, or $4.50 by age, and skate rental is $4. The city page mentions Wednesday night public skate and weekend afternoon public skate, and Google's hours do not match that Wednesday session, so call first."
+      },
+      {
+        "q": "Is parking free at River Valley Park?",
+        "a": "The city lists off-street parking and does not list a price. We have not confirmed that the lot is free. Call (515) 239-5101 if you need to know the fee."
+      }
+    ]
   }
 }
