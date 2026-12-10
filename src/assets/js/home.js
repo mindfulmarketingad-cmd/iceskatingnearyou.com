@@ -40,6 +40,17 @@
   function esc(v) {
     return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  function directionsButton(k) {
+    if (k.a == null || k.o == null) return '';
+    var dest = k.a + ',' + k.o;
+    var google = 'https://www.google.com/maps/dir/?api=1&destination=' + dest + '&travelmode=driving';
+    var apple = 'https://maps.apple.com/?daddr=' + dest + '&dirflg=d';
+    return '<a class="btn btn-outline btn-sm" href="' + esc(google) + '" data-apple-maps="' + esc(apple) + '" target="_blank" rel="nofollow noopener noreferrer" aria-label="' + esc('Get directions to ' + k.n) + '">Get directions</a>';
+  }
+  function callButton(k) {
+    if (!k.tel) return '';
+    return '<a class="btn btn-outline btn-sm" href="' + esc(k.tel) + '" aria-label="' + esc('Call ' + k.n) + '">Call Now</a>';
+  }
   function miles(a1, o1, a2, o2) {
     var r = Math.PI / 180;
     var x = Math.sin((a2 - a1) * r / 2), y = Math.sin((o2 - o1) * r / 2);
@@ -56,12 +67,16 @@
         rinks.sort(function (a, b) { return a.d - b.d; });
         var near = rinks.slice(0, 12);
         list.innerHTML = near.map(function (k) {
+          var actions = directionsButton(k) + callButton(k);
           return '<article class="card rink-card"><a class="card-media" href="' + esc(k.u) + '" tabindex="-1" aria-hidden="true">' +
             '<img src="' + esc(k.i) + '" alt="' + esc(k.t || 'People ice skating') + '" width="480" height="300" loading="lazy" decoding="async"></a>' +
             '<div class="card-body"><h3><a href="' + esc(k.u) + '">' + esc(k.n) + '</a></h3>' +
             '<p class="card-place">' + esc(k.c) + ' <span class="card-miles">' + (k.d < 1 ? 'under 1' : Math.round(k.d)) + ' mi away</span></p>' +
-            '<p class="card-rating">' + (k.r ? k.r.toFixed(1) + ' rating' + (k.v ? ' (' + k.v.toLocaleString('en-US') + ')' : '') : 'No rating yet') + '</p></div></article>';
+            '<p class="card-rating">' + (k.r ? k.r.toFixed(1) + ' rating' + (k.v ? ' (' + k.v.toLocaleString('en-US') + ')' : '') : 'No rating yet') + '</p>' +
+            (actions ? '<div class="card-actions">' + actions + '</div>' : '') +
+            '</div></article>';
         }).join('');
+        if (window.applyDirectionsLinks) window.applyDirectionsLinks(list);
         carousel.scrollLeft = 0;
         status.textContent = near.length ? 'The ' + near.length + ' closest rinks to you, by straight-line distance. Your location stays in your browser.' : 'No rinks found yet.';
       }).catch(function () { status.textContent = 'Could not load rinks. Try browsing by state.'; });

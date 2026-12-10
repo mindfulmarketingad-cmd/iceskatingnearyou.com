@@ -41,6 +41,7 @@ import { viatorBookSection, viatorPlaceFromText } from './lib/viator.mjs';
 import { ebookBuySection, EBOOK_AUTHOR, EBOOK_COVER_HEIGHT, EBOOK_COVER_SRC, EBOOK_COVER_WIDTH, EBOOK_DOWNLOAD_PATH, EBOOK_DOWNLOAD_SLUG, EBOOK_OG_IMAGE, EBOOK_PAGE_DESCRIPTION, EBOOK_PAGE_PATH, EBOOK_PAGE_TITLE, EBOOK_PAYMENT_URL, EBOOK_PDF_HREF, EBOOK_PDF_NAME, EBOOK_PREVIEWS, EBOOK_PRICE_LABEL, EBOOK_SOURCE_PDF, EBOOK_TITLE } from './lib/ebook.mjs';
 import { applyRinkNotes, noteFor } from './lib/rink-notes.mjs';
 import { enrichmentFor, renderEnrichment } from './lib/rink-enrichment.mjs';
+import { directionsTargets, telHref } from './lib/directions.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -197,7 +198,33 @@ const findPath = (cat) => `/find/${cat.slug}/`;
 const findStatePath = (cat, stateName) => `/find/${cat.slug}/${stateSlug(stateName)}/`;
 const mapStatePath = (stateName) => `/map/${stateSlug(stateName)}/`;
 const postPath = (slug) => `/blog/${slug}/`;
-const directionsUrl = (l) => `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lng}${l.placeId ? `&destination_place_id=${encodeURIComponent(l.placeId)}` : ''}`;
+function directionsAnchor(l, className) {
+  const targets = directionsTargets(l);
+  if (!targets) return '';
+  return `<a class="${className}" href="${attr(targets.google)}" data-apple-maps="${attr(targets.apple)}" target="_blank" rel="nofollow noopener noreferrer" aria-label="${attr(`Get directions to ${l.name}`)}">Get directions</a>`;
+}
+
+function callAnchor(l, className) {
+  const href = telHref(l.phone);
+  if (!href) return '';
+  return `<a class="${className}" href="${attr(href)}" aria-label="${attr(`Call ${l.name}`)}">Call Now</a>`;
+}
+
+/** Get directions, then Call Now when the rink has a dialable number. */
+function listingActions(l, variant) {
+  const directions = directionsAnchor(l, variant === 'side' ? 'btn btn-primary btn-block' : 'btn btn-outline btn-sm');
+  const call = callAnchor(l, variant === 'side' ? 'btn btn-outline btn-block' : 'btn btn-outline btn-sm');
+  if (variant === 'side') return [directions, call].filter(Boolean).join('\n      ');
+  if (!directions && !call) return '';
+  const cls = variant === 'card' ? 'card-actions' : 'entry-actions';
+  return `<div class="${cls}">${directions}${call}</div>`;
+}
+
+function addressDirectionsLink(l, addressText) {
+  const targets = directionsTargets(l);
+  if (!targets) return esc(addressText);
+  return `<a href="${attr(targets.google)}" data-apple-maps="${attr(targets.apple)}" target="_blank" rel="nofollow noopener noreferrer">${esc(addressText)}</a>`;
+}
 
 /* Listing URLs: /<state>/<city>/<rink-name>/, de-duplicated per city. */
 {
@@ -586,8 +613,10 @@ function chipsHtml(l, stateName) {
 
 function contactFacts(l) {
   const address = l.fullAddress || [l.street, `${l.city}, ${l.stateCode}`, l.postalCode].filter(Boolean).join(', ');
+  const tel = telHref(l.phone);
+  const phone = tel ? `<a href="${attr(tel)}">${esc(l.phone)}</a>` : (l.phone ? esc(l.phone) : '<span class="missing">Not listed</span>');
   return `<div><dt>Address</dt><dd>${l.street || l.fullAddress ? esc(address) : `<span class="missing">Street address not listed</span> (${esc(l.city)}, ${esc(l.stateCode)})`}</dd></div>
-      <div><dt>Phone</dt><dd>${l.phone ? `<a href="tel:${attr(l.phone.replace(/[^\d+]/g, ''))}">${esc(l.phone)}</a>` : '<span class="missing">Not listed</span>'}</dd></div>
+      <div><dt>Phone</dt><dd>${phone}</dd></div>
       <div><dt>Website</dt><dd>${l.website ? `<a href="${attr(l.website)}" target="_blank" rel="nofollow noopener noreferrer">${esc(prettyDomain(l.website))}</a>` : '<span class="missing">Not listed</span>'}</dd></div>`;
 }
 
@@ -648,7 +677,7 @@ function hoursLine(l) {
  *  website, hours, a short summary and clickable type chips. */
 function renderEntry(l, position, { stateName, headingTag = 'h3', peers = null, detail = false } = {}) {
   const address = l.street ? [l.street, `${l.city}, ${l.stateCode}`, l.postalCode].filter(Boolean).join(', ') : null;
-  const tel = l.phone ? l.phone.replace(/[^\d+]/g, '') : '';
+  const tel = telHref(l.phone);
   const sep = ' <span aria-hidden="true">&middot;</span> ';
   const fit = perfectFor(l);
   return `<li class="entry" id="${attr(l.anchor)}" data-lat="${l.lat}" data-lng="${l.lng}" data-rank="${position}" data-name="${attr(l.name.toLowerCase())}" data-city="${attr(l.city.toLowerCase())}" data-types="${attr((l.features || []).map((f) => catByFeature.get(f)?.slug).filter(Boolean).join(' '))}" data-rating="${l.rating || 0}" data-reviews="${l.reviews || 0}">
@@ -657,9 +686,10 @@ function renderEntry(l, position, { stateName, headingTag = 'h3', peers = null, 
   <div class="entry-body">
     <${headingTag} class="entry-title"><a href="${l.url}">${esc(l.name)}</a></${headingTag}>
     <p class="entry-line">${l.rating ? `${stars(l.rating)} <b>${l.rating.toFixed(1)}</b>` : '<span class="missing">No rating yet</span>'}${l.reviews ? ` ${l.reviewsUrl ? `<a href="${attr(l.reviewsUrl)}" target="_blank" rel="nofollow noopener noreferrer">${num(l.reviews)} ${plural(l.reviews, 'review', 'reviews')}</a>` : `${num(l.reviews)} ${plural(l.reviews, 'review', 'reviews')}`}` : ''}${sep}<a href="${cityPath(l.state, l.city)}">${esc(l.city)}</a>, <a href="${statePath(l.state)}">${esc(l.stateCode)}</a><span class="entry-distance" hidden></span></p>
-    <p class="entry-line">${address ? `<a href="${attr(directionsUrl(l))}" target="_blank" rel="nofollow noopener noreferrer">${esc(address)}</a>` : '<span class="missing">Street address not listed</span>'}</p>
+    <p class="entry-line">${address ? addressDirectionsLink(l, address) : '<span class="missing">Street address not listed</span>'}</p>
+    ${listingActions(l, 'entry')}
     <p class="entry-line">${[
-      l.phone ? `<a href="tel:${attr(tel)}">${esc(l.phone)}</a>` : '<span class="missing">Phone not listed</span>',
+      tel ? `<a href="${attr(tel)}">${esc(l.phone)}</a>` : (l.phone ? esc(l.phone) : '<span class="missing">Phone not listed</span>'),
       l.website ? `<a href="${attr(l.website)}" target="_blank" rel="nofollow noopener noreferrer">Visit website</a>` : '<span class="missing">Website not listed</span>',
       l.mapsUrl && l.photosCount ? `<a href="${attr(l.mapsUrl)}" target="_blank" rel="nofollow noopener noreferrer">Photos (${num(l.photosCount)})</a>` : '',
     ].filter(Boolean).join(sep)}</p>
@@ -680,6 +710,7 @@ function renderCompactEntry(l, position) {
   <div class="entry-body">
     <h3 class="entry-title"><a href="${l.url}">${esc(l.name)}</a></h3>
     <p class="entry-line">${l.rating ? `${stars(l.rating)} <b>${l.rating.toFixed(1)}</b>` : '<span class="missing">No rating yet</span>'}${l.reviews ? ` <span class="entry-reviews">${num(l.reviews)} ${plural(l.reviews, 'review', 'reviews')}</span>` : ''} <span aria-hidden="true">&middot;</span> <a href="${cityPath(l.state, l.city)}">${esc(l.city)}</a>, ${esc(l.stateCode)}<span class="entry-distance" hidden></span></p>
+    ${listingActions(l, 'entry')}
   </div>
 </li>`;
 }
@@ -713,6 +744,7 @@ function renderCard(l, { miles = null, badge = '' } = {}) {
     <h3><a href="${l.url}">${esc(l.name)}</a></h3>
     <p class="card-place">${esc(l.city)}, ${esc(l.stateCode)}${miles != null ? ` <span class="card-miles">${miles < 1 ? 'under 1' : Math.round(miles)} mi away</span>` : ''}</p>
     <p class="card-rating">${l.rating ? `${stars(l.rating)} ${l.rating.toFixed(1)}${l.reviews ? ` <span>(${num(l.reviews)})</span>` : ''}` : '<span class="missing">No rating yet</span>'}</p>
+    ${listingActions(l, 'card')}
   </div>
 </article>`;
 }
@@ -1780,7 +1812,8 @@ function rinkDetailsHtml(l) {
   if ((l.features || []).includes('Seasonal rink')) rows.push(['Season', 'Seasonal']);
   if (l.category) rows.push(['Type', esc(l.category)]);
   if (subtypes.length) rows.push(['Listed as', esc(subtypes.join(', '))]);
-  if (phone) rows.push(['Phone', `<a href="tel:${attr(phone.replace(/[^\d+]/g, ''))}">${esc(phone)}</a>`]);
+  const tel = telHref(phone);
+  if (phone) rows.push(['Phone', tel ? `<a href="${attr(tel)}">${esc(phone)}</a>` : esc(phone)]);
   if (website) rows.push(['Website', `<a href="${attr(website)}" target="_blank" rel="nofollow noopener noreferrer">${esc(prettyDomain(website))}</a>`]);
   if (hours) rows.push(['Hours', esc(hours)]);
   if (price) rows.push(['Price', esc(price.label)]);
@@ -1999,8 +2032,7 @@ ${nearby.map((x) => renderCard(x.l, { miles: x.miles })).join('\n')}
         <div><dt>City</dt><dd><a href="${cityPath(l.state, l.city)}">${esc(l.city)}</a>, <a href="${statePath(l.state)}">${esc(l.state)}</a></dd></div>
         ${l.reviewsUrl ? `<div><dt>Reviews</dt><dd><a href="${attr(l.reviewsUrl)}" target="_blank" rel="nofollow noopener noreferrer">Read on Google</a></dd></div>` : ''}
       </dl>
-      <a class="btn btn-primary btn-block" href="${attr(directionsUrl(l))}" target="_blank" rel="nofollow noopener noreferrer">Get directions</a>
-      ${l.phone ? `<a class="btn btn-outline btn-block" href="tel:${attr(l.phone.replace(/[^\d+]/g, ''))}">Call the rink</a>` : ''}
+      ${listingActions(l, 'side')}
     </div>
     <p class="side-note">Listing details come from public business data and can go out of date. <a href="/contact/">Report a correction</a>.</p>
   </aside>
@@ -2532,7 +2564,7 @@ writeFileSync(
   join(DIST, 'data/rinks.json'),
   JSON.stringify(listings.map((l) => ({
     n: l.name, u: l.url, c: `${l.city}, ${l.stateCode}`, a: l.lat, o: l.lng, r: l.rating, v: l.reviews, k: l.slug,
-    i: l.image.card, f: l.image.card, t: l.image.alt,
+    i: l.image.card, f: l.image.card, t: l.image.alt, tel: telHref(l.phone) || undefined,
   })))
 );
 writeFileSync(
@@ -2637,6 +2669,19 @@ let pageCount = 0;
 const oneRinkCities = [...byCity.values()].filter((items) => items.length === 1).length;
 console.log(`Built ${pageCount} pages into dist/`);
 console.log(`  ${listings.length} listings, ${stateNames.length} states, ${byCity.size} cities (${oneRinkCities} one-rink cities noindex), ${posts.length} blog posts, ${sitemap.length} sitemap URLs`);
+{
+  const counts = { coordinates: 0, address: 0, none: 0, cityLevelAddress: 0, phone: 0, noPhone: 0 };
+  for (const l of listings) {
+    const target = directionsTargets(l);
+    counts[target ? target.kind : 'none'] += 1;
+    if (!l.street) counts.cityLevelAddress += 1;
+    if (telHref(l.phone)) counts.phone += 1;
+    else counts.noPhone += 1;
+  }
+  console.log(`  directions: ${counts.coordinates} use coordinates, ${counts.address} use a name-and-address fallback, ${counts.none} omitted (no coordinates or address)`);
+  console.log(`  directions: ${counts.cityLevelAddress} have coordinates but no street (city-level address only)`);
+  console.log(`  phones: ${counts.phone} callable, ${counts.noPhone} with no phone number (Call Now omitted)`);
+}
 console.log(`  dropped ${droppedNonVenues.length} non-rink listings`);
 for (const line of droppedNonVenues.slice(0, 25)) console.log(`    - ${line}`);
 if (droppedNonVenues.length > 25) console.log(`    ...and ${droppedNonVenues.length - 25} more`);
