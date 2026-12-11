@@ -580,16 +580,18 @@ function summaryHtml(l, peers) {
     ? ` Topics reviewers bring up most often: ${joinNatural(l.reviewTags.slice(0, 4).map((t) => esc(t.toLowerCase())))}.`
     : '';
 
+  const note = noteFor(l);
   const days = openDays(l);
   let hoursS;
-  if (!l.hours) hoursS = ' No opening hours are listed, so check the rink\'s schedule before you go.';
+  if (!l.hours && note?.hoursFaq) hoursS = ' Public skate hours from the operator are in the sections above. The Google import does not list a weekly schedule.';
+  else if (!l.hours) hoursS = ' No opening hours are listed, so check the rink\'s schedule before you go.';
   else if (days.length === 7) hoursS = ' It lists opening hours on all seven days.';
   else if (days.length === 0) hoursS = ' Its listing currently shows it closed every day, which often means it is between seasons.';
   else {
     const closed = DAYS.filter((d) => !days.includes(d) && l.hours[d] && isClosed(l.hours[d])).map((d) => cap(d));
     hoursS = ` It lists hours on ${days.length} ${plural(days.length, 'day', 'days')} a week${closed.length ? ` and shows ${joinNatural(closed)} as closed` : ''}.`;
   }
-  const statusS = l.status === 'CLOSED_TEMPORARILY'
+  const statusS = l.status === 'CLOSED_TEMPORARILY' && !note?.suppressClosedNotice
     ? ' Google currently marks it as temporarily closed, which is common for seasonal rinks outside their season.'
     : '';
 
@@ -1371,6 +1373,7 @@ function homeHubLinks() {
   metroLinks.push({ href: '/blog/ice-skating-near-denver-this-winter/', label: 'Ice skating near Denver this winter' });
   metroLinks.push({ href: '/blog/holiday-ice-skating-december-2026/', label: 'Holiday ice skating near me this December' });
   metroLinks.push({ href: '/blog/outdoor-ice-skating-central-iowa-december-2026/', label: 'Outdoor ice skating in central Iowa' });
+  metroLinks.push({ href: '/blog/outdoor-ice-skating-new-jersey-december-2026/', label: 'Outdoor ice skating in New Jersey this December' });
   if (!stateLinks.length && !metroLinks.length) return '';
   return `<section class="section section-tint directory-hubs" aria-labelledby="directory-hubs-heading">
   <div class="wrap">
@@ -1421,6 +1424,7 @@ function stateHubDescription(stateName, items) {
 
 const HOLIDAY_GUIDE_PATH = '/blog/holiday-ice-skating-december-2026/';
 const IOWA_GUIDE_PATH = '/blog/outdoor-ice-skating-central-iowa-december-2026/';
+const NJ_GUIDE_PATH = '/blog/outdoor-ice-skating-new-jersey-december-2026/';
 
 function holidayGuideBlurb(stateName) {
   const href = HOLIDAY_GUIDE_PATH;
@@ -1430,6 +1434,7 @@ function holidayGuideBlurb(stateName) {
     Virginia: `Martinsville's temporary outdoor rink is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the city's Uptown Nights on Ice page for dates, hours, and ticket prices.`,
     Pennsylvania: `The Brandywine Museum rink in Chadds Ford is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the museum's November 16, 2026 announcement, which sets opening day as December 18, 2026.`,
     Iowa: `December outdoor skating in Ames, Des Moines, and Johnston is on <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>. It quotes city pages checked December 10, 2026, plus KCCI's December 2, 2026 list of free Iowa Wild community rinks.`,
+    'New Jersey': `December outdoor hours for Cooper River, Roosevelt Park in Edison, and Littell's Pond are on <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>. It quotes county and township pages checked December 11, 2026.`,
   }[stateName];
   return text ? `<p>${text}</p>` : '';
 }
@@ -1658,6 +1663,7 @@ ${cityTopics.length ? `<nav class="chip-row" aria-label="More ${attr(cityName)} 
 ${listSection(items, { peers: byState.get(stateName), stateName, headingTag: 'h2', showCity: false })}
 ${stateName === 'Colorado' && cityName === 'Lakewood' ? '<p>For the holiday season, read <a href="/blog/ice-skating-near-denver-this-winter/">ice skating near Denver this winter</a>. It includes The Rink at Belmar\'s operator-published dates, hours, and prices.</p>' : ''}
 ${stateName === 'Iowa' && (cityName === 'Ames' || cityName === 'Des Moines') ? `<p>For December outdoor skating, read <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>. It quotes city pages checked December 10, 2026, including River Valley Park in Ames and Brenton Skating Plaza in Des Moines.</p>` : ''}
+${stateName === 'New Jersey' && (cityName === 'Cherry Hill Township' || cityName === 'Edison' || cityName === 'Livingston') ? `<p>For December outdoor skating, read <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>. It quotes Camden County, Middlesex County, and Livingston pages checked December 11, 2026.</p>` : ''}
 <p class="crumb-links"><a href="${statePath(stateName)}">All ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> <span aria-hidden="true">&middot;</span> <a href="${mapStatePath(stateName)}">Map of ${esc(stateName)} rinks</a></p>
 ${bookVisitSection({ city: cityName, state: stateName })}
 ${ebookBuySection({ esc })}
@@ -2092,8 +2098,13 @@ ${nearby.map((x) => renderCard(x.l, { miles: x.miles })).join('\n')}
 function findQueryLabel(cat) {
   if (cat.slug === 'outdoor-ice-rinks') return 'Outdoor Ice Skating';
   if (cat.slug === 'indoor-ice-rinks') return 'Indoor Ice Skating';
+  // "ice skating classes near me" was 1,153 impressions, 0 clicks, position
+  // 7.9, almost all of it on these pages while the title said "Lessons".
+  if (cat.slug === 'ice-skating-lessons') return 'Ice Skating Classes';
   return null;
 }
+
+const CLASSES_NOTE = '<p>People searching for ice skating classes near them usually mean a learn-to-skate or group class. A rink is listed only when its own Google listing mentions lessons, classes, or a skating school.</p>';
 
 const findCounts = categories.map((c) => ({ c, n: featureCount(listings, c) }));
 
@@ -2137,7 +2148,7 @@ ${topics.outdoorHubs.map((hub) => `  <li><a href="${hub.path}">${esc(hub.name)}<
 ${topics.outdoorReport.added.filter((item) => item.kind === 'city').map((item) => `  <li><a href="${item.path}">${esc(item.name)}</a> <span>${item.count}</span></li>`).join('\n')}
 </ul>`
     : '';
-  const body = `<h2>${esc(cat.name)} by state</h2>
+  const body = `${cat.slug === 'ice-skating-lessons' ? CLASSES_NOTE : ''}<h2>${esc(cat.name)} by state</h2>
 <ul class="link-grid">
 ${states.map(({ s, n: k }) => `  <li><a href="${findStatePath(cat, s)}">${esc(s)}</a> <span>${k}</span></li>`).join('\n')}
 </ul>
@@ -2191,6 +2202,8 @@ ${entryList(top, { peers: items })}
 ${outdoorHere.length ? `<nav class="chip-row" aria-label="Outdoor hubs">${outdoorHere.map((l) => `<a class="chip" href="${l.href}">${esc(l.label)}</a>`).join('')}<a class="chip" href="/outdoor-ice-skating/">Outdoor ice skating near me</a></nav>` : ''}
 ${cat.slug === 'outdoor-ice-rinks' || cat.slug === 'seasonal-ice-rinks' ? `<p>Pop-up rinks that opened after the October import are not in this list. See <a href="${HOLIDAY_GUIDE_PATH}">holiday ice skating near me this December</a> for the ones with a cited 2026 date.</p>` : ''}
 ${cat.slug === 'outdoor-ice-rinks' && stateName === 'Iowa' ? `<p>Central Iowa's December outdoor rinks, including free community ice and Brenton Skating Plaza's city-page prices, are on <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>.</p>` : ''}
+${cat.slug === 'outdoor-ice-rinks' && stateName === 'New Jersey' ? `<p>Cooper River, Roosevelt Park, and Littell's Pond have December 2026 details on <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>, quoted from county and township pages checked December 11, 2026.</p>` : ''}
+${cat.slug === 'ice-skating-lessons' ? CLASSES_NOTE : ''}
 ${listSection(sItems, { peers: byState.get(stateName), stateName, headingTag: 'h2' })}
 <p class="crumb-links"><a href="${findPath(cat)}">${esc(cat.name)} in other states</a></p>
 <p class="data-note">Tagged from each rink's own Google listing, so this list may be incomplete. See <a href="${statePath(stateName)}">all ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> for the full picture. Data last updated ${DATA_DATE_LABEL}.</p>`;
