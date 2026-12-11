@@ -118,57 +118,72 @@ const NOTES = {
     phoneFaq: "No phone number is listed for the rink. Use the operator's website to reserve and ask questions.",
   },
 
-  // Fields of Ice, Turlock, CA. Operator homepage checked 2026-12-09:
-  // https://turlockfieldsofice.com/
+  // Fields of Ice, Turlock, CA. Full detail is in data/enrichment.json.
+  // Operator homepage checked 2026-12-11: https://turlockfieldsofice.com/
   // The October 2026 import marks the listing CLOSED_TEMPORARILY and has no hours.
   'ChIJ_d2_cQ0GkYAReJSw4manwjs': {
     website: 'https://turlockfieldsofice.com/',
     title: 'Fields of Ice Turlock: Hours & Reviews',
-    description: 'Fields of Ice in Turlock, CA is a 4.5-star outdoor seasonal rink at R.A.M. Farms (115 Google reviews). Operator sessions include skate rental. Confirm hours.',
+    description: 'Fields of Ice in Turlock, CA: outdoor rink at R.A.M. Farms, 4.5 stars from 115 reviews. Weekday admission includes skates from $14. Confirm hours first.',
     lede: 'Outdoor seasonal ice skating at R.A.M. Farms in Turlock, California. Also searched as Turlock on Ice.',
     suppressClosedNotice: true,
-    hoursCaution: 'The October 8, 2026 Google import has no weekly hours for this rink and still marks it temporarily closed. Use the operator schedule above. Weekend sessions are listed as weather permitting.',
-    whereFaq: 'Google and the operator homepage both list Fields of Ice at 716 N. Daubenberger Rd, Turlock, CA 95380, on the R.A.M. Farms property.',
-    hoursFaq: 'The operator homepage, checked December 9, 2026, lists weekday sessions Monday through Thursday, 12pm to 8pm, except holiday weeks (November 23 to 27, December 21 to January 1, and January 18). Weekend and holiday session start times are 10:00 AM, 11:30 AM, 1:00 PM, 2:30 PM, 4:00 PM, 5:30 PM, 7:00 PM, and 8:30 PM, weather permitting. Posted holiday hours are Thanksgiving Day 4pm to 10pm, Christmas Eve 10am to 5:30pm, Christmas Day 2pm to 10pm, and New Year\'s Day 10am to 10pm. The homepage does not print an opening or closing date.',
+    hoursCaution: 'The October 8, 2026 Google import has no weekly hours for this rink and still marks it temporarily closed. Use the operator schedule above. Weekend sessions are listed as weather permitting. Friday is not given its own line on the homepage.',
+    whereFaq: 'Google and the operator homepage, checked December 11, 2026, both list Fields of Ice at 716 N. Daubenberger Rd, Turlock, CA 95380, on the R.A.M. Farms property.',
+    hoursFaq: 'The operator homepage, checked December 11, 2026, lists Monday through Thursday, 12pm to 8pm, except holiday weeks (November 23 to 27, December 21 to January 1, and January 18). It does not give Friday its own line. Weekend and holiday session start times are 10:00 AM, 11:30 AM, 1:00 PM, 2:30 PM, 4:00 PM, 5:30 PM, 7:00 PM, and 8:30 PM, weather permitting. Posted holiday hours are Thanksgiving Day 4pm to 10pm, Christmas Eve 10am to 5:30pm, Christmas Day 2pm to 10pm, and New Year\'s Day 10am to 10pm. The homepage does not print an opening or closing date.',
     phoneFaq: 'The Google listing and the operator homepage both use (209) 668-2425.',
     extraLinks: [
       { href: '/blog/holiday-ice-skating-december-2026/', label: 'Holiday ice skating near me this December' },
       { href: '/california/turlock/r-a-m-farms-inc/', label: 'R.A.M. Farms in Turlock' },
       { href: '/states/california/', label: 'Ice skating rinks in California' },
     ],
-    extraFaqs: [
-      {
-        q: 'Is Fields of Ice open for ice skating in December 2026?',
-        a: 'The operator homepage, checked December 9, 2026, is written as the current season: it sells a 10-session bundle through December 24, 2026 and posts Christmas and New Year hours. Google\'s October 8, 2026 import still marks the listing temporarily closed and has no hours. The Modesto Bee reported on November 17, 2026 that the rink planned to open November 22, weather permitting, and run through January 18. The operator homepage does not print those dates, so confirm the day you go.',
-      },
-      {
-        q: 'How much does Fields of Ice cost?',
-        a: 'On December 9, 2026 the operator homepage listed admission that includes skate rental: $14 for ages 3 to 12 and $16 for ages 13 and older, plus a per-session pair at $16 for ages 3 to 12 and $18 for ages 13 and older. The page does not label which pair is the weekday unlimited ticket and which is a weekend session. A regular season pass is $450 and a child season pass (ages 3 to 12) is $400. A 10-session bundle is $140 through December 24, 2026. Skate checkout needs an ID, a credit card, or a $20 bill. Prices change, so check the homepage before you go.',
-      },
-      {
-        q: 'What do Fields of Ice reviews say?',
-        a: 'Google rates Fields of Ice 4.5 out of 5 from 115 reviews as of the October 8, 2026 import. The import has no review-topic tags, so this page does not quote reviewers or summarize what they liked. Use the Google reviews link for the actual comments.',
-      },
-      {
-        q: 'Is Fields of Ice the same as R.A.M. Farms ice skating?',
-        a: 'Fields of Ice is the seasonal rink at R.A.M. Farms, 716 N. Daubenberger Rd, Turlock. R.A.M. Farms is a separate Google listing at the same address, with its own hours. Those farm hours are not the skating schedule. Use the operator schedule on this page for ice.',
-      },
+  },
+
+  // The Ice at Park Place, Leawood, KS. Operator page checked 2026-12-11:
+  // https://parkplaceleawood.com/the-ice/
+  // That page states the season and does not print session hours or prices.
+  // The imported URL https://www.parkplaceleawood.com/theice returned 404.
+  'ChIJgUgnNSDqwIcRQm6mSrKVDLc': {
+    website: 'https://parkplaceleawood.com/the-ice/',
+    title: 'The Ice at Park Place: Leawood Skating Hours',
+    description: 'The Ice at Park Place in Leawood, KS runs daily mid-November through March 1, holidays included. Google still marks it closed. Call (913) 663-2070 to confirm.',
+    lede: 'Outdoor ice skating at Park Place in Leawood, Kansas. Also searched as The Ice at Park Place.',
+    suppressClosedNotice: true,
+    suppressOpeningHours: true,
+    hoursCaution: 'The October 8, 2026 Google import has no weekly hours and still marks this rink temporarily closed. The operator page checked December 11, 2026 does not print a public-skate grid. A December 1 guide listed hours that were not on that page. Call (913) 663-2070.',
+    whereFaq: 'Google lists The Ice at Park Place at 11565 Ash St, Leawood, KS 66211. On December 11, 2026 the Park Place website footer printed 11549 Ash Street, Leawood, Kansas 66211 for the property. If the pin and the entrance disagree, use the operator page or call (913) 663-2070.',
+    hoursFaq: 'The operator page, checked December 11, 2026, says the rink is open every day from mid-November through March 1, including all holidays. It does not print session times or prices. The same site footer lists property hours of Monday to Saturday 11 a.m. to 7 p.m. and Sunday noon to 5 p.m., and those are not labeled as skating hours. Macaroni KID\'s guide, which says it checked details on December 1, 2026, lists Monday to Thursday 4 to 9 p.m., Friday 4 to 10 p.m., Saturday 11 a.m. to 10 p.m., and Sunday 11 a.m. to 9 p.m., with holiday hours that may differ. Those times were not on the operator page we read. Call (913) 663-2070.',
+    phoneFaq: 'Google lists (913) 663-2070. Macaroni KID\'s December 1, 2026 guide prints the same number. The operator page we read on December 11, 2026 did not print a phone number in the page text.',
+    extraLinks: [
+      { href: '/states/kansas/', label: 'Ice skating rinks in Kansas' },
+      { href: '/kansas/leawood/', label: 'Ice skating in Leawood' },
     ],
-    extraHtml: `<section class="rink-season" aria-labelledby="fields-of-ice-season">
-      <h2 id="fields-of-ice-season">Fields of Ice this season</h2>
-      <p>People searching for Fields of Ice, Turlock ice skating, Turlock on Ice, or R.A.M. Farms ice skating mean this listing: the outdoor seasonal rink at R.A.M. Farms in Turlock, California.</p>
-      <p>On December 9, 2026 the operator's <a href="https://turlockfieldsofice.com/" target="_blank" rel="nofollow noopener noreferrer">homepage</a> listed current-season sessions, holiday hours, and a 10-session bundle on sale through December 24, 2026. The October 8, 2026 Google import still marks the rink temporarily closed and has no weekly hours. This page follows the operator homepage for the schedule and keeps the Google rating.</p>
-      <h3>Sessions from the operator</h3>
-      <p>Weekdays: Monday through Thursday, 12pm to 8pm. The page calls this unlimited skating on one ticket, and it excludes holiday weeks: November 23 to 27, December 21 through January 1, and January 18.</p>
-      <p>Weekend and holiday session start times, weather permitting: 10:00 AM, 11:30 AM, 1:00 PM, 2:30 PM, 4:00 PM, 5:30 PM, 7:00 PM, and 8:30 PM.</p>
-      <p>Posted holiday hours: Thanksgiving Day 4pm to 10pm, Christmas Eve 10am to 5:30pm, Christmas Day 2pm to 10pm, New Year's Day 10am to 10pm.</p>
-      <p>The homepage does not print a season opening date or a closing date. The Modesto Bee, on November 17, 2026, reported that Fields of Ice planned to open November 22, depending on the weather, and run through January 18, at this same address. Treat that as a news report, not as a date printed on the rink's own homepage.</p>
-      <h3>Prices and reviews</h3>
-      <p>The same homepage says admission includes skate rental. It shows $14 for ages 3 to 12 and $16 for ages 13 and older, and a per-session pair of $16 for ages 3 to 12 and $18 for ages 13 and older. It does not label which pair applies to weekday skating and which applies to weekend sessions. A regular season pass is $450. A child season pass, ages 3 to 12, is $400. A bundle of 10 sessions is $140, and the page says that bundle is only available through December 24, 2026. Checking out skates requires an ID, a credit card, or a $20 bill.</p>
-      <p>Google's rating in our import is 4.5 from 115 reviews. There are no review-topic tags in the import, so this page does not describe what reviewers said. The Google reviews link is in the visit card.</p>
-      <p>R.A.M. Farms is a separate listing at the same street address. Its Google hours are the farm's hours, not this skating schedule. See <a href="/california/turlock/r-a-m-farms-inc/">R.A.M. Farms</a> if that is the listing you meant.</p>
-      <p>Other December skating: <a href="/blog/holiday-ice-skating-december-2026/">holiday ice skating near me this December</a>, <a href="/california/turlock/">Turlock rinks</a>, and <a href="/states/california/">ice skating in California</a>.</p>
+    extraHtml: `<section class="rink-season" aria-labelledby="park-place-season">
+      <h2 id="park-place-season">The Ice at Park Place this season</h2>
+      <p>People searching for The Ice at Park Place, or for Park Place ice skating in Leawood, mean this listing.</p>
+      <p>On December 11, 2026 the operator's <a href="https://parkplaceleawood.com/the-ice/" target="_blank" rel="nofollow noopener noreferrer">season page</a> said the rink is open every day from mid-November through March 1, including all holidays. That page does not print admission prices or a public-skate hour grid. The imported website, www.parkplaceleawood.com/theice, returned a 404 that day. This page uses the season URL instead.</p>
+      <p>The same site's footer prints property hours of Monday to Saturday 11 a.m. to 7 p.m. and Sunday noon to 5 p.m. Those lines are not labeled as skating hours. Do not use them as the session schedule.</p>
+      <p>Google's October 8, 2026 import marks the rink temporarily closed and has no weekly hours. This page follows the operator's season sentence and does not show that closed banner. Google's address is 11565 Ash St, Leawood, KS 66211. The Park Place footer on the December 11 check prints 11549 Ash Street for the property. If the entrance and the pin disagree, call (913) 663-2070.</p>
+      <h3>What a December 1 guide listed</h3>
+      <p><a href="https://overlandpark.macaronikid.com/guides/69126ca8b3ec840c2445c033/ice-skating-sledding-and-snow-tubing-in-kansas-city-2026-27-guide" target="_blank" rel="nofollow noopener noreferrer">Macaroni KID's November 29, 2026 Kansas City guide</a> says its outdoor-rink details were checked on December 1, 2026. For The Ice at Park Place it lists Monday to Thursday 4 to 9 p.m., Friday 4 to 10 p.m., Saturday 11 a.m. to 10 p.m., and Sunday 11 a.m. to 9 p.m., and says holiday hours may differ. It lists $12 per session, children 4 and under free, skate rental at $4, and a $9 after-school special on weekdays from 4 to 6 p.m. that does not apply on school breaks or holidays. It says the rink is open every day, including holidays, through March 1, weather permitting, near 117th Street and Nall Avenue, and it prints 913-663-2070.</p>
+      <p>Those prices and session times were not on the operator page we read on December 11, 2026. Treat them as a published guide from December 1, then call (913) 663-2070 before you go.</p>
+      <p>More rinks: <a href="/kansas/leawood/">ice skating in Leawood</a> and <a href="/states/kansas/">ice skating in Kansas</a>.</p>
     </section>`,
+  },
+
+  'ChIJ-zoY72DJxokR6jjSAoRbMOs': {
+    extraLinks: [
+      { href: '/blog/outdoor-ice-skating-new-jersey-december-2026/', label: 'Outdoor ice skating in New Jersey this December' },
+    ],
+  },
+  'ChIJVcSgs0O2w4kRGAUweB4GUjw': {
+    extraLinks: [
+      { href: '/blog/outdoor-ice-skating-new-jersey-december-2026/', label: 'Outdoor ice skating in New Jersey this December' },
+    ],
+  },
+  'ChIJRX5DfwCpw4kRA17lpo-8AN4': {
+    extraLinks: [
+      { href: '/blog/outdoor-ice-skating-new-jersey-december-2026/', label: 'Outdoor ice skating in New Jersey this December' },
+    ],
   },
 
   // North River Seasonal Ice Skating Rink, Ames, IA. Full detail is in

@@ -1886,5 +1886,343 @@
         "a": "The city lists off-street parking and does not list a price. We have not confirmed that the lot is free. Call (515) 239-5101 if you need to know the fee."
       }
     ]
+  },
+  "ChIJ_d2_cQ0GkYAReJSw4manwjs": {
+    "rink": "Fields of Ice - Outdoor Seasonal Ice Skating Rink",
+    "checked": "2026-12-11",
+    "checkedLabel": "Dec 11, 2026",
+    "operatorUrl": "https://turlockfieldsofice.com/",
+    "operatorLabel": "the operator homepage",
+    "intro": "Fields of Ice is the outdoor seasonal rink at R.A.M. Farms, 716 N. Daubenberger Rd., Turlock, CA 95380. The Macedo family created it in 2014, and the Modesto Bee reported on November 17, 2026 that the farm also sells fresh-cut Christmas trees. Searches for Fields of Ice, Turlock ice skating, and R.A.M. Farms ice skating mean this listing. Google's October 8, 2026 import still marks it temporarily closed and has no weekly hours. The operator homepage, checked December 11, 2026, is written as the current season.",
+    "glance": [
+      {
+        "label": "Season",
+        "value": "Bee (Nov 17, 2026): planned Nov 22 through Jan 18. Homepage does not print those dates."
+      },
+      {
+        "label": "Weekdays",
+        "value": "Mon-Thu 12pm-8pm, one ticket, except holiday weeks"
+      },
+      {
+        "label": "Weekends",
+        "value": "Session start times, weather permitting. Friday is not listed on its own."
+      },
+      {
+        "label": "Admission",
+        "value": "Includes skate rental. Weekday $14/$16. Weekend session $16/$18."
+      },
+      {
+        "label": "Address",
+        "value": "716 N. Daubenberger Rd., Turlock, CA 95380"
+      }
+    ],
+    "prices": {
+      "intro": "On December 11, 2026 the operator homepage said admission includes skate rental and showed four prices: $14 and $16, plus a pair marked per session at $16 and $18. The weekday section says one ticket is unlimited skating Monday through Thursday, 12pm to 8pm, except holiday weeks. The weekend section lists session start times and does not repeat the dollar amounts. Daysout, quoting the same site as read on November 29, 2026, labels the $14 and $16 pair as Monday through Thursday and the $16 and $18 pair as weekends and holidays.",
+      "rows": [
+        {
+          "label": "Ages 3-12, Mon-Thu",
+          "value": "$14, unlimited 12pm-8pm, except holiday weeks"
+        },
+        {
+          "label": "Ages 13+, Mon-Thu",
+          "value": "$16, unlimited 12pm-8pm, except holiday weeks"
+        },
+        {
+          "label": "Ages 3-12, weekend or holiday session",
+          "value": "$16 per session"
+        },
+        {
+          "label": "Ages 13+, weekend or holiday session",
+          "value": "$18 per session"
+        },
+        {
+          "label": "Regular season pass",
+          "value": "$450"
+        },
+        {
+          "label": "Child season pass, ages 3-12",
+          "value": "$400"
+        },
+        {
+          "label": "10-session bundle",
+          "value": "$140, on sale only through December 24, 2026"
+        }
+      ],
+      "notes": [
+        "Holiday weeks named on the homepage are November 23 to 27, December 21 through January 1, and January 18. Daysout says weekend rates apply on those dates.",
+        "Skate checkout needs an ID, a credit card, or a $20 bill. The homepage says there is no rental charge.",
+        "Daysout's December 9, 2026 read of the FareHarbor ticket page showed $16.96 and $19.08 for December 12 and said those figures include a booking fee. They are not the poster prices, and the page said they change by date.",
+        "Friday is not named as a weekday or a weekend day on the homepage. Ask the rink which price applies."
+      ],
+      "sources": [
+        {
+          "label": "Fields of Ice homepage, checked Dec 11, 2026",
+          "url": "https://turlockfieldsofice.com/"
+        },
+        {
+          "label": "Daysout, quoting the operator site as read Nov 29, 2026",
+          "url": "https://daysout.com/attractions/fields-of-ice"
+        }
+      ]
+    },
+    "hours": {
+      "intro": "Public skating from the operator homepage, checked December 11, 2026. Monday through Thursday is one unlimited ticket from 12pm to 8pm, except the holiday weeks the site names. Weekend and holiday skating is a list of session start times, weather permitting. The page does not say how long each weekend session lasts, and it does not give Friday its own line. These rows are not copied into structured opening hours, because a single weekly span would be wrong on Fridays, weekends, and holiday weeks.",
+      "rows": [
+        {
+          "days": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday"
+          ],
+          "value": "12 PM to 8 PM, except holiday weeks"
+        },
+        {
+          "days": [
+            "saturday",
+            "sunday"
+          ],
+          "value": "Sessions at 10 AM, 11:30 AM, 1 PM, 2:30 PM, 4 PM, 5:30 PM, 7 PM, 8:30 PM"
+        }
+      ],
+      "noStructuredHours": true,
+      "summary": "Mon-Thu 12 PM to 8 PM except holiday weeks. Weekend sessions start at set times, weather permitting. Friday is not listed on its own.",
+      "googleNote": "Google's October 8, 2026 import has no weekly hours and still marks the rink temporarily closed. That flag is the import, not the December 11 operator page.",
+      "holiday": [
+        "Holiday weeks that replace the weekday window: November 23 to 27, December 21 through January 1, and January 18.",
+        "Thanksgiving Day: 4 PM to 10 PM.",
+        "Christmas Eve: 10 AM to 5:30 PM.",
+        "Christmas Day: 2 PM to 10 PM.",
+        "New Year's Day: 10 AM to 10 PM."
+      ],
+      "sources": [
+        {
+          "label": "Fields of Ice homepage, checked Dec 11, 2026",
+          "url": "https://turlockfieldsofice.com/"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "season-dates",
+        "heading": "Opening and closing dates",
+        "paragraphs": [
+          "The operator homepage checked on December 11, 2026 does not print an opening date or a closing date. It does sell a 10-session bundle through December 24, 2026 and it posts Christmas and New Year hours.",
+          "The Modesto Bee reported on November 17, 2026 that Fields of Ice planned to open Sunday, November 22, depending on the weather, and run through January 18, at this address. Treat that as a news report. The Bee also said the Macedo family created the rink in 2014 and that the farm sells fresh-cut Christmas trees."
+        ],
+        "sources": [
+          {
+            "label": "Fields of Ice homepage, checked Dec 11, 2026",
+            "url": "https://turlockfieldsofice.com/"
+          },
+          {
+            "label": "Modesto Bee, Nov 17, 2026",
+            "url": "https://www.modbee.com/latest-news/article318071801.html"
+          }
+        ]
+      }
+    ],
+    "parking": {
+      "parking": [
+        "The operator homepage, birthday page, lessons page, and group page checked on December 11, 2026 do not name a lot, a fee, or a transit route.",
+        "Google's October 8, 2026 listing marks a wheelchair accessible parking lot. It does not list a price."
+      ],
+      "transit": [
+        "No bus, train, or shuttle instructions were on the operator pages we read."
+      ],
+      "access": [
+        "The only accessibility line in the October import is a wheelchair accessible parking lot. The operator pages we read do not add restroom, seating, or ice-access details."
+      ],
+      "sources": [
+        {
+          "label": "Fields of Ice homepage, checked Dec 11, 2026",
+          "url": "https://turlockfieldsofice.com/"
+        }
+      ]
+    },
+    "programs": [
+      {
+        "title": "Birthday parties",
+        "text": "The birthday page, checked December 11, 2026, lists three packages. Package 1 is $250 for 10 skaters, 2 large pizzas, and 10 drinks. Package 2 is $325 for 15 skaters, 3 large pizzas, and 15 drinks. Package 3 is $400 for 20 skaters, 4 large pizzas, and 20 drinks. Each package includes two skating sessions, a 2.5-hour party-tent table rental with two tables and a tablecloth, a beanie for the birthday guest, and one song request. Session times are 10 AM, 1 PM, and 4 PM. A $100 deposit is due at booking. Extra skaters are $15, extra drink tickets are $1.50, and extra pizzas are $25. Pizza and drinks come from the food trailer. No outside food or drink except birthday cake or dessert. Spectators are free. The page also shows template prices of $99 per month and $19.99 that do not match the package prices, so those figures are not used here. The page does not say whether the deposit is refundable."
+      },
+      {
+        "title": "Group rates",
+        "text": "The group page says groups of 15 or more can skate Monday through Thursday, excluding December 22 through January 2, with an advance reservation. One person pays at the cashier and picks up wristbands. Skaters must bring socks. No outside food or drink. Two long tables are provided, and spectators are free. Group prices are not published. Call (209) 668-2425."
+      },
+      {
+        "title": "Lessons",
+        "text": "Lessons are run by Adrienne's School of Skating. The lessons page says they do not include ice time, so the student buys a session from Fields of Ice. Book at 209-743-4038. The contact email on that page was hidden from the copy we could read, and lesson prices are not published."
+      }
+    ],
+    "amenities": [
+      "Admission includes skate rental. Checkout needs an ID, a credit card, or a $20 bill (operator homepage).",
+      "A food trailer on site serves pizza and drinks, including hot chocolate, soda, and water (birthday page).",
+      "Spectators are not charged at parties or group visits (operator pages).",
+      "Google's October 8, 2026 listing marks a wheelchair accessible parking lot."
+    ],
+    "food": {
+      "intro": "Places with an address we could verify on December 11, 2026. Distances are straight-line miles from the OpenStreetMap point 37.49956, -120.81675, about 0.03 mile from the Google pin, not driving distance.",
+      "items": [
+        {
+          "name": "Food trailer at the rink",
+          "address": "716 N. Daubenberger Rd., Turlock",
+          "distance": "At the rink",
+          "note": "The birthday page says the trailer serves pizza and drinks (hot chocolate, soda, or water). It does not print a public menu or hours for walk-up visitors.",
+          "url": "https://turlockfieldsofice.com/birthday-parties-at-the-rink/"
+        },
+        {
+          "name": "Sunrise Bakery",
+          "address": "1561 Geer Road, Turlock, CA 95380",
+          "distance": "About 1.9 miles (straight line)",
+          "phone": "(209) 632-9400",
+          "note": "Address and phone are on the bakery's site. That page did not print weekly hours when we read it.",
+          "url": "https://sunrisebakerycafe.com/"
+        },
+        {
+          "name": "Mountain Mike's Pizza",
+          "address": "2410 Geer Rd., Turlock, CA 95382",
+          "distance": "About 2.0 miles (straight line)",
+          "hours": "9 AM to 12 AM daily",
+          "phone": "(209) 632-6400",
+          "note": "Address, phone, and hours are from the Turlock/Geer location page.",
+          "url": "https://www.mountainmikespizza.com/locations/turlock-geer/"
+        },
+        {
+          "name": "Friendly House",
+          "address": "2231 Geer Rd, Turlock, CA 95382",
+          "distance": "About 2.0 miles (straight line)",
+          "phone": "(209) 668-8608",
+          "note": "Chinese restaurant. The site lists this address and phone. The hours block we read did not print a full week clearly, so none are copied here.",
+          "url": "https://friendlyhouseca.com/"
+        },
+        {
+          "name": "Angelini's Italian Restaurant",
+          "address": "2251 Geer Road, Turlock, CA 95382",
+          "distance": "About 2.1 miles (straight line)",
+          "hours": "Tue-Thu 11:30 AM-2 PM and 4-8 PM; Fri 11:30 AM-2 PM and 4-8:30 PM; Sat 11:30 AM-8:30 PM; Sun 11:30 AM-8 PM; closed Monday",
+          "phone": "(209) 667-6644",
+          "note": "Address, phone, and hours are on the restaurant's site. It says it is in the Geer Gardens Shopping Center.",
+          "url": "https://angelinisitalian.com/"
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Things to do with a published address. Distances are straight-line miles from the same OpenStreetMap point, not driving distance. Checked December 11, 2026.",
+      "items": [
+        {
+          "name": "Carnegie Arts Center",
+          "address": "250 N. Broadway, Turlock, CA 95380",
+          "distance": "About 1.9 miles (straight line)",
+          "hours": "Tuesday to Saturday, 10 AM to 5 PM. Closed New Year's Day, July 4, Thanksgiving, and Christmas Day.",
+          "phone": "209-632-5761, ext. 104",
+          "note": "General admission $7. Seniors and students with ID $5. Members, children 12 and under with an adult, and SNAP EBT cardholders (and up to 3 guests) are free. Street parking is on N. Broadway. Lots are behind the center on Florence Street and in front of the police department. The center says hours can change.",
+          "url": "https://carnegieartsturlock.org/about/visit-us/"
+        },
+        {
+          "name": "Broadway Park",
+          "address": "501 N Broadway, Turlock",
+          "distance": "About 1.9 miles (straight line)",
+          "note": "The City of Turlock parks page lists a half-court basketball area, a playground, picnic areas, a walking path, a restroom, and a splash park. The distance uses the park's OpenStreetMap point.",
+          "url": "https://www.cityofturlock.org/parksfieldsbuildings/cityparks/"
+        },
+        {
+          "name": "Donnelly Park",
+          "address": "600 Pedras Rd, Turlock",
+          "distance": "About 2.2 miles (straight line)",
+          "note": "The city calls this a 40-acre park with playgrounds, two restrooms, a half-court basketball area, picnic areas, and the Brandon Koch Memorial Skate Park. The skate park page says helmet and safety gear are required and bikes are not allowed. The distance uses the park's OpenStreetMap point.",
+          "url": "https://www.cityofturlock.org/parksfieldsbuildings/cityparks/"
+        },
+        {
+          "name": "Stanislaus County Fairgrounds",
+          "address": "900 N Broadway, Turlock, CA 95380",
+          "distance": "About 2.4 miles (straight line)",
+          "hours": "Fair office Monday to Friday 9 AM to 4 PM. Closed Saturday, Sunday, and observed holidays.",
+          "phone": "(209) 668-1333",
+          "note": "The contact page says the office is at the corner of Broadway and Canal. The distance uses the fairgrounds' OpenStreetMap point, not the office door.",
+          "url": "https://www.stancofair.com/p/about/contact-us"
+        },
+        {
+          "name": "California State University, Stanislaus",
+          "address": "One University Circle, Turlock, CA 95382",
+          "distance": "About 2.8 miles (straight line)",
+          "phone": "(209) 667-3122",
+          "note": "The university's contact page lists the Turlock campus at this address. The distance uses the campus OpenStreetMap point. The same university also has a Stockton campus, which is not this one.",
+          "url": "https://www.csustan.edu/about-stan-state/contact-information"
+        }
+      ]
+    },
+    "tips": [
+      "Weekend and holiday sessions are weather permitting. Call (209) 668-2425 the day you go.",
+      "Bring an ID, a credit card, or a $20 bill if you need skates. The homepage says the rental itself is free.",
+      "Group visits require socks. Parties and groups do not allow outside food or drink, except birthday cake or dessert at a party."
+    ],
+    "confirm": [
+      "Friday's session times and which price applies",
+      "How long each weekend session lasts",
+      "Whether the Modesto Bee's January 18 end date is the operator's closing date",
+      "Parking fee, lot name, and transit",
+      "Lockers and helmet rules",
+      "Whether hockey is offered",
+      "Group prices and lesson prices",
+      "Whether the birthday deposit is refundable, and when the balance is due",
+      "Curling and photos with Santa, which a third-party listing mentions and the operator pages we read did not",
+      "Accessibility beyond the wheelchair accessible parking lot on the Google import"
+    ],
+    "contact": {
+      "phone": "(209) 668-2425",
+      "phoneNote": "rink"
+    },
+    "sources": [
+      {
+        "label": "Fields of Ice homepage",
+        "url": "https://turlockfieldsofice.com/"
+      },
+      {
+        "label": "Modesto Bee, Nov 17, 2026",
+        "url": "https://www.modbee.com/latest-news/article318071801.html"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is Fields of Ice open for ice skating in December 2026?",
+        "a": "The operator homepage, checked December 11, 2026, posts weekday and weekend sessions, Christmas and New Year hours, and a 10-session bundle on sale through December 24, 2026. Google's October 8, 2026 import still marks the listing temporarily closed. The Modesto Bee reported on November 17, 2026 a planned opening of November 22, weather permitting, through January 18. The homepage does not print those dates."
+      },
+      {
+        "q": "How much does Fields of Ice cost?",
+        "a": "Admission includes skate rental. Daysout, quoting the operator site as read on November 29, 2026, labels Monday through Thursday as $14 for ages 3 to 12 and $16 for ages 13 and older, and weekend or holiday sessions as $16 and $18. A regular season pass is $450, a child season pass is $400, and a 10-session bundle is $140 through December 24, 2026. The December 11 homepage shows the same four prices and the unlimited weekday ticket, and it does not repeat the dollar amounts under the weekend heading."
+      },
+      {
+        "q": "What are Fields of Ice hours?",
+        "a": "Monday through Thursday, 12pm to 8pm, except November 23 to 27, December 21 through January 1, and January 18. Weekend and holiday session start times are 10 AM, 11:30 AM, 1 PM, 2:30 PM, 4 PM, 5:30 PM, 7 PM, and 8:30 PM, weather permitting. Thanksgiving is 4pm to 10pm, Christmas Eve 10am to 5:30pm, Christmas Day 2pm to 10pm, and New Year's Day 10am to 10pm. Friday is not listed on its own."
+      },
+      {
+        "q": "When does the Fields of Ice season end?",
+        "a": "The operator homepage checked December 11, 2026 does not print a closing date. The Modesto Bee reported on November 17, 2026 that the rink would run through January 18. Confirm before you go."
+      },
+      {
+        "q": "Do lessons at Fields of Ice include ice time?",
+        "a": "No. Adrienne's School of Skating says lessons do not include ice time, so you buy a session from the rink. Book lessons at 209-743-4038. Lesson prices were not published on December 11, 2026."
+      },
+      {
+        "q": "How much is a birthday party at Fields of Ice?",
+        "a": "Package 1 is $250 for 10 skaters, package 2 is $325 for 15, and package 3 is $400 for 20. Each includes two sessions, pizza, drinks, and a 2.5-hour table. A $100 deposit is due at booking. Party times are 10 AM, 1 PM, and 4 PM. The page does not say whether the deposit is refundable."
+      },
+      {
+        "q": "Where do I park at Fields of Ice?",
+        "a": "The operator pages we read on December 11, 2026 do not list a lot name or a fee. Google's October import marks a wheelchair accessible parking lot and does not list a price. Call (209) 668-2425."
+      },
+      {
+        "q": "What is near Fields of Ice in Turlock?",
+        "a": "Sunrise Bakery is about 1.9 miles away, Mountain Mike's and Friendly House about 2.0 miles, and Angelini's about 2.1 miles. Carnegie Arts Center and Broadway Park are about 1.9 miles, Donnelly Park about 2.2 miles, the Stanislaus County Fairgrounds about 2.4 miles, and Stanislaus State about 2.8 miles. Distances are straight-line."
+      },
+      {
+        "q": "Is Fields of Ice the same as R.A.M. Farms?",
+        "a": "Fields of Ice is the seasonal rink at R.A.M. Farms, 716 N. Daubenberger Rd. R.A.M. Farms is a separate Google listing at the same address. Farm hours are not the skating schedule."
+      },
+      {
+        "q": "What do Fields of Ice reviews say?",
+        "a": "Google rates Fields of Ice 4.5 out of 5 from 115 reviews as of the October 8, 2026 import. The import has no review-topic tags, so this page does not quote reviewers. Use the Google reviews link for the comments."
+      }
+    ]
   }
 }
