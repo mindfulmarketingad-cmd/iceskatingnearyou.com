@@ -1,0 +1,1067 @@
+{
+ "_readme": "Published prices for public skate admission, skate rental and group lessons, quoted from each rink's own (or its operator's) website. Keyed by Google place id. Rendered by scripts/build.mjs (priceFor). Never estimate: leave a field out when the page does not state it. Keep sourceUrl and checked on every entry, and refresh or drop entries after the season changes.",
+ "ChIJp7486gojiYgRGHgM7qdld10": {
+  "admission": "$11",
+  "rental": "$4",
+  "lessons": "$165 for 8 weeks",
+  "sourceUrl": "https://www.pelhamciviccomplex.com/1065/Public-Skating",
+  "checked": "2026-12-12",
+  "quote": "Admission is $11. Skate rentals are $4. | Session Dates page: All Sessions include 8 weeks of instruction for $165.",
+  "note": "Lessons price from https://www.pelhamciviccomplex.com/1264/Session-Dates"
+ },
+ "ChIJ-0HkgcVsYogREF1xiACBTlY": {
+  "admission": "$12 per skater (90 min session)",
+  "rental": "$3 per skater",
+  "sourceUrl": "https://www.icesportscenter.com/publicskates",
+  "checked": "2026-12-12",
+  "quote": "General Entry $12/skater ... 90 minute sessions. Skate Rental $3/skater. Free rental during Huntsville City School hours.",
+  "note": "Learn to Skate page lists no prices"
+ },
+ "ChIJCdTK4aEgAVQRSYGL0LVszfE": {
+  "admission": "$8 adult, $6 youth, $6 senior, $28 family",
+  "rental": "Included in admission",
+  "lessons": "$16 plus tax Parent & Tot lesson (child + adult)",
+  "sourceUrl": "https://juneau.org/parks-recreation/treadwell-arena/rentals-and-admissions",
+  "checked": "2026-12-12",
+  "quote": "Open Skate and Family Skate: Youth $6, Adult $8, Senior $6, Family $28 (2 adults and 3 youth). Skate rental is included in all admissions. | Parent & Tot: The cost is $16 plus tax, which covers the child and adult.",
+  "note": "Lessons price from https://juneau.org/parks-recreation/treadwell-arena (Parent & Tot Ice Skating Lessons news item)"
+ },
+ "ChIJK7cUSBXeyFYRvwysQ3NH2LU": {
+  "admission": "$11",
+  "rental": "$6",
+  "sourceUrl": "https://matsu.gov/facilities/brett-memorial-ice-arena",
+  "checked": "2026-12-12",
+  "quote": "Prices: Admission $11.00, Skate Rental $6.00",
+  "note": "matsugov.us/bretticearena redirects to matsu.gov page"
+ },
+ "ChIJffMMuixixlYRIkVnFqnrsz8": {
+  "admission": "$5",
+  "rental": "$3",
+  "lessons": "$70 (including tax) per semester",
+  "sourceUrl": "https://www.soldotna.org/departments/parks_recreation/sports_complex.php",
+  "checked": "2026-12-12",
+  "quote": "Public Skate: Admission $5, Skate Rental $3 | Learn to Skate Fees: $70 (including tax) per semester. (first session starts Sept 8, 2026)"
+ },
+ "ChIJ85gCh4sdyVYR-3pDBWzlCyw": {
+  "admission": "$8",
+  "rental": "$5",
+  "sourceUrl": "https://www.palmerak.org/community-development/page/palmer-sports-center-0",
+  "checked": "2026-12-12",
+  "quote": "Pricing (as of 1/1/2026): Public Skate: $8, Rental Skates: $5"
+ },
+ "ChIJgyCyfS5ryYcRf_no385-FDw": {
+  "admission": "$8",
+  "rental": "$4",
+  "sourceUrl": "https://thejonescenter.org/dailyschedule",
+  "checked": "2026-12-12",
+  "quote": "FALL ACTIVITY HOURS & PRICING (effective August 10, 2026): Skating $8 + $4 skate rental",
+  "note": "Skatemas Break (Dec 21 2026-Jan 3 2027) holiday price $8 incl. rental per https://thejonescenter.org/skatemas-break"
+ },
+ "ChIJ9_92SZcayYcROFhDtDOdSdk": {
+  "admission": "$7 per session (includes skate rental)",
+  "rental": "Included in admission",
+  "lessons": "$65 residents, $90 non-residents (group lessons)",
+  "sourceUrl": "https://www.bentonville.ar.gov/887/The-Rink-at-Lawrence-Plaza",
+  "checked": "2026-12-12",
+  "quote": "$7 for skating per session (includes skate rental) | Group lessons: $65 Residents | $90 Non-Residents (2026-2027 Group Ice-Skating Lessons, Session 1 Nov 23-Dec 19, 2026)",
+  "note": "bentonvillear.com redirects to bentonville.ar.gov; lessons price from https://www.bentonville.ar.gov/1375/Ice-Skating-Lessons"
+ },
+ "ChIJezO1WG84hIAR2RPkV0Hh7gY": {
+  "admission": "$16 12+, $12 kids 11 and under (weekend/holiday); $8 weekday",
+  "rental": "$4 weekend/holiday; $2 weekday and night",
+  "sourceUrl": "https://www.snoopyshomeice.com/public-sessions",
+  "checked": "2026-12-12",
+  "quote": "Weekend & Holiday Sessions: Admission (12 yrs & over): $16, Child admission (11 yrs & under): $12, Skate Rental: $4. Night Sessions: Admission: $10, Skate Rental: $2. Weekday Sessions: Admission: $8, Skate Rental: $2",
+  "note": "Night sessions $10 admission; group lessons page lists no price"
+ },
+ "ChIJ2fqNpS8zjoARe3meHef4vb4": {
+  "admission": "$18; seniors 55+ $12",
+  "rental": "$9",
+  "sourceUrl": "http://www.sharksiceatsanjose.com/",
+  "checked": "2026-12-12",
+  "quote": "Public Session Admission - $18. Senior Admission (Ages 55+): $12. Skate Rental - $9",
+  "note": "Learn to skate class page says each class has its own fee, no amount"
+ },
+ "ChIJgbGAbmLD3IARw5nd_Msw7RM": {
+  "admission": "$21 (all ages)",
+  "rental": "$8",
+  "lessons": "$295 for 10 classes (Low Basic, Late Fall 2026)",
+  "sourceUrl": "https://www.greatparkice.com/public-skating/",
+  "checked": "2026-12-12",
+  "quote": "Admission (all ages): $21. Skate Rentals: $8 | Low Basic (Parent & Me, Snowplow 1-4, Basic 1-2): $295 for 10 classes (Tuesdays); $265.50 for 9 classes",
+  "note": "Lessons from https://www.greatparkice.com/skating-classes/learn-to-skate-classes/learn-to-skate-2026-late-fall-session/ (Oct 13-Dec 19, 2026)"
+ },
+ "ChIJPdkRMsdW2YAREUaAVL4A9k0": {
+  "admission": "$25 incl. skate rental; $20 Kroc members",
+  "rental": "Included in admission",
+  "lessons": "$25 Try It Beginning Skate class",
+  "sourceUrl": "https://sd.kroccenter.org/kroc-san-diego/public-skate",
+  "checked": "2026-12-12",
+  "quote": "Admission & Skate Rental - $25. Kroc Members - $20 w/ Membership card. All prices are per session and include skate rental. | Try It Beginning Skate: Cost: Just $25",
+  "note": "Lessons price is a drop-in beginner class from https://sd.kroccenter.org/kroc-san-diego/skate; regular Learn to Skate session price not listed"
+ },
+ "ChIJ7crNzN1oQocRvomqzKF4DIY": {
+  "admission": "$12 adult, $11 youth under 18, 5 and under free",
+  "rental": "$5",
+  "lessons": "$180 Learn to Skate session (Jan 5-Feb 9)",
+  "sourceUrl": "https://steamboatsprings.net/337/Admission-Rates",
+  "checked": "2026-12-12",
+  "quote": "Public Skate: Adult $12.00, Youth (Under 18) $11.00, 5 & Under FREE. Skate rental $5.00 | Learn to Skate: Session 3 (Tuesdays, January 5 - February 9): Learn to Skate (ages 5-12) $180",
+  "note": "Lessons from https://steamboatsprings.net/219/Learn-to-Skate"
+ },
+ "ChIJsSFMKih5a4cRYt7WDSNUIAo": {
+  "admission": "$8 adult, $6 youth 6-17, $7 senior 62+, $4 walking-age 5",
+  "rental": "$4",
+  "sourceUrl": "https://www.ifoothills.org/edge-ice-arena/",
+  "checked": "2026-12-12",
+  "quote": "Youth (Walking - Age 5): $4; Youth (Ages 6 - 17): $6; Adult (Ages 18 - 61): $8; Senior (Ages 62 & up): $7; Skate Rental: $4",
+  "note": "Lessons page https://www.ifoothills.org/ice-skating-hockey/ not fetched (web-fetch budget ran out)"
+ },
+ "ChIJO9nzy94A54kRgdHm3qEi3OI": {
+  "admission": "$10 walk-in, $9 online",
+  "rental": "$5/pair",
+  "sourceUrl": "https://www.isccskate.com/program/public-skating/19299",
+  "checked": "2026-12-12",
+  "quote": "Walk-in rate: $10; Online rate: $9 (5% Off). Skate Rentals ($5/pair) and On-Ice Walkers ($5/each) available for sale at the front desk.",
+  "note": "Learn to skate page (https://www.isccskate.com/program/learn-to-skate/3107) lists no tuition price."
+ },
+ "ChIJHUEHk9vZ54kRWzFOXfrrMTI": {
+  "admission": "$8 resident, $10 non-resident",
+  "sourceUrl": "https://www.ralphwalkericerink.com/public-skate",
+  "checked": "2026-12-12",
+  "quote": "Resident: $8; Non-Resident: $10. Rental skates may be available on a first-come, first-served basis.",
+  "note": "No rental price listed; learn to skate pricing only via Bond Sports registration."
+ },
+ "ChIJH11Ughaqx4kRr9KBDVM49Mg": {
+  "admission": "$12 adults (7+), $8 children 6 and under",
+  "rental": "$5",
+  "sourceUrl": "https://rec.bluehens.com/sports/2018/6/19/public-skating.aspx",
+  "checked": "2026-12-12",
+  "quote": "Adults (age 7+): admission $12, skate rental $5. Children (age 6 & younger): admission $8, skate rental $5. UD students free with valid UD #1 Student ID.",
+  "note": "Learn to skate page lists no prices."
+ },
+ "ChIJE2mPXdf8xokRreuQsox8scA": {
+  "admission": "$12 adults, $6 children 6 and under (Sat/Sun); $13 Fri night",
+  "rental": "$4",
+  "sourceUrl": "https://skatewilm.com/skating/public-sessions/public-skating-sessions/",
+  "checked": "2026-12-12",
+  "quote": "Saturday afternoon: Adult Skaters: $12.00 (skate rental: $4); Children Skaters (6 & under): $6.00 (skate rental: $4). Friday evening: All Skaters: $13.00 (skate rental: $4). Wednesday evening: All Skaters: $6.00 (skate rental included)",
+  "note": "Wednesday evening sessions $6 with rental included. Group lesson page lists no prices."
+ },
+ "ChIJiZPWRbW3t4kRLQ269gv_sWE": {
+  "admission": "$15 ages 13+, $12 ages 12 and under/60+/military/students",
+  "rental": "$7",
+  "lessons": "$45 walk-in group lesson; $150 for four 30-min lessons",
+  "sourceUrl": "https://www.nga.gov/sculpture-garden-ice-rink",
+  "checked": "2026-12-12",
+  "quote": "$15: Ages 13+; $12: Ages 12 and under, 60+, military service members with ID, students with school ID; $7: Skate rental; $45: 30-minute walk-in group lesson; $150: One session (four 30-minute lessons)",
+  "note": "Listed website pavilioncafe.com/ice-rink/ redirects to an unrelated site; used operator nga.gov page (2026-2027 season, Nov 23 2026-Mar 7 2027)."
+ },
+ "ChIJnVi2AZOF3YgRQ9lVhE2NxJ8": {
+  "admission": "$17 Main Rink, $15 Studio Rink",
+  "rental": "$5",
+  "lessons": "$99/month for 1 class/week, $149/month for 2/week",
+  "sourceUrl": "https://icefactory.com/public-skating/",
+  "checked": "2026-12-12",
+  "quote": "Main Rink sessions: $17.00 general admission + $5.00 skate rental. Studio Rink sessions: $15.00 general admission + $5.00 skate rental. | Choose between $99/month for 1 class/week or $149/month for 2 classes per week.",
+  "note": "Lesson price from https://icefactory.com/skatingschool/ (plus $45 annual registration fee). Prices include sales tax."
+ },
+ "ChIJAWIG_qSwwogRi_ZanTxTNBg": {
+  "admission": "$11/skater",
+  "rental": "$7/skater",
+  "lessons": "$175+tax for 7-week program",
+  "sourceUrl": "https://ahcenterice.com/publicskate/",
+  "checked": "2026-12-12",
+  "quote": "Admission: $11/skater (one-hour sessions). Skate Rental: $7/skater | 7 Week Program: $175+tax. Includes skate rental for classes and two free public skate sessions.",
+  "note": "Lesson price from https://ahcenterice.com/learntoskate/ (Spring series; $30 registration fee)."
+ },
+ "ChIJTX79Z-QP2YgRCuMWEaFV344": {
+  "admission": "$17 online, $20 in-person (Sat/Sun daytime)",
+  "rental": "$6",
+  "sourceUrl": "https://www.panthersiceden.com/public-skating",
+  "checked": "2026-12-12",
+  "quote": "SATURDAY & SUNDAY DAYTIME ADMISSION: Online $17 | $6 skate rental. In-person $20 | $6 skate rental. FRIDAY & SATURDAY NIGHT ADMISSION: Online $22 (skate rental included). In-person $25",
+  "note": "Fri/Sat night $22 online/$25 in-person incl rental. Skating Academy page lists only $30 registration fee, no tuition."
+ },
+ "ChIJ_Rs_ea4B2YgRwynFq1tdGx4": {
+  "admission": "$18 general, $14 military",
+  "rental": "$5",
+  "sourceUrl": "https://www.ftlwarmemorial.com/public-skating",
+  "checked": "2026-12-12",
+  "quote": "General $18; Military* $14; Skate Rental: $5",
+  "note": "Skating Academy page lists only $30 seasonal registration fee, no class tuition."
+ },
+ "ChIJXe5NgOwO9YgRONX-79mtp2M": {
+  "admission": "$13 ages 6 and up, $9 kids 5 and under",
+  "rental": "$5",
+  "lessons": "$228 for 8 classes",
+  "sourceUrl": "https://www.centericearena.org/",
+  "checked": "2026-12-12",
+  "quote": "6 and Up: $13; Kids 5 and Under: $9; 3 & Under: Free; Skate Rental: $5. Learn To Skate Series: The price will be $228 for 8 classes"
+ },
+ "ChIJiR10u5lWi4gR6XeNQyPQIQM": {
+  "admission": "Starting at $12",
+  "sourceUrl": "https://www.sweetlandamp.com/",
+  "checked": "2026-12-12",
+  "quote": "SKATE STARTING AT: $12; ADULT SKATE RENTALS $15; CHILD SKATE RENTALS $12; GROUPS OF 10+ SKATE RENTALS $11",
+  "note": "Unclear whether 'skate rentals' prices are rental add-ons or full admission-with-skates prices."
+ },
+ "ChIJDZQCycsV9YgR-zN3SbDgUgw": {
+  "admission": "$15, $11 children under 10",
+  "rental": "$7",
+  "sourceUrl": "https://atlantaicehouse.com/publicskate/",
+  "checked": "2026-12-12",
+  "quote": "Admission $15 1 Public Skate Session Admission; Admission (10U) $11 Children under the age of ten; Skate Rental $7 Use in house skates for your Public Skate Session",
+  "note": "Learn to skate page lists no class tuition."
+ },
+ "ChIJaXYNm5zNjIgRsfgUg-mPlWw": {
+  "admission": "$8 adult, $5 kids 10 and under",
+  "rental": "$4",
+  "sourceUrl": "https://columbusga.gov/icerink",
+  "checked": "2026-12-12",
+  "quote": "Adult skate is $8, Kids (10 and under) skate is $5. All skate rentals are $4.",
+  "note": "Listed website (civiccenter.columbusga.gov/IceRink/) had no prices; used city ice rink page. LTS via external Square site, no price."
+ },
+ "ChIJnXgdbz9vAHwRQ0Xit_zXmH8": {
+  "admission": "$19 general admission (skate rental included)",
+  "rental": "Included in admission",
+  "lessons": "Block 5 is $130",
+  "sourceUrl": "http://icepalacehawaii.com/",
+  "checked": "2026-12-12",
+  "quote": "General Admission: $19 (Skate Rental Included); Group Rate (25+ skaters): $17 (Skate Rental Included); Block 5 is $130.",
+  "note": "Number of weeks in lesson block not stated."
+ },
+ "ChIJQ_tYQgDHYVMR9yzSNunOAX4": {
+  "admission": "$18 ages 13+, $14 ages 3-12 (90-min session)",
+  "rental": "Included in ticket",
+  "sourceUrl": "http://www.cdaonice.com/",
+  "checked": "2026-12-12",
+  "quote": "Ages 3-12 are $14 and ages 13 and up are $18 for the 90 minute session. Skate rentals are included in skate ticket pricing.",
+  "note": "2026-2027 season. Lessons via Lake City Figure Skating, no price on rink site."
+ },
+ "ChIJY_xgP63Vq1QR17KWB1Ksl3s": {
+  "rental": "$5",
+  "lessons": "$80 new skaters, $60 with LTS membership (5 sessions)",
+  "sourceUrl": "http://haileyice.org/",
+  "checked": "2026-12-12",
+  "quote": "Skate Rental: $5; Skate Sharpening: $9.50 | Learn To Skate: $80 for new skaters; $60 for skaters with existing LTS membership (5 sessions, Nov 11 - Dec 16)",
+  "note": "Lesson price from https://www.haileyice.org/event-details/learn-to-skate-8 (session sold out). No public skate admission price found."
+ },
+ "ChIJDz31yTL2rlQRb7v8oZ_gPqQ": {
+  "admission": "$9 adults, $8 youth 12 and under, $8 seniors 62+",
+  "rental": "$5",
+  "lessons": "$145.90 for 7 weeks, $166.60 for 8 weeks",
+  "sourceUrl": "https://www.idahoiceworld.com/public-skating/",
+  "checked": "2026-12-12",
+  "quote": "Adults: $9; Adults with skate rental: $14; Youth (12 and under): $8; Senior (62 and over): $8; Skate rental: $5 | 7-Week Session: $145.90; 8-Week Session: $166.60",
+  "note": "Lesson price (Winter/Spring 2027, rental included) from https://www.idahoiceworld.com/figure-skating/group-classes/learn-to-skate-usa/. Prices include tax."
+ },
+ "ChIJUeoR6D0tDogRaIAKm8g9tJ0": {
+  "admission": "$14 general, $10 child 10 and under",
+  "rental": "$6",
+  "sourceUrl": "https://www.blackhawksicecenter.com/skate",
+  "checked": "2026-12-12",
+  "quote": "General Admission: $14; Child Admission (Age 10 and under): $10; Senior/Military Discount Admission: $10; Skate Rental: $6"
+ },
+ "ChIJ4Rx8zzvXDIgRg3O0W9f5brQ": {
+  "admission": "$7 ages 4 and above",
+  "rental": "$4 nonmembers, $3 members",
+  "lessons": "$80 for 4 weeks, $95 for 6 weeks (non-member group)",
+  "sourceUrl": "https://campusrec.illinois.edu/fitness/ice-skating",
+  "checked": "2026-12-12",
+  "quote": "Ages 4 and above: $7; Skate rental is $3 for members, $4 for nonmembers/community | Group Lesson, 4 Weeks: $65 (member), $80 (non-member); 6 Weeks: $80 (member), $95 (non-member)",
+  "note": "Lesson prices from https://campusrec.illinois.edu/learning/ice/skate. Illinois students free with i-card."
+ },
+ "ChIJGYT2yWXPD4gRm1JBycZHMyY": {
+  "admission": "$7",
+  "rental": "$4",
+  "lessons": "$88 resident / $97 non-resident for 8 weeks (Basic 1)",
+  "sourceUrl": "https://www.skokieparks.org/skatium-ice-arena",
+  "checked": "2026-12-12",
+  "quote": "Public Skating Fees, Pay upon Arrival: Public skate, all ages $7; Skate rental $4 | Basic 1 (5-15) Monday 10/26-12/14: $88 resident, $97 non-resident",
+  "note": "Lesson price (Fall 2026, varies by class/day) from https://www.skokieparks.org/figure-skating."
+ },
+ "ChIJu8wX3zvNFogRBzdEbHpOGuk": {
+  "admission": "$8 ages 3-17, $11 ages 18+ (includes skate rental)",
+  "sourceUrl": "https://visithowardpark.com/ice-skating/",
+  "checked": "2026-12-12",
+  "quote": "Ages 3-17: $8 Admission + Skate Rental; Ages 18+: $11 Admission + Skate Rental; Rental of skates included for free. Season: November 27, 2026 to March 2027",
+  "note": "Skate rental included free with admission. Learn to Skate page lists no price."
+ },
+ "ChIJkabQkaCQEYgRbf97EiCj4-4": {
+  "admission": "$8; $12 with skate rental",
+  "rental": "$5",
+  "sourceUrl": "http://www.centralparkplazavalpo.com/2167/Pricing-Hours",
+  "checked": "2026-12-12",
+  "quote": "Skate Admission - $8.00; Skate Admission & Skate Rental - $12.00; Skate Rental: $5.00",
+  "note": "Lesson prices not listed."
+ },
+ "ChIJ14Qkrluga4gRD4q7WRvQn1I": {
+  "admission": "$7 adults 18+, $6 kids 5-17, free 4 and under",
+  "rental": "$3",
+  "sourceUrl": "https://columbusparksandrec.com/ice/",
+  "checked": "2026-12-12",
+  "quote": "Fees effective on 4/27/26. Toddler (4 & under): FREE; Child (5-17): $6; Adult (18+): $7. Ice skates: $3",
+  "note": "Group lesson prices not listed on page."
+ },
+ "ChIJBWqPaQYr44cRdThI8wc8mwE": {
+  "admission": "$9 adults, $5 12 and under",
+  "rental": "$3",
+  "sourceUrl": "https://imonarena.com/",
+  "checked": "2026-12-12",
+  "quote": "$9 Adults, $5 (12 & Under); $3 Skate Rental",
+  "note": "Learn to skate run by outside club (dbqskating.org); not recorded."
+ },
+ "ChIJYQz-XcL55IcRj-AeWpRb9g4": {
+  "admission": "$8",
+  "rental": "$4",
+  "lessons": "$150 for 6-week session",
+  "sourceUrl": "https://www.creventslive.com/p/venues/imonice/ice-skating",
+  "checked": "2026-12-12",
+  "quote": "$8 Admission; $4 Skate rental. (Learn to Skate page:) Registration FEE: $150; $150 for 6-week session",
+  "note": "Lessons price from https://www.creventslive.com/p/venues/imonice/learn-to-skate"
+ },
+ "ChIJYzVJrK6Z7ocRfAASNemIwuA": {
+  "admission": "$12 adults 13+, $8 kids 6-12 and seniors, $3 age 5 and under",
+  "rental": "$5/pair",
+  "lessons": "$12 per Learn to Skate clinic ($10 DSM resident), incl. rental",
+  "sourceUrl": "https://www.dsm.city/departments/parks_recreation/brenton_skating_plaza/index.php",
+  "checked": "2026-12-12",
+  "quote": "Adult (13+) $12 ($10 DSM Resident); Child (6-12) and Senior (60+) $8; Child (5 & Under) $3; Skate Rental $5/pair. Learn to Skate: Cost: $12; Cost with DSM Resident Discount: $10; Includes Skate Rental",
+  "note": "Lessons price from https://www.dsm.city/brentonskatingplaza"
+ },
+ "ChIJWaTABg567ocR4JFjms7s3_U": {
+  "admission": "$7 adults 16+, $6 youth 4-15, $4.50 under 4",
+  "rental": "$4",
+  "sourceUrl": "https://www.cityofames.org/My-Government/Departments/Parks-and-Recreation/Facilities/AmesISU-Ice-Arena",
+  "checked": "2026-12-12",
+  "quote": "Public Skate Adult Admission (16+) $7.00; Public Skate Youth Admission (Ages 4 - 15) $6.00; Public Skate Child Admission (Under 4) $4.50; Skate Rental $4.00"
+ },
+ "ChIJHQv3fWbjuocRLr-6A3ahtkc": {
+  "lessons": "$120 for 6-week session",
+  "sourceUrl": "https://www.wichitaicecenter.com/learn-to-skate",
+  "checked": "2026-12-12",
+  "quote": "6 week session - Registration $120 | Late Fee $10 | Drop-In $22",
+  "note": "Public skate pricing on /public-skating is an image only; not readable."
+ },
+ "ChIJa0ZWe7DTvYcRRrvcxnkS1Qc": {
+  "admission": "$3.50 adult or child",
+  "rental": "$3.50",
+  "lessons": "$40/session (Dec, Jan); $20 Nov mini sessions",
+  "sourceUrl": "https://www.mhkprd.com/194/Ice-Rink",
+  "checked": "2026-12-12",
+  "quote": "$3.50 Adult or Child; $3.50 Skate Rental; November mini sessions $20/session; December sessions $40/session; January sessions $40/session",
+  "note": "Fetch returned a stored copy of unknown date; prices undated."
+ },
+ "ChIJgUgnNSDqwIcRQm6mSrKVDLc": {
+  "admission": "$12, kids 3 and under free",
+  "rental": "$6",
+  "lessons": "$80 for group of 4 lessons; $25 single 30-min lesson",
+  "sourceUrl": "https://parkplaceleawood.com/the-ice/",
+  "checked": "2026-12-12",
+  "quote": "Regular public skate: admission $12, skate rental $6. Children 3 and under FREE. Single 30-minute lesson $25; Group of 4 lessons $80. Season November 20, 2026 to February 28, 2027",
+  "note": "After-school (M-F 3-4pm) $10 admission, $4 rental."
+ },
+ "ChIJIU_sXRK6b4gRsCpXS_VBecc": {
+  "admission": "$7 (includes skate rental); $6 with own skates",
+  "lessons": "$62 for 6 weeks (Alpha-Delta, Jan 2027); $48 for 4 weeks",
+  "sourceUrl": "https://www.owensboroparks.org/facilities/edge_ice_center/index.php",
+  "checked": "2026-12-12",
+  "quote": "Saturday afternoon (1:00 - 3:00 p.m.): $7.00; Own your own skates: $6.00; All admission fees include skate rental. (Lessons page:) January (6-week): Alpha through Delta $62; September (4-week): Alpha through Delta $48",
+  "note": "Lessons from https://www.owensboroparks.org/facilities/edge_ice_center/skate_lessons.php. Rental included in admission."
+ },
+ "ChIJAeVARRVIXYgR5GPmTnQhZrA": {
+  "admission": "$15 for 90 minutes, skate rental included",
+  "sourceUrl": "https://www.somersplash.com/",
+  "checked": "2026-12-12",
+  "quote": "Enjoy 90 minutes on the ice for $15, with skate rental included. Season November 30, 2026 to January 17, 2027",
+  "note": "Seasonal outdoor rink (Tiki's Winter Wonderland); rental included."
+ },
+ "ChIJvweYNb5aQogRQVxovLFCBgY": {
+  "lessons": "$168 for six weeks",
+  "sourceUrl": "https://www.lexingtonicecenter.com/session-date-times",
+  "checked": "2026-12-12",
+  "quote": "The cost is $168.00 for six weeks of FUN! Discount Program: First Student is $168.00, Second $163.00",
+  "note": "Skating Academy group lessons, listed under 2026-2027 season dates. Homepage, schedule and FAQ pages list no admission or rental prices."
+ },
+ "ChIJWRkFIKyfaYgRPnKJ87mUvC8": {
+  "admission": "$10 general",
+  "rental": "$5",
+  "sourceUrl": "https://www.icelandlouisville.com/page12/index.html",
+  "checked": "2026-12-12",
+  "quote": "General $10.00; Figure Skates $5.00; Hockey Skates $5.00",
+  "note": "Undated. Lessons run by Louisville Skating Academy (separate site); no price on Iceland page."
+ },
+ "ChIJz24DnKYjsEwRdbsbtnz7vbg": {
+  "admission": "$10",
+  "rental": "$3",
+  "sourceUrl": "https://www.thepcia.com/public-skate.html",
+  "checked": "2026-12-12",
+  "quote": "COST: $10; Rental skates available for $3.",
+  "note": "Undated. IDI Learn to Figure Skate page lists no price."
+ },
+ "ChIJlZMypAParUwRWrMxR8H42kc": {
+  "admission": "$8 adults, $6 seniors 60+ and kids 6-12",
+  "rental": "$5/pair",
+  "sourceUrl": "https://www.midcoastrec.org/public-skate",
+  "checked": "2026-12-12",
+  "quote": "Fall/Winter Ice Skating: Adult: $8; Seniors (60+): $6; Children (6-12): $6; $5 / pair",
+  "note": "Lesson prices only on external registration site."
+ },
+ "ChIJrQnkRoDrt4kRenBFwFYmnpc": {
+  "admission": "$8 City of Bowie residents, $10 non-residents",
+  "rental": "$3",
+  "sourceUrl": "https://www.cityofbowie.org/650/Public-Skating-Sessions",
+  "checked": "2026-12-12",
+  "quote": "City of Bowie Resident Admission $8; Non-Resident Admission $10; Family Sessions (designated Family PS only) $15/$25; Skate Rental $3",
+  "note": "Lessons page (https://www.cityofbowie.org/485/Lessons-Camps) lists no prices; fees may be in PDFs not fetched."
+ },
+ "ChIJaV6kY71quIkRI-DpDUEF_Pc": {
+  "admission": "$10 per skater",
+  "rental": "$3",
+  "sourceUrl": "https://www.talbotparks.com/explore/ice-rink/",
+  "checked": "2026-12-12",
+  "quote": "Public Skate Admission is $10 per skater. Skate rental is $3 patrons may also bring their own skates.",
+  "note": "Learn to Skate page lists no lesson fee."
+ },
+ "ChIJQWJ5aM1544kRrg7Z9rt2sQQ": {
+  "admission": "$16 weekday, $18 weekend/holiday",
+  "rental": "$7 per pair",
+  "sourceUrl": "https://www.warrioricearena.com/public-sessions/",
+  "checked": "2026-12-12",
+  "quote": "Weekday: $16; Weekend: $18; Holiday Rate: $18 (includes school vacations); Skate Rentals: $7 per pair",
+  "note": "Programs page could not be fetched (robots disallowed)."
+ },
+ "ChIJB939tp9w44kR4OL1wUOrtrc": {
+  "admission": "$10 58 inches and over, free under 58 inches",
+  "rental": "$15 adults, $10 kids",
+  "sourceUrl": "https://bostonfrogpond.com/?p=100",
+  "checked": "2026-12-12",
+  "quote": "58-Inches and Over: $10.00; Under 58-Inches: Free; Skate rentals: Adult men/women: $15.00; Kids: $10.00",
+  "note": "Page (Winter Ice Skating) is undated; /ice-skating/ URL failed to load. Lessons run by skatingacademy.org (not fetched)."
+ },
+ "ChIJDQREEwMx-4kRE76NVZyqLOk": {
+  "admission": "$8 adults 18+, $6 students 3-17, $3 seniors/military",
+  "rental": "$6 per pair",
+  "sourceUrl": "https://www.capecodhycc.com/public-ice-schedule/",
+  "checked": "2026-12-12",
+  "quote": "Adults (18+) - $8; Students (3-17) - $6; Seniors - $3; Military/Veteran - $3; Skate Rentals - $6/Pair",
+  "note": "Skating school page lists no price (registration via barnstablema.myrec.com)."
+ },
+ "ChIJP8zV6AM4s1IRYKKzrOTxzKQ": {
+  "rental": "$9 per pair",
+  "sourceUrl": "https://www.maplegrovemn.gov/505/Central-Park",
+  "checked": "2026-12-12",
+  "quote": "Cost: $9 per pair",
+  "note": "No admission price listed for the loop."
+ },
+ "ChIJfyE4Slw9s1IRfij8zke4NeA": {
+  "admission": "$7 per skater",
+  "rental": "$5 per pair",
+  "lessons": "$119 PALS/Basic, $89 adult 16+ (Winter 2027)",
+  "sourceUrl": "https://www.andovermn.gov/335/Open-Skate",
+  "checked": "2026-12-12",
+  "quote": "Admission is $7 per skater. Skate Rental $5 Pair (Child size 8 - Adult size 13). Lessons: Cost $119.00 - PALS AND BASIC; Cost $89.00 - ADULT 16+",
+  "note": "Lesson prices from https://www.andovermn.gov/204/Skating-Lessons (Winter 2027 sessions)."
+ },
+ "ChIJM5nmJlw9s1IRQL2Kxt5p9fs": {
+  "admission": "$7 per skater",
+  "rental": "$5 per pair",
+  "lessons": "$119 PALS/Basic, $89 adult 16+ (Winter 2027)",
+  "sourceUrl": "https://www.andovermn.gov/335/Open-Skate",
+  "checked": "2026-12-12",
+  "quote": "Admission is $7 per skater. Skate Rental $5 Pair (Child size 8 - Adult size 13). Lessons: Cost $119.00 - PALS AND BASIC; Cost $89.00 - ADULT 16+",
+  "note": "Same Andover Community Center open skate page as listed website; lessons from https://www.andovermn.gov/204/Skating-Lessons."
+ },
+ "ChIJvT0r0WyRf4gR-tf76haBYLY": {
+  "admission": "$16, children 4 and under $7",
+  "rental": "$5",
+  "lessons": "$180 limited (1 class/week), $295 unlimited, 8 weeks",
+  "sourceUrl": "https://midsouthicehouse.com/public-skating/",
+  "checked": "2026-12-12",
+  "quote": "Admission - $16.00. Children age 4 and under are $7.00. Skate rental - $5.00. Lessons: Unlimited Price: $295; Limited Price: $180 (8-week session)",
+  "note": "Lesson prices from https://midsouthicehouse.com/learn-to-skate-classes/ (plus $20 Learn to Skate USA membership)."
+ },
+ "ChIJy_eoVz8v34cRddgiWO8E8jY": {
+  "admission": "$12 general, $5 Maryland Heights residents",
+  "rental": "$5",
+  "lessons": "$120 per six-week session",
+  "sourceUrl": "https://www.centenecommunityicecenter.com/ice-skating/public-skating-1",
+  "checked": "2026-12-12",
+  "quote": "$12 - General Admission; $5 - Maryland Heights residents; $5 - Skate Rental. LTS: Cost (per six-week session): $120 (tax not included)",
+  "note": "Lesson price from https://www.centenecommunityicecenter.com/ice-skating/learn-to-skate-1."
+ },
+ "ChIJ8bAk3v7V3ocR5NfzfrxVClw": {
+  "admission": "$10 per person",
+  "rental": "$2",
+  "lessons": "$100 for 6 weeks (Winter 2027)",
+  "sourceUrl": "https://www.maryvilleuhc.com/player-resources/public-skate-sessions/95581",
+  "checked": "2026-12-12",
+  "quote": "Admission: $10 per person. Skate rental: $2. LTS Winter Session (6 weeks), Jan 8 - Feb 12, 2027: Fee: $100",
+  "note": "Lesson price from https://www.maryvilleuhc.com/program/learn-to-skate-lts/342 (also $60 for 4-class Fall/Winter session)."
+ },
+ "ChIJScB8tvHgxIcRwe2SpO47ru0": {
+  "admission": "$12 per skate session",
+  "rental": "$10",
+  "sourceUrl": "https://oldkinderhook.com/the-ice/",
+  "checked": "2026-12-12",
+  "quote": "The Ice is Now Open for Winter 2026-2027! Skate Session: $12; Skate Rental: $10"
+ },
+ "ChIJVRNWss3N2IcRh2yN47hLj7E": {
+  "admission": "$5 Kirkwood/Glendale residents, $6 non-residents",
+  "rental": "$3",
+  "sourceUrl": "https://www.kirkwoodparksandrec.org/Home/Components/FacilityDirectory/FacilityDirectory/38/445",
+  "checked": "2026-12-12",
+  "quote": "Public Skating: Kirkwood Resident $5.00; Non Resident $6.00; Skate Rental $3.00 (residents of the Cities of Kirkwood or Glendale, ID required)",
+  "note": "Lesson sessions listed without fees. Page found via one web search on official domain."
+ },
+ "ChIJzfkCoqlpZlMRGkfXd0UWux8": {
+  "admission": "$9, kids 5 and under free",
+  "rental": "$4",
+  "sourceUrl": "http://www.stumptowniceden.org/",
+  "checked": "2026-12-12",
+  "quote": "$9 Admission, Kids 5 & Under free. Skate Rentals $4.",
+  "note": "Learn to skate run by Glacier Skate Academy (separate site, not fetched)."
+ },
+ "ChIJqUzhzZTNXVMRegiC0HAiSdQ": {
+  "admission": "$10 weekend/holiday, $7 weekday (incl. rental); 4 and under free",
+  "rental": "$3",
+  "sourceUrl": "https://www.glaciericerink.com/public-sessions/public-skating/",
+  "checked": "2026-12-12",
+  "quote": "Weekend and holiday sessions: $10; Weekday sessions: $7 (includes skate rental); Rental skates: $3; Children ages 4 and under are free",
+  "note": "Learn to skate run by Missoula Figure Skating Club (separate site, not fetched)."
+ },
+ "ChIJb273W0FERVMR7OG1TLbxAIo": {
+  "admission": "$11 adults, $8 youth 5-17, $5 under 5 (incl. rental)",
+  "rental": "$5",
+  "sourceUrl": "https://gallatinice.org/schedule/public-skating",
+  "checked": "2026-12-12",
+  "quote": "Adults: $11; Youth aged 5-17: $8; Skate rental: $5; Children under 5: $5 (includes skate rental)",
+  "note": "Learn to skate page (https://gallatinice.org/learn-to-skate) lists no price."
+ },
+ "ChIJCbd1jwMElIcRpv-js0uxF70": {
+  "rental": "$5",
+  "sourceUrl": "https://outdoornebraska.gov/parks/park-pricing/",
+  "checked": "2026-12-12",
+  "quote": "Activity Center/Ice Rink Admission: Ages 13+: $3; Ages 3-12: $5; Ages 2 & under: free; Skate Rental: $5",
+  "note": "Adult price lower than child price looks odd but was read the same way twice; verify. Linked from http://outdoornebraska.gov/mahoney/."
+ },
+ "ChIJB8Ysyhm_locR0F6VX2RLUBI": {
+  "admission": "$10",
+  "rental": "$5",
+  "lessons": "$150 per class session (Adult 1-6 $155)",
+  "sourceUrl": "https://www.breslowhockeycenter.com/pricing",
+  "checked": "2026-12-12",
+  "quote": "Public Skate: Admission $10; Skate Rental $5. | LTS page: Basic 1-6 (January 7 - February 21) $150 - REGISTER; Adult 1-6 $155 - REGISTER; Skate rental is included",
+  "note": "Lesson prices from https://www.breslowhockeycenter.com/lts (Jan 7 - Feb 21 session)"
+ },
+ "ChIJb4kBX-c_mYARuEEVusInJmM": {
+  "admission": "$12 general, $6 ages 4 and under",
+  "rental": "$5",
+  "lessons": "$16 per class ($192 for 12 weeks)",
+  "sourceUrl": "http://renoice.com/",
+  "checked": "2026-12-12",
+  "quote": "General admission $12.00; Admission 4 & under $6.00; Adult-Only Skate $14.00; Skate rentals $5.00 | LTS: Cost: ($16.00 per class) $192 for 12 weeks - $176 for 11 weeks - $160 for 10 weeks",
+  "note": "Lesson prices from https://www.renoice.com/learn-to-skate"
+ },
+ "ChIJzZWTdK24yIARNTuVY6cCxfc": {
+  "admission": "$15 per 2-hour session, includes skate rental",
+  "rental": "Included with $15 admission",
+  "lessons": "$225 for 10 weeks (one class per week)",
+  "sourceUrl": "https://lasvegasice.com/public-skate/",
+  "checked": "2026-12-12",
+  "quote": "Each 2 hour public skate session is only $15 and includes skate rental. | LTS: 10-week Session Pricing: Bronze $225 (one class per week), Silver $395, Gold $545",
+  "note": "Lesson prices from https://lasvegasice.com/figure-skating/learn-to-skate/"
+ },
+ "ChIJYf83E4xz4YkRqeP6bWrTiag": {
+  "admission": "$8 per skater",
+  "rental": "$5",
+  "lessons": "$115 for 6 weeks (Winter A 2027)",
+  "sourceUrl": "http://keeneice.com/",
+  "checked": "2026-12-12",
+  "quote": "Cost is $8/skater additional $5/rental skates- pay at the door. | LTS Winter A 2027: Mondays $115/6 weeks; Winter B 2027: Mondays $90/5 weeks",
+  "note": "Lesson prices from https://keeneice.com/learn-to-skate/"
+ },
+ "ChIJT8xgcbVcs0wRCmwb81ai4m4": {
+  "admission": "$6, seniors $5, 4 and under free",
+  "rental": "$4, seniors $3",
+  "lessons": "$90 for 6-week program",
+  "sourceUrl": "http://www.plymouth.edu/arena/",
+  "checked": "2026-12-12",
+  "quote": "Regular Public Session: Admission $6.00; Skate Rental $4.00; Children 4 and under: Free admission, $4.00 skate rental; Senior Citizen Rate: $5.00 admission, $3.00 skate rental | LTS: The lesson fee is $90 for a 6-week program",
+  "note": "Fetched URL resolves to plymouth.edu/campus-life/ice-arena; lessons from https://www.plymouth.edu/campus-life/ice-arena/learn-skate"
+ },
+ "ChIJH4wOh2q344kRQ8Lsm2HWiIw": {
+  "admission": "$5",
+  "rental": "$6",
+  "lessons": "$145 for 8 week term",
+  "sourceUrl": "https://conwayarena.com/faq/",
+  "checked": "2026-12-12",
+  "quote": "Admission is just $5.00 and a skate rental is additional $6.00. | LTS: TUITION : $145 for 8 week Term.",
+  "note": "Lesson price from https://conwayarena.com/learn-to-skate/"
+ },
+ "ChIJDdAJ_0ZQGIcR2BmgQ4oTnY4": {
+  "rental": "$3 per pair, per session",
+  "sourceUrl": "https://santafenm.gov/community-services/recreation/genoveva-chavez-community-center-gccc",
+  "checked": "2026-12-12",
+  "quote": "Skate Rental $3.00 ... $3.00 per pair, per session. | GCCC General Information: $7.00 Adult (18-59), $4.00 Senior (60+), $4.00 Youth (11-17), $2.00 Child 0-10",
+  "note": "General center daily admission listed ($7 adult etc.) but not clearly tied to ice skating, so left null; lessons via Santa Fe Skating Club"
+ },
+ "ChIJhQekM2YSGIcRorQGPb9EwPk": {
+  "lessons": "$33.75 per session (Saturday sessions)",
+  "sourceUrl": "https://www.losalamosnm.gov/Community/Parks-and-Recreation/Recreation/Recreation-Facilities-Activities/Ice-Rink/Fees",
+  "checked": "2026-12-12",
+  "quote": "2025 - 2026 Daily Fee Schedule. Day: Tiny Tot (0-5 yrs) $2.00; Youth (5-17 yrs) $4.00; Adults (18-49 yrs) $6.00; Senior (50+) $4.00. Individual Skate Rental $4.00; Tiny Tot Skate Rental $2.00 | Children's Ice Skating Lessons: $33.75 per Session (Saturday Sessions)",
+  "note": "Fee page labeled 2025-2026; lessons from .../Ice-Rink/Lessons (Nov-Dec 2026, Jan-Feb 2027 sessions)"
+ },
+ "ChIJSeXAJmeeGIcRtnXKhxP0Tc8": {
+  "admission": "$10 ages 6 and up, $1 ages 5 and under (plus tax)",
+  "rental": "$3",
+  "lessons": "$149.99 for 6-week session",
+  "sourceUrl": "https://www.outposticearena.com/public-skate/",
+  "checked": "2026-12-12",
+  "quote": "Public Skating Fee (ages 6 & up) $10.00; Public Skating Tot fee (ages 5 & under) $1.00; Skate Rentals (all ages & sessions) $3.00 | LTS: Session 1 (November 2 - December 7, 2026) 149.99",
+  "note": "Lesson price from https://www.outposticearena.com/learn-to-skate/ (page shows 149.99 without dollar sign)"
+ },
+ "ChIJhXBFP3R6IocRLSFZqQlRXks": {
+  "admission": "$15 ages 7 and up, $9 ages 6 and under (skates included)",
+  "rental": "Included with admission",
+  "sourceUrl": "https://www.themacsports.com/ice",
+  "checked": "2026-12-12",
+  "quote": "Public Skate 7 and Up Including Skates: $15.00; Public Skate 6 and Under Including Skates: $9.00; Skate Guide Rental: $2.00",
+  "note": "No learn-to-skate price on ice page"
+ },
+ "ChIJA-HBaI_iykwRaYK5r2J5hDc": {
+  "admission": "$15 adults, $12 ages 7-19 and 65+, 6 and under free",
+  "rental": "$10",
+  "lessons": "$80 per person per 4-week session",
+  "sourceUrl": "https://lakeplacidolympiccenter.com/skating/#tab+indoor-public-skating",
+  "checked": "2026-12-12",
+  "quote": "Indoor Public Skating Pricing: Adult (Ages 20-64) $15; Junior, Teen, Senior (Ages 7-19 & 65+) $12; Child (Ages 6 & Under) Free; Skate Rental (All Ages) $10 | Learn To Skate Lesson Rates: Per person / Per 4 Week Session | All Ages | $80",
+  "note": "Operator is Lake Placid Olympic Center; lessons from https://lakeplacidolympiccenter.com/lesson/group-ice-skating-lessons/ (summer sessions)"
+ },
+ "ChIJxUF_fT1_04kR6lVxgTA0a6k": {
+  "admission": "$8, 4 and under free with adult",
+  "rental": "$5",
+  "lessons": "$105 for 7-week session",
+  "sourceUrl": "https://www.cornerstoneicearena.com/public-skate",
+  "checked": "2026-12-12",
+  "quote": "Public Skate: $8 Admission - 4 & Under Free With Adult Admission; $5 Rental Skates; Cheap Skate $6 Admission | Learn to Skate (Winter 1, 11/9-12/28): 7-week session, $105",
+  "note": "Lessons from https://www.cornerstoneicearena.com/learn-to-skate"
+ },
+ "ChIJvd734yC9VogRIh4ieMP2mJ8": {
+  "admission": "$26 single activity pass (skate rental included)",
+  "rental": "Included with pass",
+  "sourceUrl": "https://whitewater.org/activity/ice-skating/",
+  "checked": "2026-12-12",
+  "quote": "SINGLE ACTIVITY PASS $26 ... Skate rentals are included in pass purchases."
+ },
+ "ChIJfZAIomXfWIgR5FAFFPLiq3U": {
+  "admission": "$15 for 1 hour; $12 for groups of 20 or more",
+  "rental": "Included in admission",
+  "sourceUrl": "https://www.highlandsoutpost.com/ice-skating/",
+  "checked": "2026-12-12",
+  "quote": "$15.00 for 1 hour ... Groups of 20 or more: $12.00 for 1 hour ... Skate rentals are included in the admission price"
+ },
+ "ChIJ1Zh_BsEkVIgRvUjtPml1FKk": {
+  "admission": "$18 online single session, $20 in person; $16/session online 10-pack",
+  "sourceUrl": "https://xicenter.com/public-skating/",
+  "checked": "2026-12-12",
+  "quote": "Monday - Sunday Admission per Session: $16-Purchase Online 10 sessions; $18-Purchase Online Single Session; $20-Purchase In-Person Single Session",
+  "note": "Learn-to-skate page gives no price (only a $25 early-bird note); rental price not listed."
+ },
+ "ChIJleGMB0-D11IR8dLdNDq5u4s": {
+  "admission": "$5 per person or $10 per family",
+  "rental": "$5 each",
+  "sourceUrl": "https://www.bisparks.org/programs-activities/skating/",
+  "checked": "2026-12-12",
+  "quote": "Public Indoor Ice Skating (2026-2027 season) Saturdays-Sundays: $5 per person or $10 per family ... Skate rental: $5 each"
+ },
+ "ChIJkb8wyAg9QIgRLP1RJu9B9oY": {
+  "admission": "$9.25 public, $8 high school and younger, $5.75 Miami students",
+  "rental": "$3.50",
+  "lessons": "$90 for 6 weeks (Tuesdays); $45 for 6 weeks (Fridays)",
+  "sourceUrl": "https://miamioh.edu/athletics-recreation/goggin-ice-center/community-rental/public-skating.html",
+  "checked": "2026-12-12",
+  "quote": "Public Admission $9.25; Miami Student with ID $5.75; High School and Younger $8.00 ... Skate Rental: $3.50 each. LTS: Session 1 Fall 2026 Tuesdays 6-week session $90; Fridays 6-week session $45",
+  "note": "Lessons from https://miamioh.edu/athletics-recreation/goggin-ice-center/figure-skating/learn/index.html"
+ },
+ "ChIJl6irP1EKPIgRXCsDz8y3xWw": {
+  "admission": "$8 general, $5 Cheap Skate, $5 BGSU students",
+  "rental": "$5 per person",
+  "lessons": "$81 for 6 weeks",
+  "sourceUrl": "https://www.bgsu.edu/ice-arena/public-skate.html",
+  "checked": "2026-12-12",
+  "quote": "Fall and Winter Rates: General Admission: $8.00; BGSU Student Skates: $5.00; Cheap Skate Admission: $5.00; Skate rental $5.00 per person. LTS Tots/Beginner: Fall I: 6 weeks, $81.00",
+  "note": "Lessons from https://www.bgsu.edu/ice-arena/programs/learn-to-skate.html"
+ },
+ "ChIJK76fKLOTtocREgP6sMZ2iy4": {
+  "admission": "$15; $10 ages 5 and under",
+  "rental": "$5",
+  "sourceUrl": "https://westreeticecenter.com/public-skate-1",
+  "checked": "2026-12-12",
+  "quote": "Admission: $15 ... 5 years old and under admission: $10 ... Skate Rental for ALL: $5",
+  "note": "Learn-to-skate page (https://westreeticecenter.com/learn-to-skate) gives no group lesson price, only adult hockey drop-in $10/class."
+ },
+ "ChIJNTXww1oUsocRE3_6RSaRjgg": {
+  "admission": "$16 ages 9 and up, $12 ages 8 and under (with or without skates)",
+  "rental": "Included in admission",
+  "sourceUrl": "https://blazersicecentre.com/public-skating/",
+  "checked": "2026-12-12",
+  "quote": "Ages 9 and up - $16 (With or Without Skates); Ages 8 and under - $12 (With or Without Skates); Seniors 55 and up - $12",
+  "note": "Learn-to-skate prices are only in an image on https://blazersicecentre.com/learn-to-skate/; not readable."
+ },
+ "ChIJR33xqikXsocRQxfdbZVdjCk": {
+  "admission": "$16 incl. skates; $11 with own skates",
+  "rental": "$5",
+  "sourceUrl": "http://myriadgardens.org/devonicerink",
+  "checked": "2026-12-12",
+  "quote": "2026-2027 Season: $16 per person, includes skates; $11 per person if you bring your own skates ... $5 skate rental"
+ },
+ "ChIJufl-AgCFtocR6hm7t3UQl7Y": {
+  "admission": "$14 with skate rental, $13 with own skates; kids 5 and under $11/$10",
+  "sourceUrl": "https://bixbyswinterwonderland.com/",
+  "checked": "2026-12-12",
+  "quote": "$14 General Admission w/Skate Rental; $13 General Admission w/own Skates; $11 Children 5 and under w/Skate Rental; $10 Children 5 and under w/own Skates",
+  "note": "Rental not priced separately; included in the $14 rate."
+ },
+ "ChIJ8-IRDNPHuFQR0r7NuxE27NU": {
+  "admission": "$10 adult, $9 older adult, $8 youth 3-18",
+  "rental": "$4 per person",
+  "sourceUrl": "https://www.bendparksandrec.org/facility/the-pavillion/",
+  "checked": "2026-12-12",
+  "quote": "Adult (19-64) Older Adult (65-79) Youth (3-18) & Honored Citizen (80+) $10.00 $9.00 $8.00 ... Rates effective beginning June 12, 2026 ... Skate rentals are $4 per person.",
+  "note": "Out-of-district residents pay an additional 20%. No learn-to-skate price on page."
+ },
+ "ChIJ8y00B9l7z1QRiNAb28FLfOY": {
+  "admission": "$13 public skate; $4 kids 5 and under",
+  "rental": "$5",
+  "lessons": "$102 for 6 weeks",
+  "sourceUrl": "https://therrrink.com/",
+  "checked": "2026-12-12",
+  "quote": "Public Skate: $13 ... Cheap Skate: $8 ... Skate Rental: $5 ... Kids 5 and Under: $4. LTS: $102 FOR 6 WEEKS (Evening Learn to Skate, ages 3+)",
+  "note": "Lessons from https://therrrink.com/public-skate-registration-form/ (plus $20 Learn to Skate USA membership if not a member)."
+ },
+ "ChIJiX4csmcewVQRCF1rng5p2TA": {
+  "admission": "$11 adults; $9 seniors, students, children, military",
+  "rental": "$5",
+  "sourceUrl": "https://www.therinkexchange.com/public-skate/",
+  "checked": "2026-12-12",
+  "quote": "Adult $11; Seniors (55+), Students (with ID), Children, Military (with ID) $9; Kids 3 and under Free; Skate rental $5",
+  "note": "Learn-to-skate prices are on the Eugene Figure Skating Club site, not the rink's own site."
+ },
+ "ChIJZXJzqZRxNIgRK7YUKroTzpU": {
+  "admission": "$5 weekday day session; $10 Fri night, Sat and Sun",
+  "rental": "$5",
+  "sourceUrl": "https://www.beavercountypa.gov/departments/recreation-and-tourism/ice-arena",
+  "checked": "2026-12-12",
+  "quote": "Day Public Session M - F $5.00; Friday Night, Saturday and Sunday Sessions $10.00; Skate Rental $5",
+  "note": "Beaver County Ice Arena page; learn-to-skate run by Beaver County Figure Skating Club, no price listed."
+ },
+ "ChIJtRMaPfIexYkRuVog3PROpy0": {
+  "admission": "$12 public skate; $15 cosmic skate",
+  "rental": "$3",
+  "lessons": "6 classes for $95, skate rental included",
+  "sourceUrl": "http://www.revo-ice.com/",
+  "checked": "2026-12-12",
+  "quote": "Public Skate $12 - Cosmic Skate $15 - Skate rental $3 ... Winter session starts January 9: 6 classes for $95, skate rental included."
+ },
+ "ChIJNwhI-U-45YkRU4KA-AF0EZk": {
+  "admission": "$10 general public, $5 URI students/faculty/staff with ID",
+  "rental": "$5",
+  "lessons": "$160 for 7-week session",
+  "sourceUrl": "https://www.bossicearena.com/public-skating-programs",
+  "checked": "2026-12-12",
+  "quote": "Public Skating: $10.00 General Public; $5.00 URI Students, Faculty and Staff (With Valid ID); $5.00 Skate Rentals. Learn to Skate page: The cost for the 7-week session is $160.",
+  "note": "Lessons price from https://www.bossicearena.com/learn-to-skate (plus $17 yearly LTS membership fee)."
+ },
+ "ChIJK_kH6-RN5IkRmJ0vwnQJ8rA": {
+  "admission": "$8 ages 13+, $5 ages 6-12/seniors 62+/military, free 5 and under",
+  "rental": "$10",
+  "sourceUrl": "https://cityhall-plaza.com/ice-skating",
+  "checked": "2026-12-12",
+  "quote": "General admission (ages 13+) $8; children 6-12, seniors 62+, military/veterans $5; Free Admission for Children 5 and Under; Ice Skate Rental $10"
+ },
+ "ChIJvVjv8_8rWIgR3bYlO9L5AZk": {
+  "admission": "$10 adults 13+, $8 youth 12 and under and seniors 55+ (+tax)",
+  "rental": "$4.75 + tax",
+  "lessons": "$120 county residents, $150 out-of-county (8 practice times)",
+  "sourceUrl": "https://pavilion.greenvillerec.com/ice-skating/",
+  "checked": "2026-12-12",
+  "quote": "Public Skate Rates: Youth (12 & under) & Seniors (55+) $8 +tax; Adults (13+) $10+ tax; Skate or Walker Rental $4.75 + tax. Learn to skate (2027 sessions): $120 for county citizens; $150 for out-of-county citizens",
+  "note": "Lessons include skate rental and practice times; $20 registration fee also due."
+ },
+ "ChIJexdDns0xWIgRpE8hRLvPgRg": {
+  "admission": "$10 Mon/Wed-Fri, $5 Tue, $12 Sat-Sun",
+  "sourceUrl": "https://www.greenvillesc.gov/united-community-ice-on-main",
+  "checked": "2026-12-12",
+  "quote": "2026-2027 season: Monday $10; Tuesday $5; Wednesday-Friday $10; Saturday-Sunday $12",
+  "note": "Operated by City of Greenville; rental skates available, no separate rental price stated."
+ },
+ "ChIJUXSF2ATXzFIRod5fDjMr9Ig": {
+  "admission": "$5",
+  "rental": "$5",
+  "sourceUrl": "https://www.watertownice.com/164/Skating",
+  "checked": "2026-12-12",
+  "quote": "Open Skate (September - April) Entry Fee: $5; Skate Rental: $5"
+ },
+ "ChIJMwqNnkIRhocRIHkLYwCpowc": {
+  "admission": "$5 adult, $5 youth/student",
+  "rental": "$5",
+  "sourceUrl": "https://www.cityofmitchellsd.gov/439/Ice-Arena",
+  "checked": "2026-12-12",
+  "quote": "Open Skate - Adult $5.00; Open Skate - Youth/Student* $5.00; Skate Rental $5.00"
+ },
+ "ChIJiRLSHzNdfYcR8ixezk_gaFo": {
+  "admission": "$8 youth/adults, $7 seniors 62+",
+  "rental": "$6",
+  "sourceUrl": "https://www.rcgov.org/departments/parks-recreation/ice-arena.html",
+  "checked": "2026-12-12",
+  "quote": "$8/Youth/Adults, $7/Senior (62+); Skate Rentals: $6 for all ages",
+  "note": "Learn to Skate page lists no price."
+ },
+ "ChIJu9BFz3qJZIgRDtSlbtYTsh8": {
+  "admission": "$10.98 matinee, $13.73 evening + tax (includes rental skates)",
+  "lessons": "$175 for 7 weeks (1 class/week)",
+  "sourceUrl": "https://www.nhl.com/predators/fordicecenter/public-skating",
+  "checked": "2026-12-12",
+  "quote": "Matinee Public Skates are $10.98 + taxes; Evening Public Skates are $13.73 + taxes (include rental skates if needed). LTS: 7-week - $175 (single class/week) - All Locations",
+  "note": "Public skate page is shared by all Ford Ice Center locations, not location-specific; prices include rental skates. Lessons from https://www.nhl.com/predators/fordicecenter/learn-to-skate"
+ },
+ "ChIJ5z3FsPxtZIgRJu7YUHhjpUY": {
+  "admission": "$10.98 matinee, $13.73 evening + tax (includes rental skates)",
+  "lessons": "$175 for 7 weeks (1 class/week)",
+  "sourceUrl": "https://www.nhl.com/predators/fordicecenter/public-skating",
+  "checked": "2026-12-12",
+  "quote": "Matinee Public Skates are $10.98 + taxes; Evening Public Skates are $13.73 + taxes (include rental skates if needed). LTS: 7-week - $175 (single class/week) - All Locations",
+  "note": "Public skate page is shared by all Ford Ice Center locations, not location-specific; prices include rental skates. Lessons from https://www.nhl.com/predators/fordicecenter/learn-to-skate"
+ },
+ "ChIJDzlLgdM8XIgRwRTys0q4AZA": {
+  "admission": "$9.50",
+  "rental": "$7.50",
+  "sourceUrl": "http://www.chaleticerinks.com/",
+  "checked": "2026-12-12",
+  "quote": "Holiday Public Skating (December 18 - January 3): Admission: $9.50 - Skate rental: $7.50; Ages 5 & under: $9.50 total",
+  "note": "Prices listed for holiday public sessions."
+ },
+ "ChIJaTE4AQ_ZZIgRrESlEC2bBJI": {
+  "admission": "$10.98 matinee, $13.73 evening + tax (includes rental skates)",
+  "lessons": "$150 + tax for 6-week session (1 class/week)",
+  "sourceUrl": "https://www.nhl.com/predators/fordicecenter/public-skating",
+  "checked": "2026-12-12",
+  "quote": "Matinee Public Skates are $10.98 + taxes; Evening Public Skates are $13.73 + taxes (include rental skates if needed). Clarksville LTS: $150 + tax | 6-week session x 1 scheduled class per week (6 classes total)",
+  "note": "Public skate page is shared by all Ford Ice Center locations, not location-specific; prices include rental skates. Lessons from https://www.nhl.com/predators/fordicecenter/learn-to-skate"
+ },
+ "ChIJdaCSxocrXIgR2yLPPSL_HRI": {
+  "lessons": "$235 for 8-week session",
+  "sourceUrl": "https://coolsportstn.com/learn-to-skate/",
+  "checked": "2026-12-12",
+  "quote": "Learn to Skate 8-week session: Tuesday Evenings - 6 PM - 7 PM: $235; All classes include 30-minute lesson and skate rental",
+  "note": "Plus $18.50 Learn to Skate USA annual membership. No public skate price found."
+ },
+ "ChIJTwO3rHZU54YRGdv8yZsG9c0": {
+  "admission": "$18 general, $17 military with ID",
+  "lessons": "$99 for 6 lessons",
+  "sourceUrl": "https://www.elpasohockey.org/program/public-skating/20749",
+  "checked": "2026-12-12",
+  "quote": "General Admission - $18.00; Military Admission (with ID) - $17.00; Skate Rental - FREE. LTS: Cost is $99 for 6 lessons (January 2027 class)",
+  "note": "Skate rental listed as free. Lessons from https://www.elpasohockey.org/program/learn-to-skate/23321"
+ },
+ "ChIJXQuvZ_DNQIYRtCbPc-HdJNI": {
+  "admission": "$13 per person",
+  "rental": "$7",
+  "lessons": "$216 for 8 weeks",
+  "sourceUrl": "https://aerodromes.com/public-skating",
+  "checked": "2026-12-12",
+  "quote": "$13.00 per person; $7.00 skate rental. Winter Learn to Skate Course Fee: $216 (8 week)",
+  "note": "Lessons from https://aerodromes.com/learn-to-skate-1 (rental skates included; LTS USA membership extra)."
+ },
+ "ChIJAYvILsmNUocRzRyRAdoq8eQ": {
+  "admission": "$7 adult and youth, $6 seniors 61+",
+  "rental": "$7",
+  "sourceUrl": "https://utaholympiclegacy.org/activity/oval-public-skating/",
+  "checked": "2026-12-12",
+  "quote": "Rates: Adult and Youth $7; Seniors (61+) $6; Skate Rental $7",
+  "note": "Learn to Skate page lists no prices."
+ },
+ "ChIJ8YOmFQp9VIcR6q423-sUJK4": {
+  "lessons": "$67 per student (5-week session)",
+  "sourceUrl": "https://www.ecclesice.com/learn-to-skate",
+  "checked": "2026-12-12",
+  "quote": "$67.00 per student (5 week session)",
+  "note": "Public skating page lists labels (General Admission, Senior/Children, Skate Rental, Walker, Helmet) and amounts ($8.00 $7.00 $2.00 $2.50 $1.00) in separate columns; not clearly tied, left null. https://www.ecclesice.com/public-skating"
+ },
+ "ChIJ_WP-gzaXTYcR_LoZg0sS1HE": {
+  "admission": "$6, seniors 62+ $5",
+  "rental": "$4",
+  "lessons": "$72 for 6 weeks",
+  "sourceUrl": "https://www.provo.gov/394/Peaks-Ice-Arena",
+  "checked": "2026-12-12",
+  "quote": "Admission $6.00; Senior Admission (62+) $5.00; Skate Rental $4.00. LTS: Winter 2 2027 ... (6 weeks - $72)",
+  "note": "Lessons from https://www.provo.gov/399/Learn-to-Skate"
+ },
+ "ChIJZzuMQigPtkwRLqZiSWUHEYA": {
+  "admission": "$6, kids 3 and under free",
+  "rental": "$6",
+  "sourceUrl": "https://jaypeakresort.com/things-to-do/activities/ice-haus-indoor-arena",
+  "checked": "2026-12-12",
+  "quote": "General Admission $6, kids 3 & under free; Skates $6"
+ },
+ "ChIJCV2fXC8PtkwRE0S_WO0Ctms": {
+  "admission": "$6 general admission, kids 3 and under free",
+  "rental": "$6",
+  "sourceUrl": "https://jaypeakresort.com/node/294",
+  "checked": "2026-12-12",
+  "quote": "Ice Haus Indoor Arena: General Admission $6; Kids (3 & under) Free; Skates $6. Rates are subject to change without notice. VT sales tax (6%) is not included.",
+  "note": "Ice Haus page found via one search; no lesson price."
+ },
+ "ChIJNy7jAXVctokRc9FXyr1kpnc": {
+  "admission": "$11 adults, $9 youth 12 and under (admission only)",
+  "sourceUrl": "https://www.manassascity.org/parks_culture_and_recreation/ice_skating.php",
+  "checked": "2026-12-12",
+  "quote": "Adult with Skate Rental: $18; Adult Admission Only: $11; Youth with Skate Rental (12 and under): $16; Youth Admission Only: $9",
+  "note": "Rental value is the combined admission+rental price (separate rental price not stated). Lessons: email for info, no price."
+ },
+ "ChIJxYlYXgBzsYkRR8Ou6peB_N8": {
+  "admission": "$15 for 2-hour sessions",
+  "rental": "$5 per pair",
+  "sourceUrl": "https://iceboxrva.com/public-skating",
+  "checked": "2026-12-12",
+  "quote": "$15 for 2-hour sessions ... Offered every Friday & Saturday nights from 7:00pm to 9:00pm. Hockey and Figure Skate available to rent ($5 per pair)",
+  "note": "Learn to Skate: 'MORE INFO COMING SOON' on homepage; no lesson price found."
+ },
+ "ChIJ5ZX_u9Gxt4kRlt0H1M_JdgI": {
+  "admission": "$14 adults, $10 youth 5-18 and seniors, $40 family (incl. rental)",
+  "rental": "$4",
+  "sourceUrl": "https://www.fairfaxcounty.gov/parks/reccenter/mount-vernon/ice-arena",
+  "checked": "2026-12-12",
+  "quote": "Public skating admission (daily, includes skate rental): Youth/Student (5-18) $10; Adults (19 and older) $14; Seniors (65 and older) $10; Family $40; Children 4 and under $4. Skate rental: $4 (tax included)",
+  "note": "Daily admission includes skate rental; $4 rental applies e.g. to discount-book visits. Class prices only via registration system."
+ },
+ "ChIJQ-MXWaivnFQR5h_NdWA62po": {
+  "admission": "$12 adults, $9 seniors/youth 5-17, under 5 free",
+  "rental": "$6",
+  "lessons": "$105 per session",
+  "sourceUrl": "https://winthroprink.org/winter/rates-and-passes",
+  "checked": "2026-12-12",
+  "quote": "Public Skate adults (18-64) $12; seniors (65+) $9; youth (5-17) $9; matinee $5; Children 4 and under Free; Rental skates $6 (includes tax). LTS: Session #1 (November 22 - December 27, 2026) Cost: $105*",
+  "note": "Lessons from https://winthroprink.org/winter/learn-to-skate (LTS USA membership extra). Holiday rates higher ($20 adults)."
+ },
+ "ChIJc4kEJsZ7kFQRtXLjnqQjnJA": {
+  "admission": "$15 online, $18 at the door",
+  "rental": "$6",
+  "sourceUrl": "https://www.snokingicearenas.com/program/public-skating/",
+  "checked": "2026-12-12",
+  "quote": "General admission (ages 3 and up): Booked online in advance $15 per person; Paid at the door $18 per person. Skate rental $6 per person",
+  "note": "Prices are general for all Sno-King locations, not Snoqualmie-specific."
+ },
+ "ChIJRXViUcgDkVQR1xSiuutiJz8": {
+  "admission": "$10 adults, $9 youth 6-17, $8 seniors",
+  "rental": "$5",
+  "lessons": "$99 for 9 lessons/9 weeks",
+  "sourceUrl": "https://www.piercecountywa.gov/2367/Public-Skate",
+  "checked": "2026-12-12",
+  "quote": "$10.00 - Adults; $9.00 - Youth (ages 6-17); $8.00 - Seniors (Ages 62 and over); $5.00 - Skate Rental. LTS Costs: $99 for 9 lessons/9 weeks",
+  "note": "Lessons from https://www.piercecountywa.gov/2372/Learn-to-Skate ($20 LTS USA membership also required)."
+ },
+ "ChIJkwdPEycRkFQRzh2ZWoRmw9E": {
+  "admission": "$16.29+tax",
+  "rental": "$6.33+tax",
+  "lessons": "$248 for 8-week session",
+  "sourceUrl": "https://www.krakencommunityiceplex.com/skating/public-skating/",
+  "checked": "2026-12-12",
+  "quote": "Public Skate $16.29+tax; $6.33+tax Skate rentals. Learn to Skate 8-week Session: $248 | $31 per class",
+  "note": "Lessons from https://www.krakencommunityiceplex.com/skating/learn-to-skate/youth-learn-to-skate/"
+ },
+ "ChIJ1XVH2_zaNYgRpPZKzefo-Is": {
+  "admission": "$7.75 adult, $6.75 child (4-17)",
+  "rental": "$4.50",
+  "sourceUrl": "https://oglebay.com/explore/wheeling-park/multipurpose-rink/",
+  "checked": "2026-12-12",
+  "quote": "Open October to March for ice skating and hockey. $7.75 | Adult; $6.75 | Child (4-17); $4.50 | Skate Rental"
+ },
+ "ChIJucPGHELbNYgRI0-icyhmKz8": {
+  "admission": "$7.75 adult, $6.75 child (4-17)",
+  "rental": "$4.50",
+  "sourceUrl": "https://oglebay.com/explore/wheeling-park/multipurpose-rink/",
+  "checked": "2026-12-12",
+  "quote": "Open October to March for ice skating and hockey. $7.75 | Adult; $6.75 | Child (4-17); $4.50 | Skate Rental",
+  "note": "Same rink as Wheeling Park entry (multipurpose rink page)."
+ },
+ "ChIJG2x9M9czT4gRoo3PpNtFFD4": {
+  "admission": "$6 all ages",
+  "sourceUrl": "https://memorialicearena.cityofsouthcharleston.com/information/",
+  "checked": "2026-12-12",
+  "quote": "All Public Sessions are $6 for all ages.",
+  "note": "No rental or lesson price listed; LTS page says call."
+ },
+ "ChIJbyuth4t8NYgRRR3nfkj468M": {
+  "admission": "$7 adults, $6 youth 17 and under/seniors 55+, 3 and under free",
+  "rental": "$3",
+  "lessons": "$150 per skater (Session 2)",
+  "sourceUrl": "https://www.boparc.org/boparc-sports-complex-ice-arena-indoor-turf.html",
+  "checked": "2026-12-12",
+  "quote": "Youth (17 & Under) $6; Adults (18 & Over) $7; Seniors (55 & Over) $6; 3 & Under FREE; Skate Rental $3. LTS Session 2 program fee: $150 per skater (Sundays, January 10 to February 14)",
+  "note": "Lessons from https://www.boparc.org/learn-to-skate--boparc--morgantown-figure-skating-club.html ($20 LTS USA membership extra)."
+ },
+ "ChIJ869loUKyBYgRDT14JtPaYsY": {
+  "admission": "$8 adults, $7 youth and seniors",
+  "rental": "$5",
+  "sourceUrl": "https://mulletticecenter.com/article-26-public-skate-hours.html",
+  "checked": "2026-12-12",
+  "quote": "$8 Adults, $7 Youth and Seniors, $5 Skate Rentals.",
+  "note": "LTS page lists no prices."
+ },
+ "ChIJNyejrYG9-IcRQy4UJguuK68": {
+  "admission": "$5.50",
+  "rental": "$5.50",
+  "sourceUrl": "https://www.eauclairewi.gov/home/showpublisheddocument/40097/638924901250400000",
+  "checked": "2026-12-12",
+  "quote": "Evening Open Skating: Admission: $5.50 or EC RecPass (1 Punch); Skate Rental: $5.50 or EC RecPass (1 Punch). Daytime Open Skating: Admission: $5.50",
+  "note": "From a city-published Hobbs fall/winter schedule document (no year stated), found via search."
+ },
+ "ChIJjZNI20xfBIgRfhS6EXpRl08": {
+  "admission": "$6 adults, $5 children 7-18, $4 children 6 and under",
+  "rental": "$2",
+  "sourceUrl": "https://www.kettlemoraineicecenter.com/",
+  "checked": "2026-12-12",
+  "quote": "Public skate (October through April 1st, Wednesdays 12:30-2:30 pm): Adults $6; Children 7-18 $5; Children 6 and younger $4; Skate rental $2"
+ },
+ "ChIJgfVZzbv6NVMRJK6UapoVRwg": {
+  "lessons": "$100 per session",
+  "sourceUrl": "https://img1.wsimg.com/blobby/go/dc1919ba-6a6f-4efa-a69d-68844491d9e0/downloads/fad13a0c-4533-4260-9726-8b6fdc2684d8/Learn%20to%20Skate%202026-27.pdf",
+  "checked": "2026-12-12",
+  "quote": "2026-2027 Learn to Skate: $100.00 per Session for Snowplow Sam, Basic 1-6 and Adult Lessons. Session 1 (Nov 4 - Dec 19) $100; Session 2 (Jan 2 - Feb 10) $100",
+  "note": "Lessons from sheridanice.org Learn to Skate 2026-27 PDF (linked from https://sheridanice.org/programs); no public skate admission/rental prices found."
+ },
+ "ChIJGSarulaWNFMRom6ZAQdUNrU": {
+  "admission": "$6 adult, $4 K-12th grade (PreK free)",
+  "rental": "$3",
+  "lessons": "$90 per student",
+  "sourceUrl": "https://www.campbellcountywy.gov/Facilities/Facility/Details/Spirit-Hall-Ice-Arena-26",
+  "checked": "2026-12-12",
+  "quote": "K through 12th Grade (PreK are free) $4.00; Adult $6.00; Skate Rental $3.00. Learn to Skate: $90 per student",
+  "note": "Lessons from https://www.campbellcountywy.gov/1086/Ice-Skate (sessions Sept 28-Nov 11, 2026 and Jan 11-Mar 1, 2027)."
+ },
+ "ChIJj9pSzbv6NVMR29eOocsovS0": {
+  "lessons": "$100 per session",
+  "sourceUrl": "https://img1.wsimg.com/blobby/go/dc1919ba-6a6f-4efa-a69d-68844491d9e0/downloads/fad13a0c-4533-4260-9726-8b6fdc2684d8/Learn%20to%20Skate%202026-27.pdf",
+  "checked": "2026-12-12",
+  "quote": "2026-2027 Learn to Skate: $100.00 per Session for Snowplow Sam, Basic 1-6 and Adult Lessons. Session 1 (Nov 4 - Dec 19) $100; Session 2 (Jan 2 - Feb 10) $100",
+  "note": "Lessons from sheridanice.org Learn to Skate 2026-27 PDF (linked from https://sheridanice.org/programs); no public skate admission/rental prices found."
+ },
+ "ChIJOwx24FiQaIcRwYwYBW-BrcM": {
+  "admission": "$6 ages 6+, $3 children 5 and under",
+  "rental": "$3 adult; free under 18 or with student ID",
+  "sourceUrl": "https://www.cityoflaramie.org/126/Admissions-Rental-Fees",
+  "checked": "2026-12-12",
+  "quote": "Admission ages 6+ ... $6.00; Children 5 and under ... $3.00; Adult Skate Rental ... $3.00; Under 18 Skate Rental ... Free; Skate Rental With Student ID ... Free"
+ },
+ "ChIJLY-V6NEeTFMRWGz4ZFUgiSg": {
+  "admission": "$5 adult, $3 student, 4 and under free",
+  "rental": "$2",
+  "sourceUrl": "https://www.rileyarena.com/skating-prices-and-parties.html",
+  "checked": "2026-12-12",
+  "quote": "Admission Adult $5; Admission Student $3; Skate Rental $2; Children 4 and under are FREE!"
+ }
+}
