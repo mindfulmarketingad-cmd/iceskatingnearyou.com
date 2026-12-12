@@ -47,3 +47,39 @@
     if (href) link.setAttribute('href', href);
   }, true);
 })();
+
+/* "Open now" badges. Each carries the rink's weekly hours from its Google
+   listing (minutes from Sunday 00:00) and its time zone. The badge shows only
+   when the current time in that zone falls inside a listed window. */
+(function () {
+  'use strict';
+  var badges = document.querySelectorAll('[data-open-hours][data-tz]');
+  if (!badges.length || !window.Intl || !Intl.DateTimeFormat) return;
+  var DAY = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  var cache = {};
+  function minuteOfWeek(tz) {
+    if (cache[tz] != null) return cache[tz];
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      var o = {};
+      parts.forEach(function (p) { o[p.type] = p.value; });
+      var d = DAY[o.weekday];
+      var h = Number(o.hour) % 24;
+      if (d == null || isNaN(h)) return (cache[tz] = -1);
+      return (cache[tz] = d * 1440 + h * 60 + Number(o.minute));
+    } catch (e) {
+      return (cache[tz] = -1);
+    }
+  }
+  Array.prototype.forEach.call(badges, function (el) {
+    var now = minuteOfWeek(el.getAttribute('data-tz'));
+    if (now < 0) return;
+    var windows;
+    try { windows = JSON.parse(el.getAttribute('data-open-hours')); } catch (e) { return; }
+    var open = windows.some(function (w) {
+      // A Saturday window that runs past midnight spills into Sunday morning.
+      return (now >= w[0] && now < w[1]) || (now + 10080 >= w[0] && now + 10080 < w[1]);
+    });
+    if (open) el.hidden = false;
+  });
+})();

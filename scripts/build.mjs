@@ -42,6 +42,7 @@ import { ebookBuySection, EBOOK_AUTHOR, EBOOK_COVER_HEIGHT, EBOOK_COVER_SRC, EBO
 import { applyRinkNotes, noteFor } from './lib/rink-notes.mjs';
 import { enrichmentFor, renderEnrichment } from './lib/rink-enrichment.mjs';
 import { directionsTargets, telHref } from './lib/directions.mjs';
+import { applyBadges, applySocials, SOCIAL_LABELS } from './lib/badges.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -124,6 +125,14 @@ const faqs = JSON.parse(readFileSync(join(SRC, 'data/faqs.json'), 'utf8'));
 const template = readFileSync(join(SRC, 'templates/base.html'), 'utf8');
 const hasData = listings.length > 0;
 applyRinkNotes(listings);
+/* Badges (Open now, People's Favorite, Most Liked, Best for Kids, Best for
+   Beginners) and social links. Rules live in scripts/lib/badges.mjs. Open now
+   is skipped where a note or enrichment says the Google hours are not the
+   real schedule. */
+applyBadges(listings, {
+  canShowOpen: (l) => !noteFor(l)?.hoursCaution && !enrichmentFor(l)?.hours?.summary,
+});
+const socialCount = applySocials(listings, ROOT);
 
 /* --------------------------------------------------------------- utilities */
 
@@ -675,6 +684,31 @@ function hoursLine(l) {
   return `<b>Hours:</b> ${groups.map((g) => `${g.label} ${esc(g.value)}`).join(' <span aria-hidden="true">&middot;</span> ')}`;
 }
 
+/** Badge row. Open now starts hidden and site.js shows it when the rink's
+ *  listed hours, read in the rink's own time zone, say it is open. */
+function badgesHtml(l, { why = false } = {}) {
+  const open = l.openHours
+    ? `<span class="rink-badge badge-open" data-open-hours="${attr(JSON.stringify(l.openHours))}" data-tz="${attr(l.timeZone)}" title="Based on the hours on its Google listing" hidden>Open now</span>`
+    : '';
+  const rest = (l.badges || [])
+    .map((b) => `<span class="rink-badge badge-${b.key}" title="${attr(b.why)}">${esc(b.label)}</span>`)
+    .join('');
+  if (!open && !rest) return '';
+  const list = `<p class="rink-badges">${open}${rest}</p>`;
+  if (!why || !(l.badges || []).length) return list;
+  return `${list}
+    <ul class="badge-why">${l.badges.map((b) => `<li><b>${esc(b.label)}:</b> ${esc(b.why)}</li>`).join('')}</ul>`;
+}
+
+/** Links to the rink's own social accounts, when its website links them. */
+function socialLinksHtml(l, className = 'rink-socials') {
+  if (!l.socials) return '';
+  const links = Object.keys(SOCIAL_LABELS)
+    .filter((k) => l.socials[k])
+    .map((k) => `<a class="social-link social-${k}" href="${attr(l.socials[k])}" target="_blank" rel="nofollow noopener noreferrer" aria-label="${attr(`${l.name} on ${SOCIAL_LABELS[k]}`)}">${SOCIAL_LABELS[k]}</a>`);
+  return links.length ? `<p class="${className}">${links.join('')}</p>` : '';
+}
+
 /** One numbered entry in a listicle: rating, review count, address, phone,
  *  website, hours, a short summary and clickable type chips. */
 function renderEntry(l, position, { stateName, headingTag = 'h3', peers = null, detail = false } = {}) {
@@ -687,6 +721,7 @@ function renderEntry(l, position, { stateName, headingTag = 'h3', peers = null, 
   <a class="entry-thumb" href="${l.url}" tabindex="-1" aria-hidden="true">${listingImage(l, { size: 'thumb' })}</a>
   <div class="entry-body">
     <${headingTag} class="entry-title"><a href="${l.url}">${esc(l.name)}</a></${headingTag}>
+    ${badgesHtml(l)}
     <p class="entry-line">${l.rating ? `${stars(l.rating)} <b>${l.rating.toFixed(1)}</b>` : '<span class="missing">No rating yet</span>'}${l.reviews ? ` ${l.reviewsUrl ? `<a href="${attr(l.reviewsUrl)}" target="_blank" rel="nofollow noopener noreferrer">${num(l.reviews)} ${plural(l.reviews, 'review', 'reviews')}</a>` : `${num(l.reviews)} ${plural(l.reviews, 'review', 'reviews')}`}` : ''}${sep}<a href="${cityPath(l.state, l.city)}">${esc(l.city)}</a>, <a href="${statePath(l.state)}">${esc(l.stateCode)}</a><span class="entry-distance" hidden></span></p>
     <p class="entry-line">${address ? addressDirectionsLink(l, address) : '<span class="missing">Street address not listed</span>'}</p>
     ${listingActions(l, 'entry')}
@@ -695,6 +730,7 @@ function renderEntry(l, position, { stateName, headingTag = 'h3', peers = null, 
       l.website ? `<a href="${attr(l.website)}" target="_blank" rel="nofollow noopener noreferrer">Visit website</a>` : '<span class="missing">Website not listed</span>',
       l.mapsUrl && l.photosCount ? `<a href="${attr(l.mapsUrl)}" target="_blank" rel="nofollow noopener noreferrer">Photos (${num(l.photosCount)})</a>` : '',
     ].filter(Boolean).join(sep)}</p>
+    ${socialLinksHtml(l)}
     <p class="entry-hours">${hoursLine(l)}</p>
     ${l.status === 'CLOSED_TEMPORARILY' ? '<p class="status-flag">Temporarily closed on Google</p>' : ''}
     ${fit ? `<p class="entry-fit">${fit}</p>` : ''}
@@ -711,6 +747,7 @@ function renderCompactEntry(l, position) {
   <span class="entry-rank" aria-hidden="true">${position}</span>
   <div class="entry-body">
     <h3 class="entry-title"><a href="${l.url}">${esc(l.name)}</a></h3>
+    ${badgesHtml(l)}
     <p class="entry-line">${l.rating ? `${stars(l.rating)} <b>${l.rating.toFixed(1)}</b>` : '<span class="missing">No rating yet</span>'}${l.reviews ? ` <span class="entry-reviews">${num(l.reviews)} ${plural(l.reviews, 'review', 'reviews')}</span>` : ''} <span aria-hidden="true">&middot;</span> <a href="${cityPath(l.state, l.city)}">${esc(l.city)}</a>, ${esc(l.stateCode)}<span class="entry-distance" hidden></span></p>
     ${listingActions(l, 'entry')}
   </div>
@@ -746,6 +783,7 @@ function renderCard(l, { miles = null, badge = '' } = {}) {
     <h3><a href="${l.url}">${esc(l.name)}</a></h3>
     <p class="card-place">${esc(l.city)}, ${esc(l.stateCode)}${miles != null ? ` <span class="card-miles">${miles < 1 ? 'under 1' : Math.round(miles)} mi away</span>` : ''}</p>
     <p class="card-rating">${l.rating ? `${stars(l.rating)} ${l.rating.toFixed(1)}${l.reviews ? ` <span>(${num(l.reviews)})</span>` : ''}` : '<span class="missing">No rating yet</span>'}</p>
+    ${badgesHtml(l)}
     ${listingActions(l, 'card')}
   </div>
 </article>`;
@@ -2020,6 +2058,8 @@ for (const l of listings) {
     ${renderAdSlot('square', 'top')}
     ${l.status === 'CLOSED_TEMPORARILY' && !note?.suppressClosedNotice ? `<div class="notice"><p><strong>Temporarily closed.</strong> Google currently marks ${esc(l.name)} as temporarily closed. Seasonal rinks often show this between seasons. Check with the rink before you go.</p></div>` : ''}
     <p class="entry-rating">${ratingHtml(l)}${l.reviews ? ` <span class="entry-reviews">${num(l.reviews)} Google ${plural(l.reviews, 'review', 'reviews')}</span>` : ''}</p>
+    ${badgesHtml(l, { why: true })}
+    ${socialLinksHtml(l)}
     ${chipsHtml(l, l.state)}
     ${rinkDetailsHtml(l)}
     ${note?.extraHtml || ''}
@@ -2747,3 +2787,9 @@ if (!hasData) console.log('  note: data/listings.json is empty. Run `npm run imp
 }
 console.log('  note: Google listing photo URLs are not published. Cards use hosted Pexels photos, not hotlinked images.');
 console.log(`  manual AdSense units: square ${AD_SLOTS.square}, vertical ${AD_SLOTS.vertical}, horizontal ${AD_SLOTS.horizontal}`);
+{
+  const counts = {};
+  for (const l of listings) for (const b of l.badges || []) counts[b.label] = (counts[b.label] || 0) + 1;
+  counts['Open now (eligible)'] = listings.filter((l) => l.openHours).length;
+  console.log(`  badges: ${JSON.stringify(counts)}; social links on ${socialCount} rinks`);
+}

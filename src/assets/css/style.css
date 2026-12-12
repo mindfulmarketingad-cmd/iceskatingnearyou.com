@@ -556,3 +556,26 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 .enrich-places h3 { margin: 0 0 2px; font-size: 1.02rem; }
 .enrich-places p { margin: 4px 0 0; font-size: .93rem; line-height: 1.5; }
 .enrich-places .enrich-meta { color: var(--muted); font-size: .86rem; }
+
+/* Rink badges and social links */
+.rink-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; padding: 0; }
+.rink-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: .76rem; font-weight: 700; line-height: 1.7; letter-spacing: .01em; background: var(--ice); color: var(--navy); border: 1px solid #cfe0f4; cursor: default; }
+.rink-badge::before { font-size: .8em; }
+.badge-open { background: #e3f6ea; color: #17643a; border-color: #b9e5c9; }
+.badge-open::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #1f9a55; }
+.badge-favorite { background: #fff4d6; color: #7a5400; border-color: #ffe08a; }
+.badge-favorite::before { content: "\2605"; }
+.badge-liked { background: #fde8ec; color: #a3182c; border-color: #f7c2cc; }
+.badge-liked::before { content: "\2665"; }
+.badge-kids { background: #efe9fd; color: #4b2a9e; border-color: #d9ccf8; }
+.badge-beginners { background: #e4f4f8; color: #0d5c70; border-color: #bfe2ec; }
+.badge-why { list-style: none; margin: 0 0 12px; padding: 0; font-size: .86rem; color: var(--muted); line-height: 1.5; }
+.badge-why li { margin: 2px 0; }
+.badge-why b { color: var(--ink-2); font-weight: 600; }
+.rink-socials { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.social-link { display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: .8rem; font-weight: 600; line-height: 1.7; text-decoration: none; }
+.social-link:hover, .social-link:focus-visible { border-color: var(--blue); color: var(--blue-600); }
+.card .rink-badges { margin: 2px 0 6px; }
+@media (max-width: 560px) {
+  .rink-badge { font-size: .72rem; padding: 2px 8px; }
+}
