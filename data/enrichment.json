@@ -1873,8 +1873,8 @@
         "q": "Is the Ames outdoor rink open in December 2026?",
         "a": "The city page does not give a 2026-27 opening date. It says the rinks are set up in the winter and open weather permitting. KCCI listed the rink on December 2, 2026 as a weather-dependent community rink. Call (515) 239-5101 to ask whether the ice is in."
       },
-    {
-      "q": "Is there food at the Ames outdoor rink?",
+      {
+        "q": "Is there food at the Ames outdoor rink?",
         "a": "No concessions at the rink. Rico's Tacos is about 1.0 mile away, Botanero Latino about 1.0 mile, Boulder Tap House about 1.1 miles, El Jefe about 1.3 miles, and Hickory Park about 1.9 miles. Distances are straight-line, not driving."
       },
       {
@@ -2222,6 +2222,269 @@
       {
         "q": "What do Fields of Ice reviews say?",
         "a": "Google rates Fields of Ice 4.5 out of 5 from 115 reviews as of the October 8, 2026 import. The import has no review-topic tags, so this page does not quote reviewers. Use the Google reviews link for the comments."
+      }
+    ]
+  },
+  "ChIJVWeMjjox3YARmt3NHP1fBy8": {
+    "rink": "LA Kings Holiday Ice at The Pike Outlets",
+    "checked": "2026-12-12",
+    "checkedLabel": "Dec 12, 2026",
+    "operatorLabel": "lakingsholidayice.com",
+    "notice": "2026-27 season not confirmed. On December 12, 2026, lakingsholidayice.com timed out, thepikeoutlets.com/events returned a 404, and The Pike events page listed holiday events with no ice rink. A web search result for the Yelp listing showed a CLOSED title updated September 2026; the Yelp page itself returned a block page. Call (323) 480-0419, or use a rink below that has published this season's hours.",
+    "intro": "LA Kings Holiday Ice at The Pike Outlets is the seasonal outdoor rink listed at 95 S Pine Ave, Long Beach, CA 90802. This page keeps a 2017 article's prices and dates labeled as that article, current City of Long Beach parking rates, and nearby food and things to do. It does not treat any of that as a 2026-27 skating schedule.",
+    "glance": [
+      {
+        "label": "Address",
+        "value": "95 S Pine Ave, Long Beach, CA 90802"
+      },
+      {
+        "label": "Phone on Google",
+        "value": "(323) 480-0419. Not confirmed with a live operator page."
+      },
+      {
+        "label": "2026-27 season",
+        "value": "Not confirmed"
+      },
+      {
+        "label": "Parking",
+        "value": "Pike Parking Garage, 65 South Cedar Ave. City rates below."
+      }
+    ],
+    "prices": {
+      "intro": "No 2026-27 price was found. The figures below are from a Downtown Long Beach Alliance article dated January 20, 2017. The article says tickets include skate rental. Do not pay these amounts unless the rink publishes them again.",
+      "rows": [
+        {
+          "label": "January 20, 2017 article, under 6, military, seniors",
+          "value": "From $13, skate rental included"
+        },
+        {
+          "label": "January 20, 2017 article, general admission",
+          "value": "$17, skate rental included"
+        }
+      ],
+      "notes": [
+        "The article says private parties and group pricing were available and does not print those rates.",
+        "The article points hour and price details to lakingsholidayice.com. That site did not respond on December 12, 2026."
+      ],
+      "sources": [
+        {
+          "label": "Downtown Long Beach Alliance, Jan 20, 2017",
+          "url": "https://downtownlongbeach.org/the-la-kings-are-coming-to-dtlb-and-bringing-a-skating-rink-with-em/"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "past-season",
+        "heading": "What a 2017 article said",
+        "paragraphs": [
+          "The Downtown Long Beach Alliance article dated January 20, 2017 says the rink measures 50 feet by 80 feet and sits on the lawn near The Pike Outlets Ferris wheel. It says the rink will be open daily beginning November 18. A location list on the same page says The Pike Outlets, 95 S. Pine Ave, Long Beach, runs November 18 through January 8. The article does not print the year on those month dates. The article's own date is January 20, 2017.",
+          "Use that only as a description of the season the 2017 article was writing about. It is not a 2026-27 schedule."
+        ],
+        "sources": [
+          {
+            "label": "Downtown Long Beach Alliance, Jan 20, 2017",
+            "url": "https://downtownlongbeach.org/the-la-kings-are-coming-to-dtlb-and-bringing-a-skating-rink-with-em/"
+          }
+        ]
+      },
+      {
+        "id": "where-else",
+        "heading": "Rinks with a published schedule, or a year-round listing",
+        "paragraphs": [
+          "Distances below are straight-line miles from this rink's listing pin to each directory listing's pin. They are not driving miles.",
+          "LA Kings Holiday Ice at L.A. LIVE is about 19.7 miles away. The October import marks it temporarily closed. The L.A. LIVE event page checked December 12, 2026 says the festival runs November 27 through January 3. See the Southern California holiday guide before you rely on the closed flag.",
+          "Holiday Ice Rink at Pershing Square is about 19.9 miles away. The operator page checked December 12, 2026 says it is open through January 3, 2027, with noon to 10 p.m. hours from December 21 through January 3.",
+          "Year-round listings near Long Beach that the October import marks operational: The Rinks - Lakewood ICE, about 4.9 miles; The Skating Edge Ice Arena in Harbor City, about 7.3 miles; LA Kings Iceland in Paramount, about 8.6 miles; East West Ice Palace in Artesia, about 9.6 miles; The Rinks - Anaheim ICE, about 16.5 miles. Confirm the session. A listing status is not a public skate schedule."
+        ],
+        "sources": [
+          {
+            "label": "L.A. LIVE festival page",
+            "url": "https://www.lalive.com/events/detail/holiday-ice-26-27"
+          },
+          {
+            "label": "Pershing Square operator page",
+            "url": "https://holidayicerinkdowntownla.com/ice-skating-downtown-la/"
+          }
+        ]
+      },
+      {
+        "id": "on-the-pike",
+        "heading": "On The Pike directory, without a separate map point",
+        "paragraphs": [
+          "The Pike directory, checked December 12, 2026, lists a Historic Ferris Wheel at $9 per ride and a Historic Carousel at $5 per ride. Both show Monday through Friday 3:00 p.m. to 9:00 p.m. and Saturday and Sunday noon to 9:00 p.m. The same directory lists Cinemark at (562) 435-5754, Monday through Sunday 10:00 a.m. to 11:30 p.m. The directory address is 95 S Pine Ave, the same address as this rink listing. No separate map point was found for the wheel, the carousel, or the theater, so no extra distance is stated.",
+          "The January 20, 2017 article placed the rink on the lawn near the Ferris wheel. That sentence is from 2017."
+        ],
+        "sources": [
+          {
+            "label": "The Pike directory",
+            "url": "https://www.thepikelbc.com/directory"
+          },
+          {
+            "label": "Downtown Long Beach Alliance, Jan 20, 2017",
+            "url": "https://downtownlongbeach.org/the-la-kings-are-coming-to-dtlb-and-bringing-a-skating-rink-with-em/"
+          }
+        ]
+      }
+    ],
+    "parking": {
+      "parking": [
+        "Pike Parking Garage, 65 South Cedar Ave, Long Beach, CA 90802, from the City of Long Beach parking page checked December 12, 2026. Indoor self-park garage. Open 24 hours daily, including holidays. Self-park and valet. Valet is at Pine Circle, on Lower Pine, at Shoreline Drive and Pine Avenue. Clearance height 6 feet 10 inches. EV parking is available. The page lists cash, Visa, Mastercard, Apple Pay, and Google Pay.",
+        "Standard rates on that page: 0 to 30 minutes free; 30 minutes to 1.5 hours $3; 1.5 to 2.5 hours $6; 2.5 to 4 hours $9; 4 to 5 hours $12; 5 to 8 hours $15; 8 hours to the daily max $16; lost ticket $24, and the lost-ticket line says no validation is accepted.",
+        "Retail validation: first 2 hours free; then 2 to 3 hours $3; 3 to 4 hours $6; 4 to 5 hours $9; 5 to 6 hours $12; 6 to 8 hours $15; 8 hours to daily $16; daily max $24.",
+        "Cinemark validation: first 3.5 hours free; then 3.5 to 4 hours $6; 4 to 5 hours $9; 5 to 6 hours $12; 6 to 8 hours $15; 8 hours to the daily max $16; lost ticket $24.",
+        "The same page says all standard and validation rates increase by $1.00 on January 1, 2027. It says validation is available for the Aquarium of the Pacific, Cinemark, Pier Point, Yacht Cruises, and nearby restaurants and retail shops. It does not say a seasonal rink receives validation."
+      ],
+      "transit": [
+        "Long Beach Transit's Transit and Visitor Information Center is at 130 E. First Street, Long Beach, CA 90802, at Pine Avenue and 1st Street. Window hours on the transit page checked December 12, 2026 are Monday through Friday 7 a.m. to 6 p.m. and Saturday and Sunday 8 a.m. to 5 p.m. Customer care is (562) 591-2301.",
+        "The First Street Transit Gallery is on First Street between Long Beach Boulevard and Pacific Avenue. The same page says you can connect there to Long Beach Transit routes and the Metro A Line. This check did not geocode the station, so no straight-line distance is stated."
+      ],
+      "access": [
+        "The October 8, 2026 Google import lists a wheelchair accessible entrance and a wheelchair accessible parking lot. That is the import, not a new site visit."
+      ],
+      "sources": [
+        {
+          "label": "City of Long Beach, Pike Parking Garage",
+          "url": "https://www.parklb.com/parking-lotsgarages/waterfront-parking/pike-parking-garage"
+        },
+        {
+          "label": "Long Beach Transit downtown hub",
+          "url": "https://ridelbt.com/bus/"
+        }
+      ]
+    },
+    "food": {
+      "intro": "Restaurants listed on The Pike directory, checked December 12, 2026. Hours and phones are what that directory printed. Distances are straight-line miles from this rink's listing pin at 33.7648348, -118.1934429 to each OpenStreetMap point, not walking distance. The directory page is the source for hours. Each restaurant's own site was not opened.",
+      "items": [
+        {
+          "name": "The Auld Dubliner",
+          "address": "South Pine Avenue, Long Beach (OpenStreetMap). The directory does not print a street number.",
+          "distance": "About 0.04 miles (straight line)",
+          "hours": "Monday through Sunday, 12 p.m. to 2 a.m.",
+          "phone": "(562) 437-8300",
+          "note": "The directory prints aulddubliner.com. Hours are from the directory, not from that site.",
+          "url": "https://www.thepikelbc.com/directory"
+        },
+        {
+          "name": "California Pizza Kitchen",
+          "address": "The Paseo, The Pike Outlets, Long Beach (OpenStreetMap)",
+          "distance": "About 0.05 miles (straight line)",
+          "hours": "Monday through Saturday, 11 a.m. to 10 p.m. Sunday, 11 a.m. to 9 p.m.",
+          "phone": "(562) 628-1800",
+          "note": "The directory prints order.cpk.com. Hours are from the directory.",
+          "url": "https://www.thepikelbc.com/directory"
+        },
+        {
+          "name": "Tokyo Wako",
+          "address": "310 South Pine Avenue, Long Beach, CA 90802 (OpenStreetMap)",
+          "distance": "About 0.19 miles (straight line)",
+          "hours": "Monday through Friday, 12:00 p.m. to 2:30 p.m. and 5:00 p.m. to 9:00 p.m. Saturday and Sunday, 12:00 p.m. to 9:00 p.m.",
+          "phone": "(562) 435-7600",
+          "note": "Street number is the OpenStreetMap label. Hours and phone are from The Pike directory, which prints tokyo-wako.com.",
+          "url": "https://www.thepikelbc.com/directory"
+        },
+        {
+          "name": "Gladstone's Long Beach",
+          "address": "330 South Pine Avenue, Long Beach, CA 90802 (OpenStreetMap)",
+          "distance": "About 0.20 miles (straight line)",
+          "hours": "Sunday 11:30 a.m. to 10:00 p.m. Monday 4:00 p.m. to 9:30 p.m. Tuesday through Thursday 11:30 a.m. to 9:30 p.m. Friday and Saturday 11:30 a.m. to 10:00 p.m.",
+          "phone": "(562) 432-8588",
+          "note": "Street number is the OpenStreetMap label. Hours and phone are from The Pike directory, which prints gladstoneslongbeach.com.",
+          "url": "https://www.thepikelbc.com/directory"
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Places with a published page or an OpenStreetMap point. Distances are straight-line miles from this rink's listing pin to that point. Checked December 12, 2026.",
+      "items": [
+        {
+          "name": "Shoreline Aquatic Park",
+          "address": "Long Beach (OpenStreetMap point)",
+          "distance": "About 0.19 miles (straight line)",
+          "note": "OpenStreetMap names Shoreline Aquatic Park at 33.7621430, -118.1931372. No city hours page was opened for it, so no hours are stated.",
+          "url": "https://www.openstreetmap.org/search?query=Shoreline%20Aquatic%20Park%20Long%20Beach"
+        },
+        {
+          "name": "Rainbow Harbor",
+          "address": "The Promenade North, Long Beach, CA 90802 (OpenStreetMap)",
+          "distance": "About 0.24 miles (straight line)",
+          "note": "OpenStreetMap names Rainbow Harbor at 33.7613377, -118.1934049. No operator hours page was opened.",
+          "url": "https://www.openstreetmap.org/search?query=Rainbow%20Harbor%20Long%20Beach"
+        },
+        {
+          "name": "Aquarium of the Pacific",
+          "address": "100 Aquarium Way, Long Beach, CA 90802",
+          "distance": "About 0.28 miles (straight line)",
+          "hours": "The homepage displayed 9:00 a.m. to 4:30 p.m. PST when checked. It did not label that line as a full weekly schedule.",
+          "phone": "(562) 590-3100",
+          "note": "Address and phone are on the aquarium homepage. The distance uses the OpenStreetMap point at 33.7620134, -118.1970174. Confirm hours on the day you go.",
+          "url": "https://www.aquariumofpacific.org/"
+        },
+        {
+          "name": "Shoreline Village",
+          "address": "Long Beach (OpenStreetMap point)",
+          "distance": "About 0.34 miles (straight line)",
+          "note": "OpenStreetMap names Shoreline Village at 33.7607587, -118.1901872. shorelinevillage.com returned a captcha on December 12, 2026, so no hours were taken from that site.",
+          "url": "https://www.openstreetmap.org/search?query=Shoreline%20Village%20Long%20Beach"
+        },
+        {
+          "name": "The Queen Mary",
+          "address": "1126 Queens Highway, Long Beach, CA 90802",
+          "distance": "About 0.77 miles (straight line)",
+          "phone": "562-435-3511 and 888-217-1153",
+          "note": "The homepage describes a hotel, tours, dining, and events. It did not print tour hours on the page we read. The distance uses the OpenStreetMap point at 33.7537134, -118.1921887.",
+          "url": "https://www.queenmary.com/"
+        }
+      ]
+    },
+    "tips": [
+      "Do not use the January 20, 2017 ticket prices as this year's rates.",
+      "Pike garage rates on the city page increase by $1 on January 1, 2027.",
+      "The garage clearance is 6 feet 10 inches."
+    ],
+    "confirm": [
+      "Whether any 2026-27 Long Beach dates, session times, or prices exist",
+      "Whether (323) 480-0419 still reaches an operator",
+      "Whether skate rental, lessons, or parties are offered this season",
+      "Whether garage validation applies to someone who only came to skate",
+      "A separate 2018-19 season page was not opened for this update"
+    ],
+    "contact": {
+      "phone": "(323) 480-0419",
+      "phoneNote": "Google listing. The operator site did not load."
+    },
+    "faqs": [
+      {
+        "q": "Is LA Kings Holiday Ice at The Pike Outlets open in December 2026?",
+        "a": "Not confirmed. On December 12, 2026, lakingsholidayice.com timed out and The Pike events page listed no ice rink. A Yelp search result title said CLOSED, updated September 2026, and the Yelp page itself did not load. Call (323) 480-0419 or use Pershing Square, L.A. LIVE, or a year-round rink in the directory."
+      },
+      {
+        "q": "How much did LA Kings Holiday Ice in Long Beach cost?",
+        "a": "A Downtown Long Beach Alliance article dated January 20, 2017 says tickets include skate rental and start at $13 for children under 6, military, and seniors, and $17 for general admission. No 2026-27 price was found. Do not treat the 2017 figures as current."
+      },
+      {
+        "q": "What are the hours at the Long Beach rink?",
+        "a": "No 2026-27 hours were published on a page we could read on December 12, 2026. The January 20, 2017 article says the rink it describes is open daily and points details to lakingsholidayice.com. That site did not respond. Google's October import has no weekly hours."
+      },
+      {
+        "q": "Where do I park at The Pike Outlets?",
+        "a": "The City of Long Beach page for Pike Parking Garage, 65 South Cedar Ave, checked December 12, 2026, lists 0 to 30 minutes free, then $3, $6, $9, $12, $15, and a $16 daily max. Retail validation is the first 2 hours free. Cinemark validation is the first 3.5 hours free. Rates rise by $1 on January 1, 2027. Clearance is 6 feet 10 inches. The page does not say skaters get validation."
+      },
+      {
+        "q": "How do I get to The Pike without a car?",
+        "a": "Long Beach Transit lists a visitor center at 130 E. First Street, at Pine and 1st, and says the First Street Transit Gallery connects to the Metro A Line. Window hours are Monday through Friday 7 a.m. to 6 p.m. and weekends 8 a.m. to 5 p.m. The page was checked December 12, 2026."
+      },
+      {
+        "q": "Where else can I skate near Long Beach this month?",
+        "a": "Lakewood ICE is about 4.9 miles away, LA Kings Iceland in Paramount about 8.6 miles, and Anaheim ICE about 16.5 miles. Pershing Square's operator page says it is open through January 3, 2027. L.A. LIVE's event page says the festival runs November 27 through January 3. Our October import still marks L.A. LIVE temporarily closed. Distances are straight-line."
+      },
+      {
+        "q": "What is there to eat near the rink?",
+        "a": "The Pike directory lists The Auld Dubliner about 0.04 miles away, California Pizza Kitchen about 0.05 miles, Tokyo Wako about 0.19 miles at 310 South Pine Avenue, and Gladstone's about 0.20 miles at 330 South Pine Avenue. Hours are the directory's, checked December 12, 2026. Distances use OpenStreetMap points."
+      },
+      {
+        "q": "What else is near The Pike Outlets?",
+        "a": "Shoreline Aquatic Park is about 0.19 miles away, Rainbow Harbor about 0.24 miles, the Aquarium of the Pacific about 0.28 miles at 100 Aquarium Way, Shoreline Village about 0.34 miles, and the Queen Mary about 0.77 miles at 1126 Queens Highway. The aquarium homepage showed 9:00 a.m. to 4:30 p.m. PST and did not label it as a weekly grid. The Queen Mary homepage did not print tour hours."
       }
     ]
   }

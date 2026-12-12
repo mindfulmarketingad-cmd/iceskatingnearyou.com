@@ -1374,6 +1374,7 @@ function homeHubLinks() {
   metroLinks.push({ href: '/blog/holiday-ice-skating-december-2026/', label: 'Holiday ice skating near me this December' });
   metroLinks.push({ href: '/blog/outdoor-ice-skating-central-iowa-december-2026/', label: 'Outdoor ice skating in central Iowa' });
   metroLinks.push({ href: '/blog/outdoor-ice-skating-new-jersey-december-2026/', label: 'Outdoor ice skating in New Jersey this December' });
+  metroLinks.push({ href: '/blog/holiday-ice-skating-southern-california-2026/', label: 'Holiday ice skating in Southern California' });
   if (!stateLinks.length && !metroLinks.length) return '';
   return `<section class="section section-tint directory-hubs" aria-labelledby="directory-hubs-heading">
   <div class="wrap">
@@ -1425,11 +1426,12 @@ function stateHubDescription(stateName, items) {
 const HOLIDAY_GUIDE_PATH = '/blog/holiday-ice-skating-december-2026/';
 const IOWA_GUIDE_PATH = '/blog/outdoor-ice-skating-central-iowa-december-2026/';
 const NJ_GUIDE_PATH = '/blog/outdoor-ice-skating-new-jersey-december-2026/';
+const SOCAL_GUIDE_PATH = '/blog/holiday-ice-skating-southern-california-2026/';
 
 function holidayGuideBlurb(stateName) {
   const href = HOLIDAY_GUIDE_PATH;
   const text = {
-    California: `December skaters in California can start with <a href="${href}">holiday ice skating near me this December</a>. It quotes the Fields of Ice operator page and cited dates for new outdoor rinks in Selma, Thousand Oaks, and West Hollywood.`,
+    California: `December skaters in California can start with <a href="${href}">holiday ice skating near me this December</a>. It quotes the Fields of Ice operator page and cited dates for new outdoor rinks in Selma, Thousand Oaks, and West Hollywood. Christmas week hours for Pershing Square and L.A. LIVE are on <a href="${SOCAL_GUIDE_PATH}">holiday ice skating in Southern California</a>, checked December 12, 2026. The Long Beach rink is still unconfirmed there.`,
     'New York': `For the Albany holiday season, see <a href="${href}">holiday ice skating near me this December</a>. It quotes the Empire State Plaza season page checked December 9, 2026, including free skating and the published holiday hours.`,
     Virginia: `Martinsville's temporary outdoor rink is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the city's Uptown Nights on Ice page for dates, hours, and ticket prices.`,
     Pennsylvania: `The Brandywine Museum rink in Chadds Ford is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the museum's November 16, 2026 announcement, which sets opening day as December 18, 2026.`,
@@ -1664,6 +1666,8 @@ ${listSection(items, { peers: byState.get(stateName), stateName, headingTag: 'h2
 ${stateName === 'Colorado' && cityName === 'Lakewood' ? '<p>For the holiday season, read <a href="/blog/ice-skating-near-denver-this-winter/">ice skating near Denver this winter</a>. It includes The Rink at Belmar\'s operator-published dates, hours, and prices.</p>' : ''}
 ${stateName === 'Iowa' && (cityName === 'Ames' || cityName === 'Des Moines') ? `<p>For December outdoor skating, read <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>. It quotes city pages checked December 10, 2026, including River Valley Park in Ames and Brenton Skating Plaza in Des Moines.</p>` : ''}
 ${stateName === 'New Jersey' && (cityName === 'Cherry Hill Township' || cityName === 'Edison' || cityName === 'Livingston') ? `<p>For December outdoor skating, read <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>. It quotes Camden County, Middlesex County, and Livingston pages checked December 11, 2026.</p>` : ''}
+${stateName === 'California' && cityName === 'City of Atwater' ? `<p>The Rink at Castle's operator page, checked December 12, 2026, says outdoor skating runs November 22, 2026 through January 3, 2027 and does not post a weekly public skate grid. See <a href="/california/city-of-atwater/the-rink-at-castle/">The Rink at Castle</a>.</p>` : ''}
+${stateName === 'California' && (cityName === 'Los Angeles' || cityName === 'Long Beach') ? `<p>Christmas week hours for Pershing Square and L.A. LIVE, and the unconfirmed Long Beach rink, are on <a href="${SOCAL_GUIDE_PATH}">holiday ice skating in Southern California</a>. Operator pages were checked December 12, 2026.</p>` : ''}
 <p class="crumb-links"><a href="${statePath(stateName)}">All ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> <span aria-hidden="true">&middot;</span> <a href="${mapStatePath(stateName)}">Map of ${esc(stateName)} rinks</a></p>
 ${bookVisitSection({ city: cityName, state: stateName })}
 ${ebookBuySection({ esc })}
@@ -1937,12 +1941,29 @@ for (const l of listings) {
   const iceLead = saysIceSkating(l.name)
     ? null
     : `${l.name} is an ice skating rink in ${l.city}, ${l.stateCode}. ${l.rating ? `${l.rating.toFixed(1)} stars from ${num(l.reviews || 0)} Google reviews` : 'See the Google listing'}, with the address, phone and directions.`;
+  // S4: review queries such as "bayville winter wonderland reviews" (87
+  // impressions, position 11.2, 0 clicks in the window ending 2026-12-10)
+  // were getting a lede with no score. The rating sat lower in the body.
+  // Put it in the default lede and at the front of the default description.
+  // Custom notes keep their own lede and description. Do not add "public
+  // skate hours" from the Google weekly string.
+  const reviewLead = l.rating
+    ? `Rated ${l.rating.toFixed(1)} from ${num(l.reviews || 0)} Google reviews. ${l.name} in ${l.city}, ${l.stateCode}: ice skating hours, address and directions.`
+    : null;
+  const reviewLeadShort = l.rating
+    ? `${l.name}: ${l.rating.toFixed(1)} stars from ${num(l.reviews || 0)} Google reviews. Ice skating in ${l.stateCode}.`
+    : null;
+  const defaultLede = l.rating
+    ? `${cap(venueNoun(l))} in ${place}, rated ${l.rating.toFixed(1)} out of 5 from ${num(l.reviews || 0)} Google ${plural(l.reviews || 0, 'review', 'reviews')}.`
+    : `${cap(venueNoun(l))} in ${place}`;
 
   const meta = {
     path,
     title: note?.title || rinkPageTitle(l, where),
     description: note?.description || fitDescription(
       [
+        reviewLead,
+        reviewLeadShort,
         iceLead,
         `${l.name} in ${where}: ${l.hours ? 'opening hours, ' : ''}${l.rating ? `${l.rating.toFixed(1)}-star rating from ${num(l.reviews || 0)} Google ${plural(l.reviews || 0, 'review', 'reviews')}` : 'Google listing'}, address, phone and directions.`,
         `${l.name}, ${where}: ${l.hours ? 'hours, ' : ''}${l.rating ? `${l.rating.toFixed(1)}-star Google rating` : 'Google listing'}, address, phone and directions.`,
@@ -1952,7 +1973,7 @@ for (const l of listings) {
       ['Plus nearby ice rinks.', 'Check before you skate.', `Updated ${YEAR}.`]
     ),
     h1: l.name,
-    lede: note?.lede ? esc(note.lede) : `${cap(venueNoun(l))} in ${esc(place)}`,
+    lede: note?.lede ? esc(note.lede) : esc(defaultLede),
     layout: 'wide',
     nav: 'states',
     ogType: 'place',
@@ -2203,6 +2224,7 @@ ${outdoorHere.length ? `<nav class="chip-row" aria-label="Outdoor hubs">${outdoo
 ${cat.slug === 'outdoor-ice-rinks' || cat.slug === 'seasonal-ice-rinks' ? `<p>Pop-up rinks that opened after the October import are not in this list. See <a href="${HOLIDAY_GUIDE_PATH}">holiday ice skating near me this December</a> for the ones with a cited 2026 date.</p>` : ''}
 ${cat.slug === 'outdoor-ice-rinks' && stateName === 'Iowa' ? `<p>Central Iowa's December outdoor rinks, including free community ice and Brenton Skating Plaza's city-page prices, are on <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>.</p>` : ''}
 ${cat.slug === 'outdoor-ice-rinks' && stateName === 'New Jersey' ? `<p>Cooper River, Roosevelt Park, and Littell's Pond have December 2026 details on <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>, quoted from county and township pages checked December 11, 2026.</p>` : ''}
+${cat.slug === 'seasonal-ice-rinks' && stateName === 'California' ? `<p>Christmas week hours for Pershing Square and L.A. LIVE are on <a href="${SOCAL_GUIDE_PATH}">holiday ice skating in Southern California</a>, quoted from operator pages checked December 12, 2026. The Long Beach listing is still unconfirmed there.</p>` : ''}
 ${cat.slug === 'ice-skating-lessons' ? CLASSES_NOTE : ''}
 ${listSection(sItems, { peers: byState.get(stateName), stateName, headingTag: 'h2' })}
 <p class="crumb-links"><a href="${findPath(cat)}">${esc(cat.name)} in other states</a></p>

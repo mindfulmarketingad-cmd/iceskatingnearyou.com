@@ -205,6 +205,79 @@ const NOTES = {
       { href: '/states/iowa/', label: 'Ice skating rinks in Iowa' },
     ],
   },
+
+  // The Rink at Castle, Atwater, CA. Operator pages checked 2026-12-12:
+  // https://therinkatcastle.com/ and https://therinkatcastle.com/party-reservations
+  // Google has no hours and no rating. The city field is "City of Atwater",
+  // which made the generated title unreadable. Do not invent session hours.
+  'ChIJ68dYFQBrkYARQrtc8cn45ZI': {
+    title: 'The Rink at Castle: Atwater Ice Skating',
+    description: 'The Rink at Castle in Atwater, CA runs outdoor ice skating through January 3, 2027. The operator page posts no weekly public skate hours and no admission price.',
+    lede: 'Seasonal outdoor ice skating at Castle Commerce Center in Atwater, California, through January 3, 2027.',
+    suppressOpeningHours: true,
+    hoursCaution: 'The October 8, 2026 Google import has no weekly hours for this rink. The operator homepage checked December 12, 2026 does not post a public skate grid either. The hockey times on that page are not admission hours.',
+    whereFaq: 'The operator homepage, checked December 12, 2026, lists The Rink at Castle at 3450 D St, Atwater, CA 95301, at Castle Commerce Center near Castle Airport. Google lists the same street and writes the city as City of Atwater. The page says the rink moved there from downtown Atwater.',
+    hoursFaq: 'The operator homepage, checked December 12, 2026, says the rink opens November 22, 2026 through January 3, 2027. It does not print weekly public skate hours. It does print hockey: Saturday morning hockey from 6:00 a.m. to 8:00 a.m., a separate Saturday, December 12 line from 7:30 a.m. to 9:30 a.m., and Monday, December 14 shinny from 6:00 p.m. to 9:00 p.m. Those are hockey sessions. Call before you go, because the page also still invites readers to a November 28 grand opening.',
+    phoneFaq: 'Google lists (209) 356-4377. The operator homepage and party page we read on December 12, 2026 did not print a phone number.',
+    extraLinks: [
+      { href: '/states/california/', label: 'Ice skating rinks in California' },
+      { href: '/california/city-of-atwater/', label: 'Ice skating in Atwater' },
+      { href: '/blog/holiday-ice-skating-december-2026/', label: 'Holiday ice skating near me this December' },
+    ],
+    extraFaqs: [
+      {
+        q: 'Is The Rink at Castle open in December 2026?',
+        a: 'The operator homepage, checked December 12, 2026, says yes: outdoor ice skating runs November 22, 2026 through January 3, 2027 at 3450 D St. The same page does not post the daily public skate times or a ticket price.',
+      },
+      {
+        q: 'How much does The Rink at Castle cost?',
+        a: 'No public skate admission price was on the homepage or the party page on December 12, 2026. The party page says guests get discounted skate admission and tells you to use the request form for current pricing. Saturday hockey is listed at $20 to $25 per player. Monday shinny is $25 for players and $5 for spectators. Those hockey prices are not a public skate ticket.',
+      },
+    ],
+    extraHtml: `<section class="rink-season" aria-labelledby="castle-season">
+      <h2 id="castle-season">The Rink at Castle this season</h2>
+      <p>People searching for Atwater ice skating, or for The Rink at Castle, mean this listing.</p>
+      <p>On December 12, 2026 the operator's <a href="https://therinkatcastle.com/" target="_blank" rel="nofollow noopener noreferrer">homepage</a> said ice skating is back in Merced County and open through January 3, 2027. The same page says the rink opens November 22, 2026 through January 3, 2027 at Castle Commerce Center, 3450 D St, Atwater, CA 95301, after five years in downtown Atwater. It names Thunderbird Community Partner, a Merced County nonprofit, as the organizer. This is the sixth season. The page still says to join a grand opening on Saturday, November 28. That Saturday is past. Do not treat that line as an upcoming event.</p>
+      <h3>What is not a public skate schedule</h3>
+      <p>The homepage does not print weekly public skate hours or an admission price. It does print hockey. Saturday morning hockey is listed from 6:00 a.m. to 8:00 a.m. at $20 to $25 per player, and a separate line says Saturday, December 12, 7:30 a.m. to 9:30 a.m. Both Saturday times are on the page. Monday, December 14, co-ed shinny is 6:00 p.m. to 9:00 p.m., $25 for a player and $5 for a spectator. Those are hockey sessions, not a public skate ticket.</p>
+      <p>The <a href="https://therinkatcastle.com/party-reservations" target="_blank" rel="nofollow noopener noreferrer">party page</a>, checked the same day, says party reservations run November 27 through January 3, 2027, with a private party room and discounted skate admission. It does not print the discount or a package price. It says to use the request form for current pricing. It also still says to check back closer to an opening date of November 20, and it spells "begin" as "bmegin."</p>
+      <p>Google's October 8, 2026 import has no weekly hours and no star rating. This page does not fill those in.</p>
+      <p>More rinks: <a href="/california/city-of-atwater/">ice skating in Atwater</a> and <a href="/states/california/">ice skating in California</a>.</p>
+    </section>`,
+  },
+
+  // LA Kings Holiday Ice at The Pike Outlets. Full detail is in
+  // data/enrichment.json. Checked 2026-12-12. No 2026-27 season was confirmed.
+  'ChIJVWeMjjox3YARmt3NHP1fBy8': {
+    website: 'https://lakingsholidayice.com/',
+    title: 'LA Kings Holiday Ice, Long Beach: 2026 Status',
+    description: 'LA Kings Holiday Ice in Long Beach has no confirmed 2026-27 season. The operator site timed out on Dec 12. See past prices, parking, and nearby open rinks.',
+    lede: 'Seasonal holiday ice listed at The Pike Outlets in Long Beach. A 2026-27 season was not confirmed on December 12, 2026.',
+    suppressOpeningHours: true,
+    hoursCaution: 'The October 8, 2026 Google import has no weekly hours. No 2026-27 public skate schedule was found on December 12, 2026. Past-season dates above are labeled with the article that printed them.',
+    whereFaq: 'Google lists LA Kings Holiday Ice Pike Outlets at 95 S Pine Ave, Long Beach, CA 90802. The Pike\'s contact line on its events page, checked December 12, 2026, uses the same address. A January 20, 2017 Downtown Long Beach Alliance article used 95 S. Pine Ave for the rink.',
+    hoursFaq: 'No 2026-27 hours were published on a page we could read on December 12, 2026. lakingsholidayice.com did not respond. The Pike events page listed holiday events and no ice rink. The January 20, 2017 article described a season of November 18 through January 8 and did not print the year on those dates. Do not use that span as this year\'s schedule.',
+    phoneFaq: 'Google lists (323) 480-0419. The operator site did not load on December 12, 2026, so this page cannot confirm the number still reaches a rink operator. Call before you go.',
+    extraLinks: [
+      { href: '/blog/holiday-ice-skating-southern-california-2026/', label: 'Holiday ice skating in Southern California' },
+      { href: '/california/los-angeles/holiday-ice-rink/', label: 'Holiday Ice Rink at Pershing Square' },
+      { href: '/california/los-angeles/la-kings-holiday-ice-at-l-a-live/', label: 'LA Kings Holiday Ice at L.A. LIVE' },
+      { href: '/california/lakewood/the-rinks-lakewood-ice/', label: 'The Rinks - Lakewood ICE' },
+      { href: '/california/paramount/la-kings-iceland-in-paramount/', label: 'LA Kings Iceland in Paramount' },
+      { href: '/california/anaheim/the-rinks-anaheim-ice/', label: 'The Rinks - Anaheim ICE' },
+    ],
+  },
+
+  'ChIJ0-72zLTHwoARvG2FFQqBXUk': {
+    extraLinks: [
+      { href: '/blog/holiday-ice-skating-southern-california-2026/', label: 'Holiday ice skating in Southern California' },
+    ],
+  },
+  'ChIJKQFQybnHwoARKTxGcDzAKv4': {
+    extraLinks: [
+      { href: '/blog/holiday-ice-skating-southern-california-2026/', label: 'Holiday ice skating in Southern California' },
+    ],
+  },
 };
 
 export function noteFor(listing) {
