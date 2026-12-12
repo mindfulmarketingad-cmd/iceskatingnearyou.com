@@ -579,3 +579,24 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 @media (max-width: 560px) {
   .rink-badge { font-size: .72rem; padding: 2px 8px; }
 }
+
+/* ------------------------------------------------ top 2 picks in ranked lists */
+.entry-tier { display: none; margin: 0 0 6px; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.entries:not(.is-filtered) .entry-top1 { background: #ecfdf3; border: 2px solid #16a34a; box-shadow: 0 10px 28px rgba(22, 163, 74, .18); padding: 26px 24px; grid-template-columns: 40px 180px minmax(0, 1fr); gap: 20px; }
+.entries:not(.is-filtered) .entry-top1 .entry-rank { width: 40px; height: 40px; font-size: 1.15rem; background: #16a34a; }
+.entries:not(.is-filtered) .entry-top1 .entry-thumb img { width: 180px; height: 114px; }
+.entries:not(.is-filtered) .entry-top1 .entry-title { font-size: 1.45rem; }
+.entries:not(.is-filtered) .entry-top1 .entry-tier { display: block; color: #15803d; }
+.entries:not(.is-filtered) .entry-top2 { background: #fffbeb; border: 2px solid #f5b70a; box-shadow: 0 6px 18px rgba(245, 183, 10, .16); padding: 22px 20px; grid-template-columns: 34px 155px minmax(0, 1fr); gap: 18px; }
+.entries:not(.is-filtered) .entry-top2 .entry-rank { width: 34px; height: 34px; font-size: 1rem; background: #d99a00; }
+.entries:not(.is-filtered) .entry-top2 .entry-thumb img { width: 155px; height: 98px; }
+.entries:not(.is-filtered) .entry-top2 .entry-title { font-size: 1.28rem; }
+.entries:not(.is-filtered) .entry-top2 .entry-tier { display: block; color: #a16207; }
+@media (max-width: 640px) {
+  .entries:not(.is-filtered) .entry-top1 { grid-template-columns: 34px minmax(0, 1fr); padding: 20px 16px; gap: 12px; }
+  .entries:not(.is-filtered) .entry-top1 .entry-rank { width: 34px; height: 34px; }
+  .entries:not(.is-filtered) .entry-top1 .entry-title { font-size: 1.3rem; }
+  .entries:not(.is-filtered) .entry-top2 { grid-template-columns: 30px minmax(0, 1fr); padding: 17px 14px; gap: 12px; }
+  .entries:not(.is-filtered) .entry-top2 .entry-rank { width: 30px; height: 30px; }
+  .entries:not(.is-filtered) .entry-top2 .entry-title { font-size: 1.18rem; }
+}

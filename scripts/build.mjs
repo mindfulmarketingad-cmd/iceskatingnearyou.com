@@ -716,11 +716,13 @@ function renderEntry(l, position, { stateName, headingTag = 'h3', peers = null, 
   const tel = telHref(l.phone);
   const sep = ' <span aria-hidden="true">&middot;</span> ';
   const fit = perfectFor(l);
-  return `<li class="entry" id="${attr(l.anchor)}" data-lat="${l.lat}" data-lng="${l.lng}" data-rank="${position}" data-name="${attr(l.name.toLowerCase())}" data-city="${attr(l.city.toLowerCase())}" data-types="${attr((l.features || []).map((f) => catByFeature.get(f)?.slug).filter(Boolean).join(' '))}" data-rating="${l.rating || 0}" data-reviews="${l.reviews || 0}">
+  const tier = position === 1 ? ' entry-top1' : position === 2 ? ' entry-top2' : '';
+  const tierLabel = position === 1 ? '<p class="entry-tier">Top pick</p>' : position === 2 ? '<p class="entry-tier">Runner-up</p>' : '';
+  return `<li class="entry${tier}" id="${attr(l.anchor)}" data-lat="${l.lat}" data-lng="${l.lng}" data-rank="${position}" data-name="${attr(l.name.toLowerCase())}" data-city="${attr(l.city.toLowerCase())}" data-types="${attr((l.features || []).map((f) => catByFeature.get(f)?.slug).filter(Boolean).join(' '))}" data-rating="${l.rating || 0}" data-reviews="${l.reviews || 0}">
   <span class="entry-rank" aria-hidden="true">${position}</span>
   <a class="entry-thumb" href="${l.url}" tabindex="-1" aria-hidden="true">${listingImage(l, { size: 'thumb' })}</a>
   <div class="entry-body">
-    <${headingTag} class="entry-title"><a href="${l.url}">${esc(l.name)}</a></${headingTag}>
+    ${tierLabel}<${headingTag} class="entry-title"><a href="${l.url}">${esc(l.name)}</a></${headingTag}>
     ${badgesHtml(l)}
     <p class="entry-line">${l.rating ? `${stars(l.rating)} <b>${l.rating.toFixed(1)}</b>` : '<span class="missing">No rating yet</span>'}${l.reviews ? ` ${l.reviewsUrl ? `<a href="${attr(l.reviewsUrl)}" target="_blank" rel="nofollow noopener noreferrer">${num(l.reviews)} ${plural(l.reviews, 'review', 'reviews')}</a>` : `${num(l.reviews)} ${plural(l.reviews, 'review', 'reviews')}`}` : ''}${sep}<a href="${cityPath(l.state, l.city)}">${esc(l.city)}</a>, <a href="${statePath(l.state)}">${esc(l.stateCode)}</a><span class="entry-distance" hidden></span></p>
     <p class="entry-line">${address ? addressDirectionsLink(l, address) : '<span class="missing">Street address not listed</span>'}</p>

@@ -48,6 +48,8 @@
     var filtered = term || c || t || key !== 'rank';
     // Ads stay between entries in the default view only.
     ads.forEach(function (ad) { ad.hidden = Boolean(filtered); });
+    // The green #1 and yellow #2 cards mark the ranked order, so they show only there.
+    listEl.classList.toggle('is-filtered', Boolean(filtered));
     sorted.forEach(function (li) { listEl.appendChild(li); });
     if (!filtered) {
       ads.forEach(function (ad) { if (ad._after) ad._after.after(ad); });
