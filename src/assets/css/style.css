@@ -600,3 +600,37 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
   .entries:not(.is-filtered) .entry-top2 .entry-rank { width: 30px; height: 30px; }
   .entries:not(.is-filtered) .entry-top2 .entry-title { font-size: 1.18rem; }
 }
+
+/* ------------------------------------------- state listicle: compare, why, method */
+.map-medium .rink-map { height: 420px; }
+@media (max-width: 640px) { .map-medium .rink-map { height: 320px; } }
+.compare-block { margin: 0 0 18px; }
+.compare-block h2 { font-size: 1.3rem; margin: 0 0 10px; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.compare-table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 620px; }
+.compare-table th, .compare-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.45; }
+.compare-table thead th { background: var(--ice-50); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+.compare-table tbody tr:last-child th, .compare-table tbody tr:last-child td { border-bottom: 0; }
+.compare-table tbody th { font-weight: 600; min-width: 190px; }
+.compare-table tbody th a { color: var(--navy); }
+.ct-rank { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; font-size: .75rem; font-weight: 700; margin-right: 4px; }
+.compare-table tbody tr:first-child .ct-rank { background: #16a34a; }
+.compare-table tbody tr:nth-child(2) .ct-rank { background: #d99a00; }
+.ct-city, .ct-sub { display: block; font-size: .8rem; font-weight: 400; color: var(--muted); }
+.compare-block .data-note { margin: 8px 0 0; }
+.rank-note { font-size: .9rem; color: var(--ink-2); margin: 0 0 14px; }
+.lt-map-link { font-size: .9rem; font-weight: 600; }
+.entry-why { margin: 4px 0 6px; padding: 8px 12px; background: var(--ice-50); border-left: 3px solid var(--blue); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: .9rem; line-height: 1.55; color: var(--ink); }
+.entry-why b { color: var(--navy); }
+.entry-prices { margin: 2px 0 6px; font-size: .88rem; line-height: 1.5; }
+.price-src { color: var(--muted); font-size: .8rem; }
+.entry-oneline { margin: 2px 0; font-size: .88rem; color: var(--ink-2); line-height: 1.5; }
+.entry-compact .entry-hours { margin: 2px 0 4px; font-size: .84rem; }
+.rank-method h3 { font-size: 1.05rem; margin: 14px 0 8px; }
+.badge-rules { list-style: none; margin: 0; padding: 0; }
+.badge-rules li { margin: 0 0 8px; font-size: .92rem; line-height: 1.55; color: var(--ink-2); }
+.badge-rules .rink-badge { margin-right: 6px; }
+.badge-rules .badge-open::before { display: inline-block; }
+.closed-list { list-style: none; margin: 0; padding: 0; columns: 2 300px; }
+.closed-list li { break-inside: avoid; margin: 0 0 8px; font-size: .92rem; line-height: 1.45; }
+.closed-list span { display: block; color: var(--muted); font-size: .82rem; }

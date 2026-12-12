@@ -42,7 +42,7 @@ import { ebookBuySection, EBOOK_AUTHOR, EBOOK_COVER_HEIGHT, EBOOK_COVER_SRC, EBO
 import { applyRinkNotes, noteFor } from './lib/rink-notes.mjs';
 import { enrichmentFor, renderEnrichment } from './lib/rink-enrichment.mjs';
 import { directionsTargets, telHref } from './lib/directions.mjs';
-import { applyBadges, applySocials, SOCIAL_LABELS } from './lib/badges.mjs';
+import { applyBadges, applySocials, SOCIAL_LABELS, BADGE_RULES, fiveStarShare } from './lib/badges.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -254,11 +254,14 @@ function addressDirectionsLink(l, addressText) {
 
 /* ---------------------------------------------------------------- ranking */
 
-/* Rating weighted by review volume (a Bayesian average): a 5.0 from three
-   reviews does not outrank a 4.7 from 900. Unrated listings go last. */
+/* Rating weighted by review volume (a Bayesian average): every rink's Google
+   rating is blended with the national average as if it had PRIOR_REVIEWS
+   extra average reviews. A 5.0 from 7 reviews lands near the average; a 4.5
+   from 1,400 reviews stays close to 4.5. Unrated listings go last. The method
+   is stated on every state page (rankingMethodHtml), so keep the two in step. */
 const rated = listings.filter((l) => l.rating && l.reviews);
 const MEAN_RATING = rated.length ? rated.reduce((s, l) => s + l.rating, 0) / rated.length : 4.3;
-const PRIOR_REVIEWS = 25;
+const PRIOR_REVIEWS = 100;
 for (const l of listings) {
   l.score = l.rating && l.reviews ? (l.rating * l.reviews + MEAN_RATING * PRIOR_REVIEWS) / (l.reviews + PRIOR_REVIEWS) : 0;
 }
@@ -711,7 +714,8 @@ function socialLinksHtml(l, className = 'rink-socials') {
 
 /** One numbered entry in a listicle: rating, review count, address, phone,
  *  website, hours, a short summary and clickable type chips. */
-function renderEntry(l, position, { stateName, headingTag = 'h3', peers = null, detail = false } = {}) {
+function renderEntry(l, position, { stateName, headingTag = 'h3', peers = null, detail = false, whyFor = null } = {}) {
+  const why = whyFor ? whyFor(l, position) : '';
   const address = l.street ? [l.street, `${l.city}, ${l.stateCode}`, l.postalCode].filter(Boolean).join(', ') : null;
   const tel = telHref(l.phone);
   const sep = ' <span aria-hidden="true">&middot;</span> ';
@@ -735,8 +739,9 @@ function renderEntry(l, position, { stateName, headingTag = 'h3', peers = null, 
     ${socialLinksHtml(l)}
     <p class="entry-hours">${hoursLine(l)}</p>
     ${l.status === 'CLOSED_TEMPORARILY' ? '<p class="status-flag">Temporarily closed on Google</p>' : ''}
-    ${fit ? `<p class="entry-fit">${fit}</p>` : ''}
-    <p class="entry-blurb">${blurbFor(l, position, stateName)}</p>
+    ${pricesLine(l)}
+    ${why ? `<p class="entry-why"><b>Why it's #${position}:</b> ${why}</p>` : `${fit ? `<p class="entry-fit">${fit}</p>` : ''}
+    <p class="entry-blurb">${blurbFor(l, position, stateName)}</p>`}
     ${detail ? `<div class="entry-detail">${summaryHtml(l, peers)}</div>` : ''}
     ${chipsHtml(l, stateName)}
   </div>
@@ -751,9 +756,172 @@ function renderCompactEntry(l, position) {
     <h3 class="entry-title"><a href="${l.url}">${esc(l.name)}</a></h3>
     ${badgesHtml(l)}
     <p class="entry-line">${l.rating ? `${stars(l.rating)} <b>${l.rating.toFixed(1)}</b>` : '<span class="missing">No rating yet</span>'}${l.reviews ? ` <span class="entry-reviews">${num(l.reviews)} ${plural(l.reviews, 'review', 'reviews')}</span>` : ''} <span aria-hidden="true">&middot;</span> <a href="${cityPath(l.state, l.city)}">${esc(l.city)}</a>, ${esc(l.stateCode)}<span class="entry-distance" hidden></span></p>
+    <p class="entry-oneline">${compactLine(l)}</p>
+    <p class="entry-hours">${hoursLine(l)}</p>
     ${listingActions(l, 'entry')}
   </div>
 </li>`;
+}
+
+/** One plain sentence for a compact row, from the listing's own fields. */
+function compactLine(l) {
+  const noun = venueNoun(l);
+  const programs = (l.features || []).filter((f) => !['Indoor rink', 'Outdoor rink', 'Seasonal rink', 'Wheelchair accessible'].includes(f));
+  const tags = (l.reviewTags || []).slice(0, 2).map((t) => esc(t.toLowerCase()));
+  let line = `${cap(article(noun))} ${noun} in ${esc(l.city)}`;
+  if (programs.length) line += ` whose listing mentions ${joinNatural(programs.slice(0, 3).map((f) => esc(f.toLowerCase())))}`;
+  line += '.';
+  if (tags.length) line += ` Reviewers often mention ${joinNatural(tags)}.`;
+  else if (l.reviews && l.reviews < 10) line += ` Only ${num(l.reviews)} Google ${plural(l.reviews, 'review', 'reviews')} so far.`;
+  return line;
+}
+
+/* ---------------------------------------------------------------- prices */
+
+/* Prices come only from data/prices.json: each entry quotes the rink's own
+   page, with the URL and the date it was checked. A rink with no entry shows
+   "Check with rink". Nothing is estimated. */
+const PRICES = (() => {
+  const file = join(ROOT, 'data/prices.json');
+  if (!existsSync(file)) return {};
+  const all = JSON.parse(readFileSync(file, 'utf8'));
+  delete all._readme;
+  return all;
+})();
+
+function priceFor(l) {
+  const p = PRICES[l.placeId] || PRICES[l.id];
+  return p && (p.admission || p.rental || p.lessons) && p.sourceUrl && p.checked ? p : null;
+}
+
+const prettyDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+function pricesLine(l) {
+  const p = priceFor(l);
+  if (!p) return '';
+  const bits = [
+    p.admission ? `<b>Admission:</b> ${esc(p.admission)}` : '',
+    p.rental ? `<b>Skate rental:</b> ${esc(p.rental)}` : '',
+    p.lessons ? `<b>Lessons:</b> ${esc(p.lessons)}` : '',
+  ].filter(Boolean);
+  return `<p class="entry-prices">${bits.join(' <span aria-hidden="true">&middot;</span> ')} <span class="price-src">(<a href="${attr(p.sourceUrl)}" target="_blank" rel="nofollow noopener noreferrer">rink's site</a>, checked ${prettyDate(p.checked)})</span></p>`;
+}
+
+/* -------------------------------------------- state listicle: why, compare */
+
+const ordinal = (n) => `${n}${['th', 'st', 'nd', 'rd'][(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10 < 4 ? n % 10 : 0] || 'th'}`;
+
+/** Indoor / outdoor from the listing's own tags only. */
+function settingFromTags(l) {
+  const f = l.features || [];
+  const indoor = f.includes('Indoor rink');
+  const outdoor = f.includes('Outdoor rink') || f.includes('Seasonal rink');
+  if (indoor && outdoor) return 'Indoor and outdoor';
+  if (indoor) return 'Indoor';
+  if (outdoor) return f.includes('Outdoor rink') ? 'Outdoor' : 'Outdoor (seasonal)';
+  return null;
+}
+
+/**
+ * A data-backed reason for each of the top 5 places in a state's ranked list:
+ * its rating and review count, where its review count sits in the state, the
+ * share of 5-star reviews, and why it sits below the rink above it.
+ */
+function makeWhyFor(ranked, stateName, limit = 5) {
+  const byReviews = [...ranked].filter((l) => l.reviews).sort((a, b) => b.reviews - a.reviews);
+  return (l, position) => {
+    if (position > limit || !l.rating || !l.reviews) return '';
+    const reviewRank = byReviews.indexOf(l) + 1;
+    const share = fiveStarShare(l);
+    const reviewsS = `${num(l.reviews)} Google ${plural(l.reviews, 'review', 'reviews')}`;
+    const volume = reviewRank === 1 ? `, the most reviews of any rink we list in ${esc(stateName)}` : reviewRank <= 5 ? `, the ${ordinal(reviewRank)}-most-reviewed rink in ${esc(stateName)}` : '';
+    let s;
+    if (position === 1) {
+      s = `It has the best review-weighted score in ${esc(stateName)}: ${l.rating.toFixed(1)} stars from ${reviewsS}${volume}.`;
+    } else {
+      const above = ranked[position - 2];
+      let gap;
+      if (above.rating > l.rating) gap = `${esc(above.name)} at #${position - 1} is rated higher (${above.rating.toFixed(1)})`;
+      else if (above.rating === l.rating) gap = `${esc(above.name)} at #${position - 1} has the same rating from ${above.reviews > l.reviews ? `more reviews (${num(above.reviews)})` : `a similar number of reviews (${num(above.reviews)})`}`;
+      else gap = `${esc(above.name)} at #${position - 1} is rated a little lower (${above.rating.toFixed(1)}) but from far more reviews (${num(above.reviews)}), which counts for more`;
+      s = `${l.rating.toFixed(1)} stars from ${reviewsS}${volume}. ${gap}.`;
+    }
+    if (share >= 0.7 && l.reviews >= 20) s += ` ${Math.round(share * 100)}% of its reviews are 5 stars.`;
+    const setting = settingFromTags(l);
+    const days = openDays(l).length;
+    const extra = [setting ? `${setting.toLowerCase().replace(' (seasonal)', ', seasonal')} ice` : null, days === 7 ? 'hours listed all seven days' : null].filter(Boolean);
+    if (extra.length) s += ` ${cap(joinNatural(extra))}.`;
+    const tags = (l.reviewTags || []).slice(0, 2).map((t) => esc(t.toLowerCase()));
+    if (tags.length) s += ` Reviewers bring up ${joinNatural(tags)} most.`;
+    else {
+      const programs = (l.features || []).filter((f) => ['Hockey', 'Figure skating', 'Skating lessons', 'Skate rentals', 'Birthday parties', 'Curling'].includes(f));
+      if (programs.length) s += ` Its listing mentions ${joinNatural(programs.slice(0, 3).map((f) => esc(f.toLowerCase())))}.`;
+    }
+    return s;
+  };
+}
+
+function compareTable(top, stateName) {
+  if (top.length < 2) return '';
+  const rental = (l) => {
+    const p = priceFor(l);
+    if (p?.rental) return esc(p.rental);
+    return (l.features || []).includes('Skate rentals') ? 'Yes (per its listing)' : '<span class="missing">Not listed</span>';
+  };
+  const admission = (l) => {
+    const p = priceFor(l);
+    return p?.admission ? esc(p.admission) : '<span class="missing">Check with rink</span>';
+  };
+  const anyPrice = top.some((l) => priceFor(l));
+  const checked = top.map((l) => priceFor(l)?.checked).filter(Boolean).sort().pop();
+  return `<section class="compare-block" aria-labelledby="compare-h">
+  <h2 id="compare-h">Top ${top.length} ice rinks in ${esc(stateName)} compared</h2>
+  <div class="table-scroll"><table class="compare-table">
+    <thead><tr><th scope="col">Rink</th><th scope="col">Rating</th><th scope="col">Admission</th><th scope="col">Skate rental</th><th scope="col">Setting</th></tr></thead>
+    <tbody>
+${top.map((l, i) => `      <tr><th scope="row"><span class="ct-rank">${i + 1}</span> <a href="#${attr(l.anchor)}">${esc(l.name)}</a><span class="ct-city">${esc(l.city)}</span></th><td>${l.rating ? `<b>${l.rating.toFixed(1)}</b> <span class="ct-sub">${num(l.reviews || 0)} reviews</span>` : '<span class="missing">No rating</span>'}</td><td>${admission(l)}</td><td>${rental(l)}</td><td>${settingFromTags(l) || '<span class="missing">Not listed</span>'}</td></tr>`).join('\n')}
+    </tbody>
+  </table></div>
+  <p class="data-note">Ratings from Google as of ${DATA_DATE_LABEL}.${anyPrice ? ` Prices quote each rink's own website, checked ${prettyDate(checked)}.` : ''} "Check with rink" means we could not find a published price. Setting comes from the rink's Google listing tags.</p>
+</section>`;
+}
+
+/** Why a listing sits outside the ranked list, or null if it belongs in it. */
+function inactiveReason(l) {
+  if (l.status === 'CLOSED_TEMPORARILY' && !noteFor(l)?.suppressClosedNotice) return 'Marked temporarily closed on Google';
+  const days = l.hours ? DAYS.filter((d) => l.hours[d]) : [];
+  if (days.length === 7 && days.every((d) => isClosed(l.hours[d]))) return 'Google lists it closed every day';
+  return null;
+}
+
+function inactiveSection(items, stateName) {
+  if (!items.length) return '';
+  return `<section class="hub-block" aria-labelledby="closed-rinks">
+  <h2 id="closed-rinks">Closed or between seasons</h2>
+  <p>These ${items.length} ${plural(items.length, 'rink was', 'rinks were')} closed on Google when we last pulled listing data (${DATA_DATE_LABEL}), so ${plural(items.length, 'it is', 'they are')} left out of the ranking. Seasonal and outdoor rinks often reopen in winter, so call before you go.</p>
+  <ul class="closed-list">
+${items.map((l) => `    <li><a href="${l.url}">${esc(l.name)}</a> <span>${esc(l.city)}${l.rating ? ` &middot; ${l.rating.toFixed(1)} from ${num(l.reviews || 0)} reviews` : ''} &middot; ${esc(inactiveReason(l))}</span></li>`).join('\n')}
+  </ul>
+</section>`;
+}
+
+const BADGE_RULE_LINES = [
+  ['badge-open', 'Open now', 'The rink\'s Google hours, read in its own time zone, say it is open at this moment. It is checked in your browser and only shown when every day\'s hours are readable.'],
+  ['badge-favorite', BADGE_RULES.favorite.label, `Among the most-reviewed rinks in the state (top ${Math.round(BADGE_RULES.favorite.share * 100)}%, at most ${BADGE_RULES.favorite.maxPerState}), rated ${BADGE_RULES.favorite.minRating}+ from ${BADGE_RULES.favorite.minReviews}+ Google reviews.`],
+  ['badge-liked', BADGE_RULES.liked.label, `At least ${Math.round(BADGE_RULES.liked.minFiveStarShare * 100)}% of its Google reviews are 5 stars, from ${BADGE_RULES.liked.minReviews}+ reviews.`],
+  ['badge-kids', BADGE_RULES.kids.label, `Its Google listing shows a kids or family signal (good for kids, kids' birthday parties, family friendly) and it is rated ${BADGE_RULES.kids.minRating}+ from ${BADGE_RULES.kids.minReviews}+ reviews.`],
+  ['badge-beginners', BADGE_RULES.beginners.label, `Its listing shows skating lessons, skate rentals or a learn-to-skate signal and it is rated ${BADGE_RULES.beginners.minRating}+ from ${BADGE_RULES.beginners.minReviews}+ reviews.`],
+];
+
+function rankingMethodHtml(stateName) {
+  return `<section class="hub-block rank-method" id="how-we-rank" aria-labelledby="how-we-rank-h">
+  <h2 id="how-we-rank-h">How we rank ${esc(stateName)} ice rinks</h2>
+  <p>Each rink's Google rating is blended with the average rating of every rink we list nationwide (${MEAN_RATING.toFixed(2)}), counted as if the rink had ${PRIOR_REVIEWS} extra average reviews. A 5.0 from 7 reviews lands near the average, while a 4.5 from 1,400 reviews stays close to 4.5, so the order rewards ratings that many people agree on. Ties go to the rink with more reviews. Rinks closed on Google are listed separately, and no rink pays for its place.</p>
+  <h3>What the badges mean</h3>
+  <ul class="badge-rules">
+${BADGE_RULE_LINES.map(([cls, label, rule]) => `    <li><span class="rink-badge ${cls}">${esc(label)}</span> ${esc(rule)}</li>`).join('\n')}
+  </ul>
+</section>`;
 }
 
 /** Ranked list with in-list horizontal ads after the 5th and 10th entries
@@ -772,7 +940,7 @@ function entryList(items, opts) {
     }
   });
   const note = items.length > richLimit
-    ? `<p class="data-note">The first ${richLimit} rinks include hours and details. The other ${items.length - richLimit} are listed as links so this page stays fast. Every rink has its own page.</p>`
+    ? `<p class="data-note">The first ${richLimit} rinks have full cards. The other ${items.length - richLimit} show a shorter summary with hours so this page stays fast. Every rink has its own page.</p>`
     : '';
   return `${note}<ol class="entries" data-sortable>\n${parts.join('\n')}\n</ol>`;
 }
@@ -894,16 +1062,16 @@ function mapEmbed(items, { height = 'tall', lazy = false } = {}) {
 /** Search, city/type filters, sort (including distance) and the List/Map
  *  toggle that sit above every ranked list. All client-side over the
  *  server-rendered entries, so the full list is always in the HTML. */
-function listTools(items, stateName, { showCity = true } = {}) {
+function listTools(items, stateName, { showCity = true, viewToggle = true } = {}) {
   const cities = [...new Set(items.map((l) => l.city))].sort();
   const cats = categories.map((c) => ({ c, n: featureCount(items, c) })).filter((x) => x.n);
   const label = `${items.length} ${plural(items.length, 'rink', 'rinks')}`;
   return `<div class="lt-top">
   <p class="lt-page-count">${label} on this page</p>
-  <div class="view-toggle" role="group" aria-label="View">
+  ${viewToggle ? `<div class="view-toggle" role="group" aria-label="View">
     <button type="button" class="is-active" data-view-btn="list" aria-pressed="true">List</button>
     <button type="button" data-view-btn="map" aria-pressed="false">Map</button>
-  </div>
+  </div>` : '<a class="lt-map-link" href="#state-map">See the map</a>'}
 </div>
 <form class="list-tools" data-list-tools role="search" onsubmit="return false">
   <label class="visually-hidden" for="lt-q">Search by rink name or city</label>
@@ -1515,7 +1683,11 @@ function missouriIceSection(items) {
 }
 
 for (const stateName of stateNames) {
-  const items = byState.get(stateName);
+  const allItems = byState.get(stateName);
+  const activeItems = allItems.filter((l) => !inactiveReason(l));
+  // Ranked list: rinks open on Google. Closed ones get a short section at the bottom.
+  const items = activeItems.length ? activeItems : allItems;
+  const closedItems = activeItems.length ? allItems.filter((l) => inactiveReason(l)) : [];
   const n = items.length;
   const code = codeOf(stateName);
   const path = statePath(stateName);
@@ -1540,7 +1712,7 @@ for (const stateName of stateNames) {
     ogDescription: description,
     ogImageAlt: `Directory of ice skating rinks in ${stateName}`,
     h1: `${n} Ice ${rinkWord} Near Me in ${stateName}`,
-    lede: `Every ice rink we list in ${esc(stateName)}, ranked by rating and review volume across ${cities.length} ${plural(cities.length, 'city', 'cities')}. Search by name or city, or filter by type. Always confirm session times before you drive out, since public skating shares the ice with hockey, lessons and events.`,
+    lede: `Every open ice rink we list in ${esc(stateName)}, ranked by rating and review volume across ${cities.length} ${plural(cities.length, 'city', 'cities')}.${closedItems.length ? ` ${closedItems.length} closed ${plural(closedItems.length, 'rink is', 'rinks are')} listed separately at the bottom.` : ''} Search by name or city, or filter by type. Always confirm session times before you drive out, since public skating shares the ice with hockey, lessons and events.`,
     layout: 'wide',
     nav: 'states',
     featuredState: stateName,
@@ -1581,12 +1753,19 @@ for (const stateName of stateNames) {
     ...guidePosts.slice(0, 4).map((p) => ({ href: p.path, label: p.meta.h1 || p.meta.title })),
   ];
 
-  const body = `${listTools(items, stateName)}
+  const body = `${compareTable(items.slice(0, 5), stateName)}
+<p class="rank-note">Ranked by Google rating weighted by how many people left reviews. <a href="#how-we-rank">How we rank and what the badges mean</a>.</p>
+${listTools(items, stateName, { viewToggle: false })}
 <div class="list-view" data-view="list">
-  ${entryList(items, { stateName })}
+  ${entryList(items, { stateName, whyFor: makeWhyFor(items, stateName) })}
   <p class="empty-state" data-empty hidden><strong>No rinks match.</strong> Try a different search or <button type="button" class="btn-link" data-reset>reset the filters</button>.</p>
 </div>
-<div class="map-view" data-view="map" hidden>${mapEmbed(items, { lazy: true })}</div>
+<section class="hub-block" aria-labelledby="state-map">
+  <h2 id="state-map">Map of ice rinks in ${esc(stateName)}</h2>
+  ${mapEmbed(items, { height: 'medium' })}
+</section>
+${rankingMethodHtml(stateName)}
+${inactiveSection(closedItems, stateName)}
 ${bookVisitSection({ state: stateName })}
 ${ebookBuySection({ esc })}
 
@@ -1608,7 +1787,7 @@ ${stateGuides.map((p) => `    <li><a href="${p.href}">${esc(p.label)}</a></li>`)
 ${stateName === 'Missouri' ? missouriIceSection(items) : ''}
 <section class="hub-block prose" aria-labelledby="planning">
   <h2 id="planning">Planning an ice skating trip in ${esc(stateName)}</h2>
-  <p>Most rinks split their ice between public skating, hockey, figure skating and lessons, so a rink can be open all day with only a few hours of public skate. Of the ${n} ${plural(n, 'rink', 'rinks')} we list in ${esc(stateName)}, ${withHours} publish opening hours on Google and ${sundayCount} list Sunday hours. Use those as a starting point, then check the rink's own session calendar.</p>
+  <p>Most rinks split their ice between public skating, hockey, figure skating and lessons, so a rink can be open all day with only a few hours of public skate. Of the ${n} open ${plural(n, 'rink', 'rinks')} we list in ${esc(stateName)}, ${withHours} publish opening hours on Google and ${sundayCount} list Sunday hours. Use those as a starting point, then check the rink's own session calendar.</p>
   ${stateName === 'Colorado' ? '<p>December skaters around Denver should start with <a href="/blog/ice-skating-near-denver-this-winter/">ice skating near Denver this winter</a>. It uses The Rink at Belmar\'s published season dates and links the other rinks within 30 miles of downtown.</p>' : ''}
   ${holidayGuideBlurb(stateName)}
   <p>${outdoorish ? `${outdoorish} ${esc(stateName)} ${plural(outdoorish, 'listing describes itself', 'listings describe themselves')} as outdoor or seasonal. Outdoor ice depends on the weather, so check for closures on mild or rainy days.` : `None of the rinks we list in ${esc(stateName)} describe themselves as outdoor or seasonal, so plan on indoor ice. Indoor rinks stay cold, so bring layers even in summer.`} ${countOf('skate-rentals') ? `${countOf('skate-rentals')} ${plural(countOf('skate-rentals'), 'rink mentions', 'rinks mention')} skate rental in ${plural(countOf('skate-rentals'), 'its', 'their')} listing.` : 'Most public rinks rent skates, but call ahead if you need a particular size.'}</p>
@@ -1628,10 +1807,10 @@ ${neighbors.map((st) => `    <li><a href="${statePath(st)}"><span>${esc(st)}</sp
 
   const jsonld = [
     { '@type': 'CollectionPage', name: meta.title, description: meta.description, url: SITE_URL + path, dateModified: DATA_DATE },
-    itemListJsonLd(items),
+    itemListJsonLd(items, items.length),
     faqJsonLd(faqItems),
   ];
-  writePage(path, render(meta, withBottomAd(body), { jsonld, scripts: listToolScripts() }));
+  writePage(path, render(meta, withBottomAd(body), { jsonld, scripts: `${listToolScripts()}\n${mapScripts()}` }));
   addToSitemap(path, '0.9', DATA_DATE);
   pageIndex.push({ path, title: `Ice skating in ${stateName}`, group: 'States' });
 
