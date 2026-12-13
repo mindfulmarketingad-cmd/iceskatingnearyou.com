@@ -2487,5 +2487,262 @@
         "a": "Shoreline Aquatic Park is about 0.19 miles away, Rainbow Harbor about 0.24 miles, the Aquarium of the Pacific about 0.28 miles at 100 Aquarium Way, Shoreline Village about 0.34 miles, and the Queen Mary about 0.77 miles at 1126 Queens Highway. The aquarium homepage showed 9:00 a.m. to 4:30 p.m. PST and did not label it as a weekly grid. The Queen Mary homepage did not print tour hours."
       }
     ]
+  },
+  "ChIJBRTapFwIW1MROgUD9Sb-jjg": {
+    "rink": "Butte Community Ice Center",
+    "checked": "2026-12-13",
+    "checkedLabel": "Dec 13, 2026",
+    "operatorUrl": "https://southwestmt.com/listings/butte-community-ice-center/",
+    "operatorLabel": "the Southwest Montana listing",
+    "intro": "Butte Community Ice Center is the indoor rink at 1700 Wall Street in Butte, Montana. This page uses the Southwest Montana tourism listing, the Butte Amateur Hockey Association pages, and a December 5, 2024 NBC Montana article. coppercitykings.org/iceschedule did not load on December 13, 2026. No admission price and no public-skate clock time are published below, because none of those pages printed one.",
+    "glance": [
+      {
+        "label": "Address",
+        "value": "1700 Wall Street, Butte. ZIP 59701 on the hockey association page and on Google. ZIP 59702 on the Southwest Montana listing."
+      },
+      {
+        "label": "Phones",
+        "value": "406-498-8313 on the hockey association page and Google. 406-782-2901 on the Southwest Montana listing."
+      },
+      {
+        "label": "Public skate",
+        "value": "Sundays, per Southwest Montana. No clock time on that page. Hours: Varies."
+      },
+      {
+        "label": "Admission",
+        "value": "Not published on the pages checked December 13, 2026."
+      },
+      {
+        "label": "Season on the tourism listing",
+        "value": "Ice available October to early April. Opened December 2001."
+      }
+    ],
+    "prices": {
+      "intro": "No admission price, rental price, or party price was on the Southwest Montana listing, the Butte Amateur Hockey Association pages, or the December 5, 2024 NBC Montana article when those pages were read on December 13, 2026. A figure that a search summary attributed to discoveringmontana.com was not on that site's Butte section when it was checked for this research, so it is not printed here.",
+      "notes": [
+        "Southwest Montana says skate rentals are available and does not print a rate.",
+        "Learn to Skate session 1 on the Butte Amateur Hockey Association page is titled 26-27 and says J & C Body Shop sponsored it so there was no cost for kids participating. Registration for session 1 is closed. That is a class, not a public-skate ticket.",
+        "The December 5, 2024 NBC Montana article said skating and rentals were free on listed dates in late December 2024 and on January 1. That article is not a 2026 price."
+      ],
+      "sources": [
+        {
+          "label": "Southwest Montana listing",
+          "url": "https://southwestmt.com/listings/butte-community-ice-center/"
+        },
+        {
+          "label": "BAHA Learn to Skate",
+          "url": "https://www.buttehockey.com/program/learn-to-skate/36444"
+        },
+        {
+          "label": "NBC Montana, Dec 5, 2024",
+          "url": "https://nbcmontana.com/news/local/free-skating-free-rentals-at-butte-community-ice-center"
+        }
+      ]
+    },
+    "hours": {
+      "intro": "Southwest Montana's listing, checked December 13, 2026, says public skating is offered Sundays and that hours vary. It does not print a Sunday start or end time. The same listing says the ice surface is available from October to early April. Google's October 8, 2026 import lists 9:00 a.m. to 5:00 p.m. every day. Those rows are labeled as the Google building hours, not as public skate. coppercitykings.org/iceschedule did not load on December 13, 2026, so this page does not turn an aggregator schedule into the official grid. Structured opening hours are omitted on purpose.",
+      "rows": [
+        {
+          "days": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday"
+          ],
+          "value": "No public-skate time published. Google lists 9:00 a.m. to 5:00 p.m."
+        },
+        {
+          "days": [
+            "sunday"
+          ],
+          "value": "Public skating offered (Southwest Montana). No clock time. Google lists 9:00 a.m. to 5:00 p.m."
+        }
+      ],
+      "noStructuredHours": true,
+      "summary": "Public skating is offered Sundays. No clock time is published. Google lists 9:00 a.m. to 5:00 p.m. daily.",
+      "googleNote": "The Google hours are the October 8, 2026 import. Southwest Montana says hours vary. The 9-to-5 string is not a public-skate session.",
+      "sources": [
+        {
+          "label": "Southwest Montana listing",
+          "url": "https://southwestmt.com/listings/butte-community-ice-center/"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "building",
+        "heading": "The rink, from the tourism listing",
+        "paragraphs": [
+          "Southwest Montana says the center opened in December 2001. It calls the rink the home of the Copper City Kings youth hockey program and the Butte Rough Riders junior hockey club. It says the center hosts state hockey tournaments, adult hockey, and figure skating.",
+          "The ice is regulation 85 feet by 200 feet and is available from October to early April. The facility can be rented for birthday parties, receptions, and trade shows. The listing does not print those rental rates. Skate rentals are available. The center has a full-line hockey shop, a concession stand, a game room, and seven locker rooms. Seating is 350, expandable to 700."
+        ],
+        "sources": [
+          {
+            "label": "Southwest Montana listing",
+            "url": "https://southwestmt.com/listings/butte-community-ice-center/"
+          }
+        ]
+      },
+      {
+        "id": "holiday-2024",
+        "heading": "Holiday free skate last reported for 2024",
+        "paragraphs": [
+          "NBC Montana's article dated December 5, 2024 says Butte-Silver Bow Parks and Recreation and Butte Amateur Hockey Association offered free skating and free skate rentals. The date lines do not print a year. The article's own date is December 5, 2024, so treat the list as that holiday, not as a 2026 schedule.",
+          "Times in the article: December 23, 24, 26, 27, 30, and 31, and January 1, 1:30 p.m. to 3:30 p.m. December 28, 2:45 p.m. to 4:45 p.m. December 29, 2:15 p.m. to 4:15 p.m. Questions in the article go to Parks and Recreation at 406-497-6571 or the ice center at 406-498-8313. Ask the rink whether a 2026 holiday free skate is planned. This page does not have one."
+        ],
+        "sources": [
+          {
+            "label": "NBC Montana, Dec 5, 2024",
+            "url": "https://nbcmontana.com/news/local/free-skating-free-rentals-at-butte-community-ice-center"
+          }
+        ]
+      }
+    ],
+    "parking": {
+      "parking": [
+        "Google's October 8, 2026 import lists a wheelchair accessible parking lot and a wheelchair accessible entrance. It does not list a parking price.",
+        "No page read on December 13, 2026 said whether the lot is free, metered, or limited to hockey families."
+      ],
+      "transit": [
+        "A bus route to the rink was not confirmed on December 13, 2026. Butte-Silver Bow Transit is not quoted here."
+      ],
+      "access": [
+        "Google's October 8, 2026 import lists a wheelchair accessible entrance and a wheelchair accessible parking lot.",
+        "The same import lists credit cards and debit cards."
+      ],
+      "sources": [
+        {
+          "label": "Google listing, imported Oct 8, 2026",
+          "url": "https://www.google.com/maps/place/Butte+Community+Ice+Center/@45.9989509,-112.5139999,14z/data=!4m8!1m2!2m1!1sButte+Community+Ice+Center!3m4!1s0x535b085ca4da1405:0x388efe26f503053a!8m2!3d45.9989509!4d-112.5139999"
+        }
+      ]
+    },
+    "programs": [
+      {
+        "title": "Learn to Skate",
+        "text": "The Butte Amateur Hockey Association page titled 26-27 Learn to Skate Session 1, checked December 13, 2026, says the program is for beginning skaters, with a low skater-to-coach ratio and groups by ability. Coaches and volunteers are registered with USA Hockey through the association. Parents and other family members are not allowed on the ice. The page says to arrive 30 minutes early the first day and 15 to 30 minutes early after that, and it spells the last word \"than.\" It says to wear mittens, snow pants or sweats, and a bike helmet. The first 10 minutes are free time, then skills, then 10 minutes of games. Session 1 dates on the page, without a year on each line: Thursday 9/24, 5:00 p.m. to 6:00 p.m.; Sunday 9/27, 2:00 p.m. to 3:00 p.m.; Thursday 10/1, 5:00 p.m. to 6:00 p.m.; Sunday 10/4, 10:00 a.m. to 11:00 a.m.; pizza party Sunday 10/4, 11:15 a.m. to 11:45 a.m. J & C Body Shop sponsored session 1, so there was no cost for kids participating. The page says registration for session 1 is closed and to look for session 2 registration next month. That sentence was still on the page on December 13, 2026, after the September and October dates. Contact Toni Byrne at missbisch@yahoo.com. The page says public skates are when family can join the skater on the ice."
+      },
+      {
+        "title": "Youth hockey",
+        "text": "The Butte Amateur Hockey Association calendar page says the program teaches fundamentals and that players can continue on age-specific teams from 6U through high school, in a league affiliated with the Montana Amateur Hockey Association and USA Hockey's Northern Plains District. The site menu lists Butte Jr. Irish teams. The same site menu lists Copper City Adult Hockey and the Copper City Curling Club. Southwest Montana, not that calendar page, is the source for the Copper City Kings youth program and the Butte Rough Riders junior club."
+      }
+    ],
+    "amenities": [
+      "Regulation 85-by-200-foot ice, October to early April, per Southwest Montana.",
+      "Skate rentals available. No rental price was published.",
+      "Full-line hockey shop, concession stand, game room, and seven locker rooms.",
+      "Seating 350, expandable to 700.",
+      "The building can be rented for birthday parties, receptions, and trade shows. No package price was published.",
+      "Google's October 8, 2026 import: 4.3 stars from 114 reviews."
+    ],
+    "food": {
+      "intro": "Distances are straight-line miles from the rink pin at 1700 Wall Street to OpenStreetMap points returned by Nominatim on December 13, 2026. They are not driving miles. Hours and prices for these restaurants were not checked.",
+      "items": [
+        {
+          "name": "Casagranda's Steakhouse",
+          "address": "801 Utah Avenue, Butte, MT 59701",
+          "distance": "About 0.9 miles",
+          "note": "OpenStreetMap lists it as a restaurant in South Butte."
+        },
+        {
+          "name": "Uptown Cafe",
+          "address": "47 East Broadway Street, Butte, MT 59701",
+          "distance": "About 1.4 miles",
+          "note": "OpenStreetMap lists it as a cafe in Uptown."
+        },
+        {
+          "name": "SoHo Asian Cuisine",
+          "address": "60 East Broadway Street, Butte, MT 59701",
+          "distance": "About 1.4 miles",
+          "note": "OpenStreetMap name. A shorter search name is Soho on East Broadway."
+        },
+        {
+          "name": "Taco Del Sol",
+          "address": "146 West Park Street, Butte, MT 59701",
+          "distance": "About 1.5 miles",
+          "note": "OpenStreetMap lists it as a restaurant in Uptown."
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Distances are straight-line miles from the rink pin to OpenStreetMap points returned by Nominatim on December 13, 2026. They are not driving miles. Attraction hours were not checked.",
+      "items": [
+        {
+          "name": "Berkeley Pit Viewing Stand",
+          "address": "Shields Avenue, Butte",
+          "distance": "About 0.9 miles",
+          "note": "OpenStreetMap lists a viewpoint. No street number was on that point."
+        },
+        {
+          "name": "Copper King Mansion",
+          "address": "219 West Granite Street, Butte, MT 59701",
+          "distance": "About 1.7 miles",
+          "note": "OpenStreetMap lists it as a museum in Uptown. The straight-line distance is about 1.65 miles, rounded here to 1.7."
+        },
+        {
+          "name": "World Museum of Mining",
+          "address": "155 Mining Museum Road, Butte, MT 59701",
+          "distance": "About 2.5 miles",
+          "note": "OpenStreetMap lists it as a museum."
+        },
+        {
+          "name": "Our Lady of the Rockies",
+          "address": "OpenStreetMap point on the Continental Divide Trail",
+          "distance": "About 3.3 miles",
+          "note": "The straight-line distance is about 3.25 miles, rounded here to 3.3. The point is east of the rink. No street address was on that point."
+        }
+      ]
+    },
+    "confirm": [
+      "Public-skate clock times. The official schedule page at coppercitykings.org/iceschedule did not load on December 13, 2026. A schedule aggregator (Rinkhopper) lists Sunday, December 13 and Sunday, December 20, 2026, 12:30 p.m. to 2:00 p.m. MT, price at the rink, and lists December 6 as 12:00 p.m. to 1:30 p.m. That aggregator says the schedule is not verified yet and places the rink in Boulder, Montana. Do not treat it as the rink's calendar.",
+      "Admission and skate-rental prices for a public session.",
+      "Whether a free holiday skate runs in December 2026 or on January 1, 2027. The only free-skate list found is the December 5, 2024 article.",
+      "Birthday, reception, and trade-show rental prices.",
+      "Parking cost. A lot is implied by Google's accessible-parking attribute, not priced.",
+      "Transit. Butte-Silver Bow Transit was not verified.",
+      "Whether public skaters can use the seven locker rooms, whether a helmet is required for public skate, and whether outside skates are allowed. The bike-helmet line is on the Learn to Skate page, not on a public-skate rules page.",
+      "Which phone to use if 406-498-8313 and 406-782-2901 both still answer, and which ZIP to put in a GPS pin if 59701 and 59702 disagree."
+    ],
+    "contact": {
+      "phone": "406-498-8313",
+      "phoneNote": "Butte Amateur Hockey Association and the Google listing. Southwest Montana also prints 406-782-2901",
+      "email": "admin@coppercitykings.org"
+    },
+    "faqs": [
+      {
+        "q": "Does Butte Community Ice Center have public skating?",
+        "a": "Southwest Montana's listing, checked December 13, 2026, says public skating is offered Sundays. It also says hours vary. It does not print a Sunday clock time. Google lists 9:00 a.m. to 5:00 p.m. every day, which is not labeled as the public skate."
+      },
+      {
+        "q": "How much does it cost to skate in Butte?",
+        "a": "No admission or rental price was on the pages read on December 13, 2026. Learn to Skate session 1 was free for participating kids because J & C Body Shop sponsored it, and registration for that session is closed. That is not a public-skate ticket. The December 5, 2024 NBC Montana article described free skating and free rentals for that holiday only."
+      },
+      {
+        "q": "Is there a free holiday skate at Butte Community Ice Center in 2026?",
+        "a": "Not confirmed. NBC Montana's December 5, 2024 article listed free skating and free rentals on December 23, 24, 26, 27, 28, 29, 30, and 31 and on January 1, mostly 1:30 p.m. to 3:30 p.m., with different times on December 28 and 29. The article does not print the year on those date lines. Ask the rink, or Parks and Recreation at 406-497-6571, about 2026."
+      },
+      {
+        "q": "When is Learn to Skate in Butte?",
+        "a": "The 26-27 Session 1 page lists Thursday 9/24 from 5:00 p.m. to 6:00 p.m., Sunday 9/27 from 2:00 p.m. to 3:00 p.m., Thursday 10/1 from 5:00 p.m. to 6:00 p.m., and Sunday 10/4 from 10:00 a.m. to 11:00 a.m., plus a pizza party that Sunday. Registration is closed. The page still says session 2 registration is next month. Contact Toni Byrne at missbisch@yahoo.com. Wear mittens, snow pants or sweats, and a bike helmet. Only association volunteers are allowed on the ice."
+      },
+      {
+        "q": "Where do I park at Butte Community Ice Center?",
+        "a": "Google's October 8, 2026 import lists a wheelchair accessible parking lot and does not list a fee. No page read on December 13, 2026 priced the lot. Call 406-498-8313 or 406-782-2901 before you assume parking is free."
+      },
+      {
+        "q": "What is there to eat near the rink?",
+        "a": "Straight-line from the rink pin to OpenStreetMap points on December 13, 2026: Casagranda's Steakhouse at 801 Utah Avenue is about 0.9 miles, Uptown Cafe at 47 East Broadway is about 1.4 miles, SoHo Asian Cuisine at 60 East Broadway is about 1.4 miles, and Taco Del Sol at 146 West Park Street is about 1.5 miles. Restaurant hours were not checked."
+      },
+      {
+        "q": "What else is near Butte Community Ice Center?",
+        "a": "Berkeley Pit Viewing Stand is about 0.9 miles, Copper King Mansion at 219 West Granite Street is about 1.7 miles, the World Museum of Mining at 155 Mining Museum Road is about 2.5 miles, and the OpenStreetMap point for Our Lady of the Rockies is about 3.3 miles. Distances are straight-line. Attraction hours were not checked."
+      },
+      {
+        "q": "What phone number should I call?",
+        "a": "Butte Amateur Hockey Association and Google list 406-498-8313 at 1700 Wall Street, Butte, MT 59701. Southwest Montana lists 406-782-2901, email admin@coppercitykings.org, and ZIP 59702. The 2024 NBC Montana article also lists Parks and Recreation at 406-497-6571. The schedule site coppercitykings.org/iceschedule did not load on December 13, 2026."
+      }
+    ]
   }
 }
