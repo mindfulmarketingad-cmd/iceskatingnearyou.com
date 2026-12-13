@@ -46,54 +46,59 @@ Confirmed from Vercel project `iceskatingnearyou.com` (`prj_wMadVo8IpzDktbi25xoO
 
 ## Baseline
 
-Source: Search Console export `gsc-2026-12-12.json` for `sc-domain:iceskatingnearyou.com`. Current window 2026-11-13 to 2026-12-10 versus prior window 2026-10-16 to 2026-11-12. Page and query tables are the top 1,000 rows each window. This export has no page+query table. The totals below are the property totals. The 2026-12-11 baseline (742 clicks, 133,698 impressions, position 17.0) is retired.
+Source: Search Console export `gsc-2026-12-13.json` for `sc-domain:iceskatingnearyou.com`. Current window 2026-11-14 to 2026-12-11 versus prior window 2026-10-17 to 2026-11-13. Page table is the top 500 rows. Query table is the top 1,000. This export has no page+query table. The totals below are the property totals. The 2026-12-12 baseline (749 clicks, 133,799 impressions, position 17.3) is retired.
 
-- Clicks 749 vs 394 (+90%). Impressions 133,799 vs 75,681 (+77%). Average position 17.3 vs 12.2. CTR about 0.56% vs 0.52%.
-- Position got worse while impressions rose. The extra impressions are still broad "near me" queries.
+- Clicks 750 vs 429 (+75%). Impressions 133,157 vs 82,096 (+62%). Average position 17.4 vs 12.5. CTR about 0.56% vs 0.52%.
+- Position got worse while impressions rose. The extra impressions are still broad "near me" queries. `/outdoor-ice-skating/` is still absent from the top 500 pages. Ice Palace Hawaii dropped out of the top 500.
 
 ### Top pages in the current window
 
 | Impr. | Clicks | CTR | Pos. | URL |
 | ---: | ---: | ---: | ---: | --- |
-| 1,633 | 7 | 0.43% | 9.2 | `/california/turlock/fields-of-ice-outdoor-seasonal-ice-skating-rink/` |
-| 1,582 | 2 | 0.13% | 9.2 | `/colorado/lakewood/the-rink-at-belmar/` |
-| 1,368 | 6 | 0.44% | 11.2 | `/states/north-carolina/` |
-| 1,170 | 1 | 0.09% | 7.6 | `/blog/ice-skating-with-kids/` |
-| 1,047 | 3 | 0.29% | 10.5 | `/kansas/leawood/the-ice-at-park-place/` |
-| 971 | 38 | 3.91% | 7.7 | `/new-york/tuxedo-park/the-village-at-tuxedo-reserve/` |
-| 909 | 3 | 0.33% | 10.7 | `/california/city-of-atwater/the-rink-at-castle/` |
-| 772 | 0 | 0.00% | 14.8 | `/hawaii/honolulu/ice-palace-hawaii/` |
+| 1,663 | 9 | 0.54% | 9.2 | `/california/turlock/fields-of-ice-outdoor-seasonal-ice-skating-rink/` |
+| 1,583 | 2 | 0.13% | 9.2 | `/colorado/lakewood/the-rink-at-belmar/` |
+| 1,479 | 6 | 0.41% | 11.2 | `/states/north-carolina/` |
+| 1,204 | 1 | 0.08% | 7.2 | `/blog/ice-skating-with-kids/` |
+| 1,036 | 3 | 0.29% | 10.6 | `/kansas/leawood/the-ice-at-park-place/` |
+| 970 | 34 | 3.51% | 7.8 | `/new-york/tuxedo-park/the-village-at-tuxedo-reserve/` |
+| 923 | 3 | 0.33% | 10.7 | `/california/city-of-atwater/the-rink-at-castle/` |
+| 856 | 5 | 0.58% | 20.4 | `/states/virginia/` |
+| 762 | 2 | 0.26% | 17.4 | `/pennsylvania/reading/body-zone-sports-and-wellness-complex/` |
 
-Belmar was rewritten on the morning of 2026-12-09. This window includes a few days after that rewrite. The page is still 1,582 impressions at 0.13% CTR. Do not rewrite it again unless the operator page changes. Downtown Cuyahoga Falls was not in the top 1,000 pages.
+Belmar was rewritten on the morning of 2026-12-09. The page is still 1,583 impressions at 0.13% CTR. Do not rewrite it again unless the operator page changes. Downtown Cuyahoga Falls was not in the top 500. Ice Palace Hawaii was not in the top 500. Virginia rose to 856 impressions at position 20.4. Body Zone in Reading is 762 impressions at 0.26% CTR, position 17.4.
 
 ### Top queries
 
 | Impr. | Clicks | CTR | Pos. | Query |
 | ---: | ---: | ---: | ---: | --- |
-| 2,621 | 15 | 0.57% | 9.7 | ice skating near me |
-| 657 | 2 | 0.30% | 8.8 | ice rinks near me |
-| 554 | 2 | 0.36% | 8.1 | ice rink near me |
-| 534 | 1 | 0.19% | 11.0 | ice skating |
-| 460 | 2 | 0.43% | 8.2 | ice skating rinks near me |
-| 438 | 5 | 1.14% | 7.8 | ice skating rink near me |
-| 436 | 2 | 0.46% | 9.7 | outdoor ice skating near me |
-| 386 | 1 | 0.26% | 9.7 | belmar ice rink |
+| 2,496 | 14 | 0.56% | 9.8 | ice skating near me |
+| 656 | 2 | 0.30% | 8.8 | ice rinks near me |
+| 586 | 2 | 0.34% | 8.1 | ice rink near me |
+| 479 | 2 | 0.42% | 10.9 | ice skating |
+| 473 | 2 | 0.42% | 8.2 | ice skating rinks near me |
+| 448 | 5 | 1.12% | 7.9 | ice skating rink near me |
+| 435 | 2 | 0.46% | 9.7 | outdoor ice skating near me |
+| 371 | 1 | 0.27% | 9.8 | belmar ice rink |
 | 146 | 2 | 1.37% | 7.6 | indoor ice skating near me |
-| 124 | 1 | 0.81% | 12.5 | public ice skating near me |
+| 120 | 1 | 0.83% | 12.7 | public ice skating near me |
+| 80 | 1 | 1.25% | 6.5 | herbert wells ice rink public skate hours |
+| 54 | 1 | 1.85% | 8.5 | ice skating near me open now |
 
-This export has no page+query rows, so landing pages for those queries are not restated. "Outdoor ice skating near me" rose from 103 to 436 impressions. "Indoor ice skating near me" was 146 impressions at position 7.6 and had none in the prior window. "Public ice skating near me" was 124 impressions at position 12.5, up from 36. The national outdoor guide still had no rows. `/blog/public-skating-sessions-explained/` had 636 impressions at position 8.8. Do not write a second generic hours guide. "Holiday ice skating near me" was 32 impressions at position 8.3. "Christmas ice skating near me" was 14 impressions at position 7.5.
+This export has no page+query rows, so landing pages for those queries are not restated. "Outdoor ice skating near me" is 435 impressions at position 9.7. The national outdoor guide still had no rows in the top 500. State outdoor tag pages did: Illinois 562 impressions at position 38.3, Ohio 401 at 31.0, North Carolina 352 at 23.3, Kentucky 177 at 14.8. `/blog/public-skating-sessions-explained/` had 645 impressions at position 9.0. Do not write a second generic hours guide. "Holiday ice skating near me" was 32 impressions at position 8.3. "Christmas ice skating near me" was 14 impressions at position 7.5. "Ice skating near me open now" was 54 impressions at position 8.5. "Ice skating classes near me" was not in the top 1,000 queries. "Herbert wells ice rink public skate hours" was 80 impressions at position 6.5.
 
 ### Striking distance and weak CTR
 
 Position 5 to 20 with real impressions is still where the clicks are. CTR on the biggest URLs is under 1%:
 
-- Belmar, 1,582 impressions, 0.13% CTR, position 9.2. Do not rewrite it again unless the operator page changes.
-- Fields of Ice, 1,633 impressions, 0.43% CTR, position 9.2. Enriched 2026-12-11. Do not rewrite it again unless the operator page changes.
-- North Carolina, 1,368 impressions, 0.44% CTR, position 11.2. The state description already names Charlotte, Greensboro, and Raleigh. Do not rewrite that description unless a newer export shows the snippet failed.
-- `/blog/ice-skating-with-kids/`, 1,170 impressions, 0.09% CTR, position 7.6. This export has no page+query rows for it. Leave it.
-- The Ice at Park Place, 1,047 impressions, 0.29% CTR, position 10.5. Updated 2026-12-11.
-- The Rink at Castle, 909 impressions, 0.33% CTR, position 10.7. Updated 2026-12-12.
-- Ice Palace Hawaii, 772 impressions, 0 clicks, position 14.8. The public-skate hours page did not print a day grid on December 12, 2026.
+- Belmar, 1,583 impressions, 0.13% CTR, position 9.2. Do not rewrite it again unless the operator page changes.
+- Fields of Ice, 1,663 impressions, 0.54% CTR, position 9.2. Enriched 2026-12-11. Do not rewrite it again unless the operator page changes.
+- North Carolina, 1,479 impressions, 0.41% CTR, position 11.2. The state description already names Charlotte, Greensboro, and Raleigh. Do not rewrite that description unless a newer export shows the snippet failed.
+- `/blog/ice-skating-with-kids/`, 1,204 impressions, 0.08% CTR, position 7.2. This export has no page+query rows for it. Leave it.
+- The Ice at Park Place, 1,036 impressions, 0.29% CTR, position 10.6. Updated 2026-12-11.
+- The Rink at Castle, 923 impressions, 0.33% CTR, position 10.7. Updated 2026-12-12.
+- Ice Palace Hawaii was not in the top 500 pages in the window ending 2026-12-11. Do not treat the old 772-impression row as current.
+- Body Zone in Reading, 762 impressions, 0.26% CTR, position 17.4. Queries include "body zone ice skating" (105 impressions, 0 clicks, position 14.3) and "body zone public skating" (88 impressions, 0 clicks, position 12.1).
+- Virginia, 856 impressions, 0.58% CTR, position 20.4.
 - Review queries are a separate weak-CTR set. "Bayville winter wonderland reviews" was 87 impressions at position 11.2 with 0 clicks. "Brewster ice arena reviews" was 52 impressions at position 9.4. The default rink lede now includes the Google rating.
 
 ## Backlog
@@ -106,9 +111,9 @@ Status values: `ready`, `shipped`, `blocked`. Ship from the top of each list. Re
 | --- | --- | --- |
 | S1 | shipped 2026-12-09 | Rink titles and meta descriptions now say "ice skating" when the business name does not. See `rinkPageTitle` in `scripts/build.mjs`. |
 | S2 | shipped 2026-12-09 | State-hub descriptions now name the cities with the most listings and say "ice rinks near you". North Carolina (1,221 impr., 0.49% CTR, pos. 10.8) is the largest hub in the new export. See `stateHubDescription` in `scripts/build.mjs`. |
-| S3 | ready | Hours queries at positions 5 to 10. Herbert Wells (77 impr., "public skate hours"), Grant Park hours (24), Butte schedule (22). Only rewrite the hours block when a primary source distinguishes public skate from building hours. Do not put "public skate hours" in a title if the only source is the Google weekly string. |
+| S3 | ready | Hours queries still open after Herbert Wells shipped as U3 on 2026-12-13: Amelia Park public skate hours (22 impr., position 9.8), Brady's Run public skate hours (21 plus 11). Grant Park and Butte are already enriched. Only rewrite the hours block when a primary source distinguishes public skate from building hours. Do not put "public skate hours" in a title if the only source is the Google weekly string. |
 | S4 | shipped 2026-12-12 | Default rink ledes and the front of default meta descriptions now include the Google rating. "Bayville winter wonderland reviews" was 87 impressions, 0 clicks, position 11.2. Custom rink notes keep their own lede and description. Titles were left alone so "ice skating" stays first. |
-| S5 | ready | `/outdoor-ice-skating/` got no rows in this export while `/find/outdoor-ice-rinks/new-jersey/` took "outdoor ice skating near me" (41 of the 50 impressions). Inspect indexation and internal links before creating a second national URL. |
+| S5 | shipped 2026-12-13 | `/outdoor-ice-skating/` still had no rows in the top 500 while state outdoor tag pages did. Every outdoor find page now links to that national guide and says the tag list is not the wording-checked list. No second national URL. |
 | S6 | ready | Apex leftovers. 73 impressions, mostly redirected `/blog/best-*-in-<state>/` URLs. The 301 is already in place. Use Search Console URL inspection later if www replacements are not being swapped in. Not a code change by itself. Kentucky's outdoor find page still has an apex row in the 2026-12-10 export. |
 | S7 | shipped 2026-12-10 | Outdoor and indoor find titles now say "ice skating". "Outdoor ice skating near me" was 437 impressions at position 9.7 and was landing on state find pages titled "Outdoor Ice Rinks". "Indoor ice skating near me" was 144 impressions at position 7.3. See `findQueryLabel` in `scripts/build.mjs`. |
 | S8 | shipped 2026-12-11 | Lessons find titles, H1s, and descriptions now say "Ice Skating Classes". "Ice skating classes near me" was 1,153 impressions, 0 clicks, position 7.9, and Maryland's lessons page alone had 599 impressions at position 7.0. See `findQueryLabel` in `scripts/build.mjs`. |
@@ -119,7 +124,7 @@ Status values: `ready`, `shipped`, `blocked`. Ship from the top of each list. Re
 | --- | --- | --- |
 | U1 | shipped 2026-12-09 | `/colorado/lakewood/the-rink-at-belmar/`. Season copy, operator URL, and query title. Note stays in `scripts/lib/rink-notes.mjs`. |
 | U2 | shipped 2026-12-09 | `/california/turlock/fields-of-ice-outdoor-seasonal-ice-skating-rink/`. In the full export: 1,574 impr., 0.44% CTR, pos. 9.1. Queries include "fields of ice" (234), "turlock ice skating rink" (49), "fields of ice reviews" (27 at pos. 5.1), "ram farms ice skating" (33). Note stays in `scripts/lib/rink-notes.mjs`. |
-| U3 | ready | `/maryland/college-park/herbert-wells-ice-rink/`. In the 2026-12-12 export the query "herbert wells ice rink public skate hours" is 79 impr. at pos. 6.3. The Prince George's County page checked December 12, 2026 prints October 2026–April 2027 public skating hours separate from office hours: https://www.pgparks.com/facilities/herbert-w-wells-ice-rink-building Re-read that page before publishing. Not shipped on 2026-12-12 because the named striking-distance update was The Rink at Castle. |
+| U3 | shipped 2026-12-13 | `/maryland/college-park/herbert-wells-ice-rink/`. The county page re-read December 13, 2026 prints October 2026–April 2027 public skating hours separate from office hours. The query was 80 impressions at position 6.5. Google's weekly string is the office hours and is not in JSON-LD. |
 | U4 | ready | `/states/north-carolina/`. 1,221 impr., 0.49% CTR, pos. 10.8. S2 already changed the description. Do not rewrite the title again unless a newer export shows the new snippet failed. |
 | U5 | shipped 2026-12-10 | `/states/missouri/`. In the 2026-12-10 export: 747 impr., 5 clicks, 0.67% CTR, pos. 19.7 (was 240 impr. at pos. 10.3). Title and the S2 description were left alone. The body now has an "Ice skating in Missouri" section from the directory's own listings. The old `/blog/best-ice-skating-rinks-in-missouri/` URL still had 183 impr. at pos. 16.7 and already 301s here. |
 | U6 | shipped 2026-12-09 | `/new-york/tuxedo-park/the-village-at-tuxedo-reserve/`. Fully enriched (see Enriched listings). 47 clicks and 1,002 impr. in the 28 days to 2026-12-08, the top listing page by clicks. |
@@ -141,6 +146,7 @@ Status values: `ready`, `shipped`, `blocked`. Ship from the top of each list. Re
 | N6 | shipped 2026-12-09 | `/blog/holiday-ice-skating-december-2026/`. "Holiday ice skating near me" (32 impr., pos. 8.7) had no dedicated page. December 2026 openings that are missing from the October import are quoted from operator or news pages checked December 9, 2026. |
 | N7 | shipped 2026-12-10 | `/blog/outdoor-ice-skating-central-iowa-december-2026/`. Ames ice skating queries were at positions 37 to 80, and the national outdoor guide still had no rows. The page quotes city sites checked December 10, 2026 and KCCI's December 2, 2026 list. It is not a second national outdoor URL. Herbert Wells stays on its existing rink URL (77 impr., pos. 6.2 for "public skate hours"). Do not add a second hours URL. |
 | N8 | shipped 2026-12-12 | `/blog/holiday-ice-skating-southern-california-2026/`. Christmas week hours. "Christmas ice skating near me" was 14 impr. at pos. 7.5. The page quotes Pershing Square and L.A. LIVE, checked December 12, 2026. It is not a second national outdoor URL. |
+| N9 | shipped 2026-12-13 | `/blog/christmas-ice-skating-washington-dc-2026/`. "Christmas ice skating near me" was still 14 impressions at position 7.5, and Virginia's state page was 856 impressions at position 20.4. The page quotes The Wharf, Reston, and Cameron Run, checked December 13, 2026. It is not a second national outdoor URL. |
 
 ## Enriched listings
 
@@ -152,7 +158,7 @@ How it works:
 - Title, description, lede and the address, hours and phone FAQs still go in `scripts/lib/rink-notes.mjs` for the same place id. Keep the title at 60 characters or fewer and the description at 150 to 160.
 - Every block carries source links. Put anything that no public page confirms under `confirm` so the page tells visitors to ask the rink. Do not publish template placeholders from operator sites (a page that still says `[OPEN]` or `$[ ]` is not a source).
 - Keep the ad slots as they are. The enriched sections sit above the existing mid ad.
-- Pick the next rink from the Search Console page report (28 days, individual listing pages only, no hubs or guides). LA Kings Holiday Ice at Pike Outlets was enriched on 2026-12-12 (6 clicks / 237 impressions). Next: Butte Community Ice Center, Chico CA (6 / 179 in the window ending 2026-12-10); Bobby Hull Ice Arena, Cicero IL (4 / 451). Do not enrich Long Beach or Fields of Ice again. North River Ames was enriched 2026-12-10. Skipped on purpose: Centennial Park Ice Skating and Volleyball Basin, Spring TX (10 / 57), which has no website, phone, rating or other sign that a rink exists. Consider a noindex or blocklist entry for it instead of enriching it.
+- Pick the next rink from the Search Console page report (28 days, individual listing pages only, no hubs or guides). Butte Community Ice Center is in Butte, Montana, not Chico, California. That earlier line was wrong. Butte was enriched on 2026-12-13 (6 clicks / 171 impressions, position 8.4, in the window ending 2026-12-11). Next: Bobby Hull Ice Arena, Cicero IL (4 clicks / 448 impressions, position 8.2). Do not enrich Long Beach, Fields of Ice, or Butte again. North River Ames was enriched 2026-12-10. Skipped on purpose: Centennial Park Ice Skating and Volleyball Basin, Spring TX (10 / 57 in an earlier window), which has no website, phone, rating or other sign that a rink exists. Consider a noindex or blocklist entry for it instead of enriching it.
 - Some operator sites block automated fetches (skatepierre.com, skatingatsilverspring.com, wintersvillage.com, thescny.org is a 2018 stub). When that happens, use tourism boards, county and city pages and dated news, label each fact with its source and date, and list the rest under `confirm`. Do not present old or unofficial prices as current.
 - Renderer options added with the second batch: `notice` (a boxed status line, used when a rink's season is unconfirmed), `operatorLabel`, `sections[]` (free paragraphs and lists), several sessions per day via `rows[].windows`, `hours.noStructuredHours` (show the table but skip JSON-LD when the schedule is last season's), optional `prices.rows`, `contact.phone`, and the `hours` block may be omitted so the Google hours stay (add `hoursCaution` in rink-notes).
 
@@ -167,6 +173,7 @@ How it works:
 | North River Seasonal Ice Skating Rink, Ames IA | `/iowa/ames/north-river-seasonal-ice-skating-rink/` | 2026-12-10 | 8 / 29 |
 | Fields of Ice, Turlock CA | `/california/turlock/fields-of-ice-outdoor-seasonal-ice-skating-rink/` | 2026-12-11 | 7 / 1,622 |
 | LA Kings Holiday Ice at The Pike Outlets, Long Beach CA | `/california/long-beach/la-kings-holiday-ice-pike-outlets/` | 2026-12-12 | 6 / 237 |
+| Butte Community Ice Center, Butte MT | `/montana/butte/butte-community-ice-center/` | 2026-12-13 | 6 / 171 |
 
 ## Daily ships
 
@@ -248,3 +255,14 @@ Search Console window: 2026-11-13 to 2026-12-10 versus 2026-10-16 to 2026-11-12.
 - Herbert Wells was not rewritten today. The Prince George's County page checked December 12, 2026 does print public skating hours separate from office hours. U3 is unblocked. Re-read https://www.pgparks.com/facilities/herbert-w-wells-ice-rink-building before publishing those hours.
 - Build: `npm test` (build, then `scripts/check.mjs`). All checks passed.
 - Next up: U3 Herbert Wells, using the county page above. Then Ice Palace Hawaii (772 impressions, 0 clicks, position 14.8). Next enrichment: Butte Community Ice Center, then Bobby Hull Ice Arena. Do not rewrite Belmar, the state-hub descriptions, Fields of Ice, or The Rink at Castle again unless the source page changes.
+
+### 2026-12-13
+
+Search Console window: 2026-11-14 to 2026-12-11 versus 2026-10-17 to 2026-11-13. Property totals: clicks 750 vs 429, impressions 133,157 vs 82,096, average position 17.4 vs 12.5. Page table is the top 500. Query table is the top 1,000. This export has no page+query table. Trends was not read. No verified Trends numbers are in this entry.
+
+- Site improvement: S5. [Outdoor ice skating near me](https://www.iceskatingnearyou.com/outdoor-ice-skating/) still had no rows in the top 500 pages. "Outdoor ice skating near me" was 435 impressions at position 9.7. State outdoor tag pages did show up: Illinois 562 impressions at position 38.3, Ohio 401 at 31.0, North Carolina 352 at 23.3, Kentucky 177 at 14.8. The national guide link on those state pages used to render only when the state already had an outdoor hub. Every outdoor find page now says the Google tag is not the wording-checked list and links to the same national guide. No second national URL. No new ad units. `ads.txt` was not changed.
+- Updated page: U3. [Herbert Wells Ice Rink](https://www.iceskatingnearyou.com/maryland/college-park/herbert-wells-ice-rink/). The query "herbert wells ice rink public skate hours" was 80 impressions at position 6.5. The Prince George's County page was re-read on December 13, 2026. Public skate for October 2026 through April 2027 is Wednesday noon to 2:00 p.m., Friday 3:00 to 5:00 p.m. and 9:30 to 11:30 p.m., Saturday 2:00 to 4:00 p.m., and Sunday 2:30 to 4:30 p.m. Closed Thanksgiving Day, Christmas Day, New Year's Day, and Easter Sunday. Office hours, which match Google, are Monday to Friday 9:00 a.m. to 7:00 p.m. and Saturday and Sunday noon to 5:00 p.m. The page says those office hours differ from public skate. Structured opening hours are omitted so the office string is not repeated in JSON-LD. Admission lines are quoted, including the header that says rental is extra and the footnote that says the group rate includes rental. Title is "Herbert Wells Ice Rink Public Skate Hours".
+- New page: N9. [Christmas ice skating near Washington, DC](https://www.iceskatingnearyou.com/blog/christmas-ice-skating-washington-dc-2026/). "Christmas ice skating near me" was 14 impressions at position 7.5. Virginia's state page was 856 impressions at position 20.4. The Wharf page says the rink opens Wednesday, December 16, 2026 and does not print weekly hours or a price. Reston prints November 10, 2026 through March 2027, with Sunday to Thursday 11:30 a.m. to 9:00 p.m. and Friday and Saturday 11:30 a.m. to 11:00 p.m., and it names extended holiday hours without a second grid. Cameron Run's old events URL redirected to Bright Nights, whose 2026 page does not mention ice. Herbert Wells is included for the Christmas Day and New Year's Day closures. westposticeskating.com, glenburnieiceskating.com, and rockvilleiceskating.com returned 403, so those hours are not quoted. Linked from the homepage hub, the District of Columbia, Virginia, and Maryland state pages, the Washington, Reston, Alexandria, and College Park city pages, the December holiday guide, the national outdoor guide, and the Wharf, Reston, Cameron Run, and Herbert Wells rink pages. In the sitemap. It is not a second national outdoor URL.
+- Enriched listing: [Butte Community Ice Center](https://www.iceskatingnearyou.com/montana/butte/butte-community-ice-center/). 6 clicks and 171 impressions, position 8.4. The rink is in Butte, Montana. The earlier "Chico CA" line was wrong. Southwest Montana says public skating is offered Sundays, hours vary, and does not print a clock time. coppercitykings.org/iceschedule did not load. Structured opening hours are omitted. No admission price is published. The December 5, 2024 NBC Montana free-skate list is labeled 2024. Learn to Skate session 1 dates and the J & C Body Shop sponsorship are from the association page, which still says session 2 registration is next month. Food and things to do use straight-line distances from the rink pin to OpenStreetMap points. ZIP 59701 and 59702, and phones 406-498-8313 and 406-782-2901, are both printed with their sources. The line "Prices and hours last checked Dec 13, 2026" is on the page.
+- Build: `npm test` (build, then `scripts/check.mjs`). All checks passed.
+- Next up: Body Zone in Reading (762 impressions, 0.26% CTR, position 17.4), then Lane Ice Center (U10, 292 impressions, position 12.2) if a light touch is still the right update. Ice Palace Hawaii was not in the top 500. Next enrichment: Bobby Hull Ice Arena, Cicero IL (4 clicks / 448 impressions). Do not rewrite Belmar, the state-hub descriptions, Fields of Ice, The Rink at Castle, or Herbert Wells again unless the source page changes. Do not enrich Butte again.

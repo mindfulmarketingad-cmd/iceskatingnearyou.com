@@ -321,6 +321,7 @@ export function nationalGuideBody(ctx) {
     findName(dc?.items || [], 'Reston') ? `${link(findName(dc.items, 'Reston'), esc)} says outdoor skating in the winter months.` : '',
     findName(dc?.items || [], 'Westpost') ? `${link(findName(dc.items, 'Westpost'), esc)} says outdoor ice and mentions artificial snowfall.` : '',
     findName(dc?.items || [], 'Cameron Run') ? `${link(findName(dc.items, 'Cameron Run'), esc)} is the winter-village listing, holiday wording rather than the word outdoor.` : '',
+    `December 13, 2026 checks of The Wharf, Reston, and the Cameron Run listing are on <a href="/blog/christmas-ice-skating-washington-dc-2026/">Christmas ice skating near Washington, DC</a>. The 2026 Bright Nights page does not mention ice skating.`,
     findName(dc?.items || [], 'Glen Burnie') ? `Glen Burnie falls inside 30 miles of downtown Washington and inside the Baltimore circle, so it is listed on the Washington page rather than on a separate Baltimore outdoor page.` : '',
   ])));
   sections.push(hubLinks(dc));
@@ -456,7 +457,7 @@ export function nationalGuideFaq(year, dataDateLabel) {
     },
     {
       q: `Are these rinks open for the ${year} holidays?`,
-      a: `The October import does not include opening dates. The December 2026 holiday page lists a few rinks whose operator or a cited news report published dates, and it tells you to confirm before you go. Hours on a rink page, if any, are from the Google listing as of ${dataDateLabel}.`,
+      a: `The October import does not include opening dates. The December 2026 holiday page lists a few rinks whose operator or a cited news report published dates. A separate page checked December 13, 2026 covers The Wharf, Reston, and Cameron Run, and it says the Cameron Run page does not mention ice. Hours on a rink page, if any, are from the Google listing as of ${dataDateLabel}, unless that rink page says otherwise.`,
     },
     {
       q: 'Why is there no outdoor page for my city?',

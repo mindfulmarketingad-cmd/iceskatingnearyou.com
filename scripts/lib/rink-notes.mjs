@@ -278,6 +278,109 @@ const NOTES = {
       { href: '/blog/holiday-ice-skating-southern-california-2026/', label: 'Holiday ice skating in Southern California' },
     ],
   },
+
+  // Herbert Wells Ice Rink, College Park, MD. County page checked 2026-12-13:
+  // https://www.pgparks.com/facilities/herbert-w-wells-ice-rink-building
+  // Public skating hours are printed separate from office hours. Google's
+  // weekly string matches the office hours, not the public skate sessions.
+  'ChIJo8by9LXGt4kRtP4QbP7rgqs': {
+    website: 'https://www.pgparks.com/facilities/herbert-w-wells-ice-rink-building',
+    title: 'Herbert Wells Ice Rink Public Skate Hours',
+    description: 'Herbert Wells Ice Rink in College Park posts October 2026 to April 2027 public skate hours, separate from office hours. Closed Christmas Day and New Year\'s Day.',
+    lede: 'Herbert Wells Ice Rink in College Park, Maryland, rated 4.5 out of 5 from 175 Google reviews. The county page prints public skate hours separate from office hours.',
+    suppressOpeningHours: true,
+    hoursCaution: 'These Google hours match the office hours on the county page checked December 13, 2026: Monday to Friday 9:00 a.m. to 7:00 p.m., Saturday and Sunday noon to 5:00 p.m. The same page says office hours differ from public skating session hours. Use the public skate list above.',
+    whereFaq: 'Prince George\'s County lists Herbert W. Wells Ice Rink at 5211 Campus Drive, College Park, MD 20740. Phone 301-277-3717. Email wellsicerink@pgparks.com. Google lists the same street and the same phone.',
+    hoursFaq: 'The county page, checked December 13, 2026, lists public skating for October 2026 through April 2027: Wednesday noon to 2:00 p.m., Friday 3:00 p.m. to 5:00 p.m. and 9:30 p.m. to 11:30 p.m., Saturday 2:00 p.m. to 4:00 p.m., and Sunday 2:30 p.m. to 4:30 p.m. Monday, Tuesday, and Thursday are not on that list. Closed Thanksgiving Day, Christmas Day, New Year\'s Day, and Easter Sunday. Office hours are Monday to Friday 9:00 a.m. to 7:00 p.m. and Saturday and Sunday noon to 5:00 p.m., which is what Google shows.',
+    phoneFaq: 'The county page and the Google listing both use 301-277-3717. The page also prints wellsicerink@pgparks.com.',
+    extraLinks: [
+      { href: '/blog/christmas-ice-skating-washington-dc-2026/', label: 'Christmas ice skating near Washington, DC' },
+      { href: '/states/maryland/', label: 'Ice skating rinks in Maryland' },
+      { href: '/maryland/college-park/', label: 'Ice skating in College Park' },
+    ],
+    extraFaqs: [
+      {
+        q: 'How much is public skating at Herbert Wells Ice Rink?',
+        a: 'The county page checked December 13, 2026 lists admission with skate rental as an extra charge: resident adult (18 to 59) $7, non-resident adult $9, child 17 and under $6 or $8, senior 60 and better $6 or $8, and skate rental $4. Residents are Prince George\'s County and Montgomery County, with proof of residency and ID. A group line of 15 or more is $8 or $10 per person, and a footnote says the group rate includes skate rental. Super Saver, school groups of 20 or more, and college students with ID are listed as including skate rental. The page prints both the "rental is extra" header and the "includes skate rental" lines. This page does not pick one.',
+      },
+      {
+        q: 'Is Herbert Wells open on Christmas Day and New Year\'s Day?',
+        a: 'The county page says public skating is closed Thanksgiving Day, Christmas Day, New Year\'s Day, and Easter Sunday. It does not print a different hour for Christmas Eve. The operating season on the page is October 2026 through April 2027.',
+      },
+    ],
+    extraHtml: `<section class="rink-season" aria-labelledby="wells-hours">
+      <h2 id="wells-hours">Herbert Wells public skate hours</h2>
+      <p>People searching for Herbert Wells Ice Rink public skate hours mean this listing in College Park, Maryland.</p>
+      <p>On December 13, 2026 the <a href="https://www.pgparks.com/facilities/herbert-w-wells-ice-rink-building" target="_blank" rel="nofollow noopener noreferrer">Prince George's County page</a> said the rink is open air with a roof and runs October 2026 through April 2027. It says office hours differ from public skating session hours. The address on the page is 5211 Campus Drive, College Park, MD 20740. Phone 301-277-3717. Email wellsicerink@pgparks.com.</p>
+      <h3>Public skating, October 2026 through April 2027</h3>
+      <table class="hours-table">
+        <tbody>
+          <tr><th scope="row">Wednesday</th><td>12:00 p.m. to 2:00 p.m.</td></tr>
+          <tr><th scope="row">Friday</th><td>3:00 p.m. to 5:00 p.m., and 9:30 p.m. to 11:30 p.m.</td></tr>
+          <tr><th scope="row">Saturday</th><td>2:00 p.m. to 4:00 p.m.</td></tr>
+          <tr><th scope="row">Sunday</th><td>2:30 p.m. to 4:30 p.m.</td></tr>
+          <tr><th scope="row">Monday, Tuesday, Thursday</th><td>Not on the public skating list</td></tr>
+          <tr><th scope="row">Closed</th><td>Thanksgiving Day, Christmas Day, New Year's Day, and Easter Sunday</td></tr>
+        </tbody>
+      </table>
+      <p>The page also prints program and rental hours that run later than public skate, including rentals until midnight on several days. Those lines are labeled programs and rentals, not public skating. Skate rentals are available for public skating at an additional fee, with limited sizes.</p>
+      <h3>Office hours, which match Google</h3>
+      <p>Office hours on the same page: Monday to Friday 9:00 a.m. to 7:00 p.m., Saturday and Sunday noon to 5:00 p.m. Google's October 8, 2026 import shows 9:00 a.m. to 7:00 p.m. weekdays and noon to 5:00 p.m. weekends. That is the office schedule. It is not the public skate list above.</p>
+      <h3>Admission on the county page</h3>
+      <p>The admission table is headed "Ice Skating Admission (Skate Rental is an additional charge)." Resident means Prince George's County and Montgomery County. Non-resident is everywhere else. Proof of residency and identification is required.</p>
+      <ul>
+        <li>Adult (18 to 59): $7 resident, $9 non-resident</li>
+        <li>Child (17 and under): $6 resident, $8 non-resident</li>
+        <li>Senior (60 and better): $6 resident, $8 non-resident</li>
+        <li>Groups of 15 or more: $8 resident, $10 non-resident, per person. A footnote says the group rate includes skate rental and that reservations must be made in advance. The table header says rental is extra. Both lines are on the page.</li>
+        <li>Skate rental: $4 resident and $4 non-resident</li>
+        <li>School group of 20 or more, reservation required, includes skate rental: $6 resident, $10 non-resident, per person</li>
+        <li>Super Saver, includes skate rental: $6 resident, $8 non-resident</li>
+        <li>Freestyle: $12 resident, $15 non-resident</li>
+        <li>Pick-up hockey, 18 and over: $12 resident, $15 non-resident. Maximum 20 participants, excluding goalies</li>
+        <li>College student with a valid ID, includes skate rental: $5 resident, $7 non-resident</li>
+        <li>Ice rental: $325 per hour resident, $422 per hour non-resident</li>
+        <li>Skate sharpening while you wait: $10 a pair. Overnight: $6 a pair</li>
+      </ul>
+      <p>The page also lists a parking lot, lockers, a locker room with showers, vending machines, a standard NHL-size ice surface, and a party room. It does not print a parking fee or a party package price.</p>
+      <p>Prices and hours on this page were read December 13, 2026. Nearby Christmas-week notes for The Wharf, Reston, and Cameron Run are on <a href="/blog/christmas-ice-skating-washington-dc-2026/">Christmas ice skating near Washington, DC</a>.</p>
+    </section>`,
+  },
+
+  // Butte Community Ice Center, Butte, MT. Full detail is in data/enrichment.json.
+  // Southwest Montana, BAHA, and NBC Montana were read 2026-12-13.
+  // coppercitykings.org/iceschedule did not load. No public-skate clock time
+  // from a primary source, so structured opening hours are omitted.
+  'ChIJBRTapFwIW1MROgUD9Sb-jjg': {
+    title: 'Butte Community Ice Center: Hours & Skating',
+    description: 'Butte Community Ice Center in Butte, MT offers Sunday public skating. No admission price is published. Google\'s 9-to-5 hours are the building, not the session.',
+    lede: 'Butte Community Ice Center in Butte, Montana, rated 4.3 out of 5 from 114 Google reviews. Public skating is offered on Sundays. No current admission price was published.',
+    suppressOpeningHours: true,
+    hoursCaution: 'Google\'s October 8, 2026 import lists 9:00 a.m. to 5:00 p.m. every day. Southwest Montana\'s listing says hours vary and that public skating is offered Sundays. It does not print a clock time. Do not read 9-to-5 as the public skate session.',
+    whereFaq: 'Butte Amateur Hockey Association lists Butte Community Ice Center at 1700 Wall Street, Butte, MT 59701, phone 406-498-8313. Google lists the same street and the same phone, with ZIP 59701. Southwest Montana\'s listing prints 1700 Wall Street, Butte, MT 59702. If the ZIP codes disagree, call the rink.',
+    hoursFaq: 'Southwest Montana\'s listing, checked December 13, 2026, says public skating is offered Sundays and that hours vary. It does not print a Sunday clock time. It says the ice is available from October to early April. Google lists 9:00 a.m. to 5:00 p.m. daily, which is not labeled as public skate. coppercitykings.org/iceschedule did not load that day. A December 5, 2024 NBC Montana article listed free skate times for late December 2024 and January 1. Those are not 2026 hours.',
+    phoneFaq: 'Butte Amateur Hockey Association and the Google listing use 406-498-8313. Southwest Montana\'s listing prints 406-782-2901 and admin@coppercitykings.org. The December 5, 2024 NBC Montana article also lists Butte-Silver Bow Parks and Recreation at 406-497-6571.',
+    extraLinks: [
+      { href: '/states/montana/', label: 'Ice skating rinks in Montana' },
+      { href: '/montana/butte/', label: 'Ice skating in Butte' },
+    ],
+  },
+
+  'ChIJBWoup3a3t4kR_xBrohDKmQY': {
+    extraLinks: [
+      { href: '/blog/christmas-ice-skating-washington-dc-2026/', label: 'Christmas ice skating near Washington, DC' },
+    ],
+  },
+  'ChIJx3PZOB9ItokRONTsIANcoBw': {
+    extraLinks: [
+      { href: '/blog/christmas-ice-skating-washington-dc-2026/', label: 'Christmas ice skating near Washington, DC' },
+    ],
+  },
+  'ChIJo1E20BKxt4kRhh1_EGBLxMs': {
+    extraLinks: [
+      { href: '/blog/christmas-ice-skating-washington-dc-2026/', label: 'Christmas ice skating near Washington, DC' },
+    ],
+  },
 };
 
 export function noteFor(listing) {

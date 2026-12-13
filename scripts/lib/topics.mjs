@@ -610,6 +610,7 @@ export function buildTopicPages(ctx) {
       { href: '/blog/outdoor-ice-skating-central-iowa-december-2026/', label: 'Outdoor ice skating in central Iowa' },
       { href: '/blog/outdoor-ice-skating-new-jersey-december-2026/', label: 'Outdoor ice skating in New Jersey this December' },
       { href: '/blog/holiday-ice-skating-southern-california-2026/', label: 'Holiday ice skating in Southern California' },
+      { href: '/blog/christmas-ice-skating-washington-dc-2026/', label: 'Christmas ice skating near Washington, DC' },
     ],
     faqSeed: { what: 'outdoor ice rinks', where: 'the United States' },
   });

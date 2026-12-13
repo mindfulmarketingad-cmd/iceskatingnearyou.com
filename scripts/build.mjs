@@ -1583,6 +1583,7 @@ function homeHubLinks() {
   metroLinks.push({ href: '/blog/outdoor-ice-skating-central-iowa-december-2026/', label: 'Outdoor ice skating in central Iowa' });
   metroLinks.push({ href: '/blog/outdoor-ice-skating-new-jersey-december-2026/', label: 'Outdoor ice skating in New Jersey this December' });
   metroLinks.push({ href: '/blog/holiday-ice-skating-southern-california-2026/', label: 'Holiday ice skating in Southern California' });
+  metroLinks.push({ href: '/blog/christmas-ice-skating-washington-dc-2026/', label: 'Christmas ice skating near Washington, DC' });
   if (!stateLinks.length && !metroLinks.length) return '';
   return `<section class="section section-tint directory-hubs" aria-labelledby="directory-hubs-heading">
   <div class="wrap">
@@ -1635,13 +1636,16 @@ const HOLIDAY_GUIDE_PATH = '/blog/holiday-ice-skating-december-2026/';
 const IOWA_GUIDE_PATH = '/blog/outdoor-ice-skating-central-iowa-december-2026/';
 const NJ_GUIDE_PATH = '/blog/outdoor-ice-skating-new-jersey-december-2026/';
 const SOCAL_GUIDE_PATH = '/blog/holiday-ice-skating-southern-california-2026/';
+const DC_XMAS_PATH = '/blog/christmas-ice-skating-washington-dc-2026/';
 
 function holidayGuideBlurb(stateName) {
   const href = HOLIDAY_GUIDE_PATH;
   const text = {
     California: `December skaters in California can start with <a href="${href}">holiday ice skating near me this December</a>. It quotes the Fields of Ice operator page and cited dates for new outdoor rinks in Selma, Thousand Oaks, and West Hollywood. Christmas week hours for Pershing Square and L.A. LIVE are on <a href="${SOCAL_GUIDE_PATH}">holiday ice skating in Southern California</a>, checked December 12, 2026. The Long Beach rink is still unconfirmed there.`,
     'New York': `For the Albany holiday season, see <a href="${href}">holiday ice skating near me this December</a>. It quotes the Empire State Plaza season page checked December 9, 2026, including free skating and the published holiday hours.`,
-    Virginia: `Martinsville's temporary outdoor rink is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the city's Uptown Nights on Ice page for dates, hours, and ticket prices.`,
+    Virginia: `Martinsville's temporary outdoor rink is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the city's Uptown Nights on Ice page for dates, hours, and ticket prices. Reston and Cameron Run are on <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>, checked December 13, 2026. Cameron Run's 2026 page does not mention ice.`,
+    'District of Columbia': `The Wharf's operator page, checked December 13, 2026, says the rink opens December 16, 2026 and does not print weekly hours or a price. See <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>.`,
+    Maryland: `Herbert Wells Ice Rink in College Park publishes public skate hours separate from office hours, including Christmas Day and New Year's Day closures. The county page was checked December 13, 2026. See <a href="/maryland/college-park/herbert-wells-ice-rink/">Herbert Wells</a> and <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>.`,
     Pennsylvania: `The Brandywine Museum rink in Chadds Ford is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the museum's November 16, 2026 announcement, which sets opening day as December 18, 2026.`,
     Iowa: `December outdoor skating in Ames, Des Moines, and Johnston is on <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>. It quotes city pages checked December 10, 2026, plus KCCI's December 2, 2026 list of free Iowa Wild community rinks.`,
     'New Jersey': `December outdoor hours for Cooper River, Roosevelt Park in Edison, and Littell's Pond are on <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>. It quotes county and township pages checked December 11, 2026.`,
@@ -1887,6 +1891,9 @@ ${stateName === 'Iowa' && (cityName === 'Ames' || cityName === 'Des Moines') ? `
 ${stateName === 'New Jersey' && (cityName === 'Cherry Hill Township' || cityName === 'Edison' || cityName === 'Livingston') ? `<p>For December outdoor skating, read <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>. It quotes Camden County, Middlesex County, and Livingston pages checked December 11, 2026.</p>` : ''}
 ${stateName === 'California' && cityName === 'City of Atwater' ? `<p>The Rink at Castle's operator page, checked December 12, 2026, says outdoor skating runs November 22, 2026 through January 3, 2027 and does not post a weekly public skate grid. See <a href="/california/city-of-atwater/the-rink-at-castle/">The Rink at Castle</a>.</p>` : ''}
 ${stateName === 'California' && (cityName === 'Los Angeles' || cityName === 'Long Beach') ? `<p>Christmas week hours for Pershing Square and L.A. LIVE, and the unconfirmed Long Beach rink, are on <a href="${SOCAL_GUIDE_PATH}">holiday ice skating in Southern California</a>. Operator pages were checked December 12, 2026.</p>` : ''}
+${stateName === 'District of Columbia' && cityName === 'Washington' ? `<p>The Wharf operator page, checked December 13, 2026, says the rink opens December 16, 2026 and does not print weekly hours or a price. See <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>.</p>` : ''}
+${stateName === 'Virginia' && (cityName === 'Reston' || cityName === 'Alexandria') ? `<p>Reston's daily hours, and the note that Cameron Run's 2026 Bright Nights page does not mention ice, are on <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>. Operator pages were checked December 13, 2026.</p>` : ''}
+${stateName === 'Maryland' && cityName === 'College Park' ? `<p>Public skate hours for Herbert Wells, separate from office hours, were read from the county page on December 13, 2026. Christmas week context for The Wharf and Reston is on <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>.</p>` : ''}
 <p class="crumb-links"><a href="${statePath(stateName)}">All ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> <span aria-hidden="true">&middot;</span> <a href="${mapStatePath(stateName)}">Map of ${esc(stateName)} rinks</a></p>
 ${bookVisitSection({ city: cityName, state: stateName })}
 ${ebookBuySection({ esc })}
@@ -2440,8 +2447,13 @@ ${entryList(top, { peers: items })}
       ? (topics.outdoorReport?.added || []).filter((item) => item.kind === 'city' && item.path.includes(`/${stateSlug(stateName)}/`))
       : [];
     const outdoorHere = [...hubsHere.map((hub) => ({ href: hub.path, label: `Outdoor rinks near ${hub.name}` })), ...cityHubsHere.map((item) => ({ href: item.path, label: item.name }))];
+    // S5: "/outdoor-ice-skating/" still had no Search Console rows through
+    // Dec 11, 2026, while state tag pages did (Illinois 562 impressions at
+    // position 38.3, Ohio 401 at 31.0, North Carolina 352 at 23.3). The guide
+    // link used to render only when the state already had an outdoor hub.
     const sBody = `${stateFilterChips(byState.get(stateName), stateName, cat.slug)}
-${outdoorHere.length ? `<nav class="chip-row" aria-label="Outdoor hubs">${outdoorHere.map((l) => `<a class="chip" href="${l.href}">${esc(l.label)}</a>`).join('')}<a class="chip" href="/outdoor-ice-skating/">Outdoor ice skating near me</a></nav>` : ''}
+${cat.slug === 'outdoor-ice-rinks' ? `<p>This list is the Google outdoor tag for ${esc(stateName)}. The tag can mark a pool or a playground, not only outdoor ice. <a href="/outdoor-ice-skating/">Outdoor ice skating near me</a> is the national guide. It keeps a rink only when the rink's own name or description says the ice is outdoors, or the name is a holiday rink. It is not a second national directory.</p>
+<nav class="chip-row" aria-label="Outdoor hubs">${outdoorHere.map((l) => `<a class="chip" href="${l.href}">${esc(l.label)}</a>`).join('')}<a class="chip" href="/outdoor-ice-skating/">Outdoor ice skating near me</a></nav>` : ''}
 ${cat.slug === 'outdoor-ice-rinks' || cat.slug === 'seasonal-ice-rinks' ? `<p>Pop-up rinks that opened after the October import are not in this list. See <a href="${HOLIDAY_GUIDE_PATH}">holiday ice skating near me this December</a> for the ones with a cited 2026 date.</p>` : ''}
 ${cat.slug === 'outdoor-ice-rinks' && stateName === 'Iowa' ? `<p>Central Iowa's December outdoor rinks, including free community ice and Brenton Skating Plaza's city-page prices, are on <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>.</p>` : ''}
 ${cat.slug === 'outdoor-ice-rinks' && stateName === 'New Jersey' ? `<p>Cooper River, Roosevelt Park, and Littell's Pond have December 2026 details on <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>, quoted from county and township pages checked December 11, 2026.</p>` : ''}
