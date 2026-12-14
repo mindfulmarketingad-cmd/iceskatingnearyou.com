@@ -40,6 +40,7 @@ import { featuredImageForBlogPost, imageForListing, isOwnHostedPhoto, loadLifest
 import { viatorBookSection, viatorPlaceFromText } from './lib/viator.mjs';
 import { ebookBuySection, EBOOK_AUTHOR, EBOOK_COVER_HEIGHT, EBOOK_COVER_SRC, EBOOK_COVER_WIDTH, EBOOK_DOWNLOAD_PATH, EBOOK_DOWNLOAD_SLUG, EBOOK_OG_IMAGE, EBOOK_PAGE_DESCRIPTION, EBOOK_PAGE_PATH, EBOOK_PAGE_TITLE, EBOOK_PAYMENT_URL, EBOOK_PDF_HREF, EBOOK_PDF_NAME, EBOOK_PREVIEWS, EBOOK_PRICE_LABEL, EBOOK_SOURCE_PDF, EBOOK_TITLE } from './lib/ebook.mjs';
 import { applyRinkNotes, noteFor } from './lib/rink-notes.mjs';
+import { directoryStudyPages, PUBLIC_SKATE_PATH, STUDY_PATH } from './lib/directory-study.mjs';
 import { enrichmentFor, renderEnrichment } from './lib/rink-enrichment.mjs';
 import { directionsTargets, telHref } from './lib/directions.mjs';
 import { applyBadges, applySocials, SOCIAL_LABELS, BADGE_RULES, fiveStarShare } from './lib/badges.mjs';
@@ -125,6 +126,25 @@ const faqs = JSON.parse(readFileSync(join(SRC, 'data/faqs.json'), 'utf8'));
 const template = readFileSync(join(SRC, 'templates/base.html'), 'utf8');
 const hasData = listings.length > 0;
 applyRinkNotes(listings);
+/* Google Business website buttons sometimes stored the query string as
+   %3F and %26, so the href path was the encoded query and the link 404ed.
+   Body Zone's import was bodyzonesports.com/%3Futm_source%3Dgmb...
+   Decode once when an encoded ? or & is present. Leave already-valid URLs. */
+function repairEncodedWebsite(value) {
+  const raw = String(value || '').trim();
+  if (!raw || !/%(?:3[FfDd]|26)/.test(raw)) return raw;
+  try {
+    const decoded = decodeURIComponent(raw);
+    const url = new URL(decoded);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return raw;
+    return decoded;
+  } catch {
+    return raw;
+  }
+}
+for (const listing of listings) {
+  if (listing.website) listing.website = repairEncodedWebsite(listing.website);
+}
 /* Badges (Open now, People's Favorite, Most Liked, Best for Kids, Best for
    Beginners) and social links. Rules live in scripts/lib/badges.mjs. Open now
    is skipped where a note or enrichment says the Google hours are not the
@@ -1584,6 +1604,8 @@ function homeHubLinks() {
   metroLinks.push({ href: '/blog/outdoor-ice-skating-new-jersey-december-2026/', label: 'Outdoor ice skating in New Jersey this December' });
   metroLinks.push({ href: '/blog/holiday-ice-skating-southern-california-2026/', label: 'Holiday ice skating in Southern California' });
   metroLinks.push({ href: '/blog/christmas-ice-skating-washington-dc-2026/', label: 'Christmas ice skating near Washington, DC' });
+  metroLinks.push({ href: PUBLIC_SKATE_PATH, label: 'Public ice skating near me' });
+  metroLinks.push({ href: STUDY_PATH, label: 'US ice rinks by state, 2026 count' });
   if (!stateLinks.length && !metroLinks.length) return '';
   return `<section class="section section-tint directory-hubs" aria-labelledby="directory-hubs-heading">
   <div class="wrap">
@@ -1646,7 +1668,7 @@ function holidayGuideBlurb(stateName) {
     Virginia: `Martinsville's temporary outdoor rink is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the city's Uptown Nights on Ice page for dates, hours, and ticket prices. Reston and Cameron Run are on <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>, checked December 13, 2026. Cameron Run's 2026 page does not mention ice.`,
     'District of Columbia': `The Wharf's operator page, checked December 13, 2026, says the rink opens December 16, 2026 and does not print weekly hours or a price. See <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>.`,
     Maryland: `Herbert Wells Ice Rink in College Park publishes public skate hours separate from office hours, including Christmas Day and New Year's Day closures. The county page was checked December 13, 2026. See <a href="/maryland/college-park/herbert-wells-ice-rink/">Herbert Wells</a> and <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>.`,
-    Pennsylvania: `The Brandywine Museum rink in Chadds Ford is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the museum's November 16, 2026 announcement, which sets opening day as December 18, 2026.`,
+    Pennsylvania: `The Brandywine Museum rink in Chadds Ford is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the museum's November 16, 2026 announcement, which sets opening day as December 18, 2026. <a href="/pennsylvania/reading/body-zone-sports-and-wellness-complex/">Body Zone in Reading</a> publishes public skating times that are not the fitness hours. That page was checked December 14, 2026.`,
     Iowa: `December outdoor skating in Ames, Des Moines, and Johnston is on <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>. It quotes city pages checked December 10, 2026, plus KCCI's December 2, 2026 list of free Iowa Wild community rinks.`,
     'New Jersey': `December outdoor hours for Cooper River, Roosevelt Park in Edison, and Littell's Pond are on <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>. It quotes county and township pages checked December 11, 2026.`,
   }[stateName];
@@ -2397,7 +2419,7 @@ ${topics.outdoorHubs.map((hub) => `  <li><a href="${hub.path}">${esc(hub.name)}<
 ${topics.outdoorReport.added.filter((item) => item.kind === 'city').map((item) => `  <li><a href="${item.path}">${esc(item.name)}</a> <span>${item.count}</span></li>`).join('\n')}
 </ul>`
     : '';
-  const body = `${cat.slug === 'ice-skating-lessons' ? CLASSES_NOTE : ''}<h2>${esc(cat.name)} by state</h2>
+  const body = `${cat.slug === 'ice-skating-lessons' ? CLASSES_NOTE : ''}${cat.slug === 'indoor-ice-rinks' ? `<p><a href="${PUBLIC_SKATE_PATH}">Public ice skating near me</a> lists rinks whose own text says public skate or open skate. It is not a session calendar. <a href="/blog/public-skating-sessions-explained/">Public skating sessions explained</a> describes what a session is.</p>` : ''}<h2>${esc(cat.name)} by state</h2>
 <ul class="link-grid">
 ${states.map(({ s, n: k }) => `  <li><a href="${findStatePath(cat, s)}">${esc(s)}</a> <span>${k}</span></li>`).join('\n')}
 </ul>
@@ -2459,6 +2481,7 @@ ${cat.slug === 'outdoor-ice-rinks' && stateName === 'Iowa' ? `<p>Central Iowa's 
 ${cat.slug === 'outdoor-ice-rinks' && stateName === 'New Jersey' ? `<p>Cooper River, Roosevelt Park, and Littell's Pond have December 2026 details on <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>, quoted from county and township pages checked December 11, 2026.</p>` : ''}
 ${cat.slug === 'seasonal-ice-rinks' && stateName === 'California' ? `<p>Christmas week hours for Pershing Square and L.A. LIVE are on <a href="${SOCAL_GUIDE_PATH}">holiday ice skating in Southern California</a>, quoted from operator pages checked December 12, 2026. The Long Beach listing is still unconfirmed there.</p>` : ''}
 ${cat.slug === 'ice-skating-lessons' ? CLASSES_NOTE : ''}
+${cat.slug === 'indoor-ice-rinks' ? `<p>A rink on this list can be open for hockey or lessons when public skating is not on the ice. <a href="${PUBLIC_SKATE_PATH}">Public ice skating near me</a> keeps only listings whose own text says public skate or open skate. It does not print session hours.</p>` : ''}
 ${listSection(sItems, { peers: byState.get(stateName), stateName, headingTag: 'h2' })}
 <p class="crumb-links"><a href="${findPath(cat)}">${esc(cat.name)} in other states</a></p>
 <p class="data-note">Tagged from each rink's own Google listing, so this list may be incomplete. See <a href="${statePath(stateName)}">all ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> for the full picture. Data last updated ${DATA_DATE_LABEL}.</p>`;
@@ -2496,6 +2519,33 @@ ${items.map((l) => `  <li><a href="${l.url}">${esc(l.name)}</a> <span>${esc(l.ci
 </ol>`;
   writePage(path, render(meta, body, { scripts: mapScripts() }));
   addToSitemap(path, '0.4', DATA_DATE);
+}
+
+/* Public-skate wording index and the state-by-state count. Both are built
+   from the listings this file already filtered, so the numbers match the
+   state pages. Census population is data/state-population-2025.json. */
+{
+  const pages = directoryStudyPages({
+    root: ROOT,
+    listings,
+    byState,
+    stateNames,
+    statePath,
+    esc,
+    num,
+    plural,
+    fitTitle,
+    fitDescription,
+    faqBlock,
+    faqJsonLd,
+    DATA_DATE_LABEL,
+    SITE_URL,
+  });
+  for (const page of [pages.publicSkate, pages.study]) {
+    writePage(page.meta.path, render(page.meta, withBottomAd(page.body), { jsonld: page.jsonld.filter(Boolean) }));
+    addToSitemap(page.meta.path, '0.7', '2026-12-14');
+    pageIndex.push({ path: page.meta.path, title: page.meta.h1, group: 'Topics' });
+  }
 }
 
 /* --- static pages (src/pages/*.html) with tokens -------------------------- */

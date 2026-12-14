@@ -605,6 +605,7 @@ export function buildTopicPages(ctx) {
       { href: '/find/outdoor-ice-rinks/', label: 'Outdoor tag index' },
       { href: '/near/', label: 'Metro hubs' },
       { href: '/states/', label: 'Browse by state' },
+      { href: '/us-ice-rinks-by-state/', label: 'US ice rinks by state, 2026 count' },
       { href: '/blog/ice-skating-near-denver-this-winter/', label: 'Ice skating near Denver this winter' },
       { href: '/blog/holiday-ice-skating-december-2026/', label: 'Holiday ice skating near me this December' },
       { href: '/blog/outdoor-ice-skating-central-iowa-december-2026/', label: 'Outdoor ice skating in central Iowa' },

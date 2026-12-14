@@ -2744,5 +2744,346 @@
         "a": "Butte Amateur Hockey Association and Google list 406-498-8313 at 1700 Wall Street, Butte, MT 59701. Southwest Montana lists 406-782-2901, email admin@coppercitykings.org, and ZIP 59702. The 2024 NBC Montana article also lists Parks and Recreation at 406-497-6571. The schedule site coppercitykings.org/iceschedule did not load on December 13, 2026."
       }
     ]
+  },
+  "ChIJy7FITMWXyFYRNdk24gXe5hQ": {
+    "rink": "Cuddy Family Lake Ice Skating",
+    "checked": "2026-12-14",
+    "checkedLabel": "Dec 14, 2026",
+    "operatorUrl": "https://www.muni.org/departments/parks_and_recreation/winter_maintenance.php",
+    "operatorLabel": "the city's winter status page",
+    "notice": "As of the December 9, 2026 city update, the lake-ice banner said maintenance had not started and naturally formed ice was still thin. The pond row said 8.5 inches, Establishing Ice (Closed). The outdoor-rink banner said maintenance had not started, and the oval row said Excellent. Those lines disagree. Use the live status page before you step on either surface. This notice is that update, not a claim about today.",
+    "intro": "Cuddy Family Lake Ice Skating is the skating pond and the paved oval at Cuddy Family Midtown Park in Anchorage, run by the Municipality of Anchorage Parks and Recreation. The city lists them as two surfaces at the same park. No everyday admission, rental price, or daily hours were on the city pages or alaska.org when they were read on December 14, 2026. The winter status page is the live check.",
+    "glance": [
+      {
+        "label": "Operator",
+        "value": "Municipality of Anchorage Parks and Recreation"
+      },
+      {
+        "label": "Surfaces",
+        "value": "Skating pond (lake ice) and a paved speed-skating oval"
+      },
+      {
+        "label": "Address on this page",
+        "value": "201 W 40th Ave, from the city ice list. The solstice page and alaska.org say 201 E. 40th Ave."
+      },
+      {
+        "label": "Live check",
+        "value": "City winter status page. The figures below are the December 9, 2026 update."
+      },
+      {
+        "label": "Everyday admission",
+        "value": "Not posted on the pages checked December 14, 2026"
+      }
+    ],
+    "prices": {
+      "intro": "No everyday admission fee and no skate-rental price were on the city ice list, the winter status page, the Skater Tots page, or alaska.org when those pages were read on December 14, 2026. Two dated events name a cost. Neither one is a daily ticket.",
+      "notes": [
+        "The Winter Solstice Festival page says the December 18, 2026 event is free, including ice skating. Food trucks at that event are for purchase. The page says to bring ice skates.",
+        "Today in AK, updated December 11, 2026, says the Skater Tots evenings are free and that youth skates are available to borrow. The city's Skater Tots page, read December 14, 2026, does not print a price.",
+        "Do not read either event as proof that a normal day at the pond or the oval is free. No city page printed that."
+      ],
+      "sources": [
+        {
+          "label": "Winter Solstice Festival",
+          "url": "https://www.muni.org/departments/parks_and_recreation/activities/winter_solstice_festival.php"
+        },
+        {
+          "label": "Today in AK, updated Dec 11, 2026",
+          "url": "https://todayinak.com/guides/ice-skating/"
+        },
+        {
+          "label": "City Skater Tots page",
+          "url": "https://www.muni.org/departments/parks_and_recreation/activities/skater_tots.php"
+        }
+      ]
+    },
+    "hours": {
+      "intro": "No daily public hours were posted for the pond or the oval on the city pages checked December 14, 2026. The winter status page is the open-or-closed check, and it is not a clock schedule. The December 9, 2026 lake-ice update said maintenance had not started for 2026-2027, that naturally formed ice was still thin, and to stay off the ice. The skating-pond row that day was Cuddy Family Midtown Park, 8.5 inches, Establishing Ice (Closed). The outdoor-rink update the same day said maintenance had not started and to stay off the rinks, while the row Cuddy Family Midtown Park - Skating Oval said Excellent. Quote both. Do not treat the oval row as newer than the banner, or the reverse. Structured opening hours are omitted on purpose.",
+      "rows": [
+        {
+          "days": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "value": "No daily hours posted. Check the city status page."
+        }
+      ],
+      "noStructuredHours": true,
+      "summary": "No daily hours are posted. The city status page is the live check.",
+      "googleNote": "The October 8, 2026 Google import has no weekly hours for this listing.",
+      "sources": [
+        {
+          "label": "Winter status page, update dated Dec 9, 2026",
+          "url": "https://www.muni.org/departments/parks_and_recreation/winter_maintenance.php"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "two-surfaces",
+        "heading": "Two surfaces: pond and oval",
+        "paragraphs": [
+          "The city ice rinks page lists Cuddy Family Midtown Park twice. Under Lake Skating it is Cuddy Family Midtown Park, 201 W 40th Ave, with Cheney Lake Park at 2245 Baxter Road and Margaret Eagan Sullivan Park (Westchester Lagoon) at 1824 W 15th Avenue. Under Outdoor Rinks it is Cuddy Family Midtown Park (oval), 201 W 40th Ave.",
+          "The pond is lake ice. The oval is the paved speed-skating loop. A condition for one surface is not a condition for the other. Read the row that matches the ice you plan to use, then follow the city's rule to stay off ice the status page is not maintaining."
+        ],
+        "sources": [
+          {
+            "label": "City ice rinks, fields, and courts",
+            "url": "https://www.muni.org/departments/parks_and_recreation/ice_rinks_fields_courts.php"
+          },
+          {
+            "label": "Winter status page",
+            "url": "https://www.muni.org/departments/parks_and_recreation/winter_maintenance.php"
+          }
+        ]
+      },
+      {
+        "id": "status-dec-9",
+        "heading": "Status as of the December 9, 2026 update",
+        "paragraphs": [
+          "The winter status page is the live check. The text below is the update dated December 9, 2026, read on December 14, 2026. It is not a claim that the ice is the same today.",
+          "Lake Ice Status, updated 12/9/2026: lake ice maintenance had not yet started for the 2026-2027 winter season. Naturally formed ice was still thin. The page said to stay off the ice. Cuddy Family Midtown Park - Skating Pond: 8.5 in, Establishing Ice (Closed). Cheney Lake was 9 in and Westchester Lagoon was 9.5 in, both Establishing Ice (Closed).",
+          "Outdoor Ice Rink Status, updated 12/9/2026: outdoor rink maintenance had not yet started, and the page said to stay off the rinks. The table row Cuddy Family Midtown Park - Skating Oval read Excellent. Chanshtnu Muldoon Park - Skating Ribbon and Tikishla - Scotty Gomez also read Excellent. Delaney Figure Skating read Closed - Ice is being established. The banner and the oval row disagree. Present both, and check the live page."
+        ],
+        "sources": [
+          {
+            "label": "Winter status page, update dated Dec 9, 2026",
+            "url": "https://www.muni.org/departments/parks_and_recreation/winter_maintenance.php"
+          }
+        ]
+      },
+      {
+        "id": "solstice",
+        "heading": "Winter Solstice Festival, December 18, 2026",
+        "paragraphs": [
+          "The city's Winter Solstice Festival page says the event is Friday, December 18, 2026, from 5 to 8 pm, at Cuddy Family Midtown Park, 201 E 40th Ave. Cost: free. It says to bring ice skates for skating around the oval. Other activities on the page are a horse-drawn wagon, Christmas Cartoon Theater, a retro inflatable photo village, Santa's reindeer, Mr. and Ms. Claus, and glow walks at 6 pm and 7 pm.",
+          "Skate-assist seals and the wagon have limited timeslots. Reservations are not available in advance. The page says to reserve at the activity station on arrival, starting at 4:30 pm. Food truck food is for purchase. The page lists future dates of December 17, 2027, December 22, 2028, and December 21, 2029. Contact on that page is Cathy Janigo, 907-343-4492, cathy.janigo@anchorageak.gov. The address on this page is 201 E 40th Ave, not the 201 W 40th Ave on the ice rinks list."
+        ],
+        "sources": [
+          {
+            "label": "Winter Solstice Festival",
+            "url": "https://www.muni.org/departments/parks_and_recreation/activities/winter_solstice_festival.php"
+          }
+        ]
+      },
+      {
+        "id": "skater-tots",
+        "heading": "Skater Tots, from a guide, not the city schedule",
+        "paragraphs": [
+          "Today in AK, updated December 11, 2026, says free Skater Tots evenings are Wednesdays, 5:30 to 7:30 pm: January 14, 21, and 28, 2027 at Chanshtnu Muldoon Park, then February 4, 11, 18, and 25, 2027 at the Cuddy oval. It says those nights include youth skates to borrow, skate-assist seals, helmets, and hot chocolate, and it points at the city's event page.",
+          "The city Skater Tots page, read December 14, 2026, names the program and lists hollyanne.petersen@anchorageak.gov. The hours table on that page is empty. It does not print those dates, the 5:30 to 7:30 pm window, or the Cuddy oval. Treat the dates as the guide's account until the city page prints them. The guide also says city outdoor ice is a bring-your-own-skates plan except on event nights that lend skates."
+        ],
+        "sources": [
+          {
+            "label": "Today in AK, updated Dec 11, 2026",
+            "url": "https://todayinak.com/guides/ice-skating/"
+          },
+          {
+            "label": "City Skater Tots page",
+            "url": "https://www.muni.org/departments/parks_and_recreation/activities/skater_tots.php"
+          }
+        ]
+      },
+      {
+        "id": "other-ice",
+        "heading": "Other city ice, and indoor fallback",
+        "paragraphs": [
+          "The city ice list also names Cheney Lake Park at 2245 Baxter Road and Westchester Lagoon at Margaret Eagan Sullivan Park, 1824 W 15th Avenue, as lake skating, plus outdoor rinks at Tikishla Park, the Delaney Park Strip, the Chanshtnu Muldoon ribbon, and Bonnie Cusack Memorial Rink. The December 9, 2026 lake table marked Cheney and Westchester Establishing Ice (Closed) as well.",
+          "Today in AK says to go indoors when outdoor ice is closed. It names Ben Boeke Ice Arena at 334 E 16th Ave and Dempsey Anderson Ice Arena at 1741 W Northern Lights Blvd, run by Anchorage Community Ice Management. It does not print a standing public-skate grid for those arenas. It also says Town Square Park is fenced for a rebuild through 2026, so do not plan on a downtown park rink there. That indoor advice is the guide, not a city hours table."
+        ],
+        "sources": [
+          {
+            "label": "City ice rinks, fields, and courts",
+            "url": "https://www.muni.org/departments/parks_and_recreation/ice_rinks_fields_courts.php"
+          },
+          {
+            "label": "Today in AK, updated Dec 11, 2026",
+            "url": "https://todayinak.com/guides/ice-skating/"
+          }
+        ]
+      },
+      {
+        "id": "park",
+        "heading": "The park, from alaska.org",
+        "paragraphs": [
+          "alaska.org describes Cuddy Family Midtown Park as tucked behind Loussac Library, south of 36th Street and east of A Street, with the easiest access on 40th Avenue off Denali Street or A Street. It lists a playground updated in 2013, paved trails, a paved speed-skating oval, an amphitheater, and a lagoon. The stats line says 15.4 acres. The prose also says 15 acres. This page keeps both.",
+          "The same page prints 201 E. 40th Ave, Anchorage, AK 99503. Google's import also uses ZIP 99503. The city ice list prints 201 W 40th Ave and does not print a ZIP. The solstice page prints 201 E 40th Ave and does not print a ZIP."
+        ],
+        "sources": [
+          {
+            "label": "alaska.org, Cuddy Family Midtown Park",
+            "url": "https://www.alaska.org/detail/cuddy-family-midtown-park"
+          }
+        ]
+      },
+      {
+        "id": "nearby-method",
+        "heading": "How nearby distances were measured",
+        "paragraphs": [
+          "Food and things to do below use straight-line miles from the Google listing pin at latitude 61.184757, longitude -149.8813152 to OpenStreetMap points returned by Nominatim on December 14, 2026. They are not driving miles. The pin is the imported point for the E 40th Avenue address. Hours and prices for the restaurants and attractions were not checked."
+        ],
+        "sources": [
+          {
+            "label": "OpenStreetMap Nominatim",
+            "url": "https://nominatim.openstreetmap.org/"
+          }
+        ]
+      }
+    ],
+    "parking": {
+      "parking": [
+        "alaska.org says parking is available at the library and at a lot off Denali with 53 spaces and 2 handicap spaces. It does not print a parking fee.",
+        "The same page says the park sits behind Loussac Library, south of 36th Street and east of A Street, and that the easiest access is 40th Avenue off Denali Street or A Street.",
+        "Today in AK says midtown parking is at the park and not to block residential streets if the lot is full. That is the guide, not a posted city rule."
+      ],
+      "transit": [
+        "A bus route to the park was not confirmed on a city page read December 14, 2026."
+      ],
+      "access": [
+        "The only accessibility fact on a page we could read is alaska.org's 2 handicap spaces in the Denali lot.",
+        "Google's October 8, 2026 import lists a wheelchair accessible entrance and a wheelchair accessible parking lot. Those lines were not on the city pages or alaska.org. Ask the city before you rely on them."
+      ],
+      "sources": [
+        {
+          "label": "alaska.org, Cuddy Family Midtown Park",
+          "url": "https://www.alaska.org/detail/cuddy-family-midtown-park"
+        },
+        {
+          "label": "Today in AK, updated Dec 11, 2026",
+          "url": "https://todayinak.com/guides/ice-skating/"
+        }
+      ]
+    },
+    "amenities": [
+      "Paved speed-skating oval and a skating pond. They are listed separately by the city.",
+      "alaska.org: playground updated in 2013, paved trails, amphitheater, lagoon, picnic tables, and a large deck.",
+      "alaska.org stats line: 15.4 acres. The prose on that page also says 15 acres.",
+      "No everyday skate-rental price was published. Today in AK says to bring skates except at city events that lend them."
+    ],
+    "food": {
+      "intro": "Distances are straight-line miles from the rink pin to OpenStreetMap points returned by Nominatim on December 14, 2026, rounded to the nearest tenth. They are not driving miles. Restaurant hours and prices were not checked.",
+      "items": [
+        {
+          "name": "Burrito King",
+          "address": "111 West 38th Avenue, Anchorage, AK 99503",
+          "distance": "About 0.1 miles",
+          "note": "OpenStreetMap lists it as a restaurant. The straight-line distance is about 0.13 miles, rounded here to 0.1."
+        },
+        {
+          "name": "Moose's Tooth Pub & Pizzeria",
+          "address": "3300 Old Seward Highway, Anchorage, AK 99503",
+          "distance": "About 0.6 miles",
+          "note": "OpenStreetMap lists it as a restaurant. The straight-line distance is about 0.57 miles, rounded here to 0.6."
+        },
+        {
+          "name": "Bema Cafe",
+          "address": "West 36th Avenue, Anchorage, AK 99503",
+          "distance": "About 0.6 miles",
+          "note": "OpenStreetMap lists it as a cafe. No street number was on that point. The straight-line distance is about 0.57 miles, rounded here to 0.6."
+        },
+        {
+          "name": "Serrano's",
+          "address": "201 East Northern Lights Boulevard, Anchorage",
+          "distance": "About 0.7 miles",
+          "note": "OpenStreetMap lists it as a restaurant and prints ZIP 99599. The straight-line distance is about 0.74 miles, rounded here to 0.7."
+        },
+        {
+          "name": "Suka's",
+          "address": "302 West Fireweed Lane, Anchorage, AK 99503",
+          "distance": "About 1.0 miles",
+          "note": "OpenStreetMap lists it as a restaurant. The straight-line distance is about 0.95 miles, rounded here to 1.0."
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Distances are straight-line miles from the rink pin to OpenStreetMap points returned by Nominatim on December 14, 2026, rounded to the nearest tenth. They are not driving miles. Attraction hours were not checked. alaska.org says the park is behind Loussac Library.",
+      "items": [
+        {
+          "name": "Z. J. Loussac Public Library",
+          "address": "3600 Denali Street, Anchorage, AK 99503",
+          "distance": "About 0.2 miles",
+          "note": "OpenStreetMap lists it as a library. The straight-line distance is about 0.18 miles, rounded here to 0.2. alaska.org says the park is behind this library and that library parking serves the park."
+        },
+        {
+          "name": "Helen Louise McDowell Sanctuary",
+          "address": "University Park, Anchorage",
+          "distance": "About 0.8 miles",
+          "note": "OpenStreetMap lists it as a park. No street number was on that point. The straight-line distance is about 0.81 miles, rounded here to 0.8."
+        },
+        {
+          "name": "Valley of the Moon Park",
+          "address": "Anchorage",
+          "distance": "About 1.4 miles",
+          "note": "OpenStreetMap lists it as a park. No street address was on that point. The straight-line distance is about 1.44 miles, rounded here to 1.4."
+        },
+        {
+          "name": "Anchorage Museum",
+          "address": "625 C Street, Anchorage, AK 99501",
+          "distance": "About 2.2 miles",
+          "note": "OpenStreetMap lists it as a museum. The straight-line distance is about 2.16 miles, rounded here to 2.2."
+        }
+      ]
+    },
+    "tips": [
+      "Stay off the pond and the oval until the city's winter status page says that surface is being maintained. A frozen look is not the city's go-ahead.",
+      "The December 9, 2026 update contradicted itself on the oval. Read the live page the day you go.",
+      "Bring skates on an ordinary day. Today in AK says city outdoor ice is bring-your-own except at events that lend skates. The solstice page says to bring skates. The guide's Skater Tots note says youth skates are borrowed, and the city page did not confirm that.",
+      "The ice list says 201 W 40th Ave. The solstice page and alaska.org say 201 E. 40th Ave. If the entrance and the pin disagree, start from 40th Avenue off Denali Street or A Street, which alaska.org calls the easy access."
+    ],
+    "confirm": [
+      "An everyday admission fee. None of the city pages or alaska.org printed one.",
+      "Everyday hours for the pond or the oval. None were posted.",
+      "Skate rental at the park on a day that is not a city event.",
+      "A parking fee. alaska.org describes the lots and does not price them.",
+      "Whether the entrance to use is 201 W 40th Ave or 201 E. 40th Ave.",
+      "Whether the oval's Excellent row or the maintenance-has-not-started banner from December 9, 2026 is the line to follow now. Check the live page.",
+      "Skater Tots dates, times, and the Cuddy oval. Today in AK lists them. The city Skater Tots page did not, when it was read December 14, 2026.",
+      "Accessibility beyond the two handicap spaces alaska.org lists. Google's wheelchair-entrance and parking-lot lines were not on the city pages.",
+      "A bus route to the park."
+    ],
+    "contact": {
+      "phone": "907-343-4040",
+      "phoneNote": "on the city ice rinks page, next to 2020 W 48th Ave, which is not the park. That page also prints 907-249-7570",
+      "email": "Registration@muni.org"
+    },
+    "faqs": [
+      {
+        "q": "Is the ice open at Cuddy Family Midtown Park?",
+        "a": "Check the city's winter status page. As of its December 9, 2026 update, lake ice maintenance had not started, and the skating pond was 8.5 inches and Establishing Ice (Closed). The outdoor-rink banner said maintenance had not started, and the skating oval row said Excellent. The page told people to stay off ice that is not being maintained. That update is not today's status."
+      },
+      {
+        "q": "What is the difference between the Cuddy pond and the oval?",
+        "a": "The city ice list names both at 201 W 40th Ave. Lake skating is the pond. Outdoor rinks lists Cuddy Family Midtown Park (oval), the paved speed-skating loop. A condition on one row does not apply to the other surface."
+      },
+      {
+        "q": "Is skating at Cuddy free?",
+        "a": "An everyday price was not posted on the city pages or alaska.org as of December 14, 2026. The Winter Solstice Festival on December 18, 2026 is free, and the page says to bring skates. Today in AK says Skater Tots evenings are free. The city Skater Tots page did not print that. Do not treat the events as the daily fee."
+      },
+      {
+        "q": "What are the hours at Cuddy Family Lake?",
+        "a": "No daily hours were posted. The December 18, 2026 solstice event is 5 to 8 pm. Today in AK lists Skater Tots on Wednesdays from 5:30 to 7:30 pm on February 4, 11, 18, and 25, 2027 at the Cuddy oval, and those dates were not on the city Skater Tots page when it was read December 14, 2026."
+      },
+      {
+        "q": "Where do I park?",
+        "a": "alaska.org says parking is at the library and at a lot off Denali with 53 spaces and 2 handicap spaces. It does not print a fee. The park is behind Loussac Library, south of 36th Street and east of A Street. Easiest access is 40th Avenue off Denali Street or A Street."
+      },
+      {
+        "q": "Which address is correct, 201 W 40th or 201 E 40th?",
+        "a": "The city ice rinks page says 201 W 40th Ave for both the lake and the oval. The Winter Solstice Festival page says 201 E 40th Ave. alaska.org says 201 E. 40th Ave, Anchorage, AK 99503. Google also uses ZIP 99503. This page shows 201 W 40th Ave from the ice list. If they disagree at the entrance, use 40th Avenue off Denali or A Street."
+      },
+      {
+        "q": "Where can I skate if Cuddy is closed?",
+        "a": "The city also lists Westchester Lagoon at 1824 W 15th Avenue and Cheney Lake at 2245 Baxter Road. Both were Establishing Ice (Closed) on the December 9, 2026 lake table. Today in AK names Ben Boeke Ice Arena at 334 E 16th Ave and Dempsey Anderson Ice Arena at 1741 W Northern Lights Blvd for indoor ice, and it does not print their public-skate hours."
+      },
+      {
+        "q": "Who do I call about Cuddy ice?",
+        "a": "The ice rinks page prints 907-343-4040 and 907-249-7570 next to 2020 W 48th Ave, which is not the park, and Registration@muni.org. The solstice page lists Cathy Janigo at 907-343-4492. The Skater Tots page lists hollyanne.petersen@anchorageak.gov. No phone was printed for the pond or the oval themselves. The live ice check is the winter status page."
+      }
+    ]
   }
 }
