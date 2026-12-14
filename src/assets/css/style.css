@@ -267,6 +267,7 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 .data-table thead th { background: var(--ice-50); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
 .data-table tbody tr:hover { background: var(--ice-50); }
 .data-table tfoot td, .data-table tfoot th { font-weight: 700; border-bottom: 0; }
+.cite-snippet { white-space: pre-wrap; word-break: break-word; overflow-x: auto; margin: 12px 0 18px; padding: 14px 16px; background: var(--ice-50); border: 1px solid var(--line); border-radius: var(--radius); font-size: .85rem; line-height: 1.5; }
 .link-grid { list-style: none; padding: 0; margin: 10px 0 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 18px; font-size: .95rem; }
 .link-grid li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--line); padding: 4px 0; line-height: 1.5; }
 .link-grid span { color: var(--muted); font-size: .85rem; }

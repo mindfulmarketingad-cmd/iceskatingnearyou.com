@@ -381,6 +381,74 @@ const NOTES = {
       { href: '/blog/christmas-ice-skating-washington-dc-2026/', label: 'Christmas ice skating near Washington, DC' },
     ],
   },
+
+  // Body Zone Sports and Wellness Complex, Reading / Wyomissing, PA.
+  // Public skating page and hours page checked 2026-12-14:
+  // https://bodyzonesports.com/public-ice-skating/
+  // https://bodyzonesports.com/hours-and-directions/
+  // Google hours match the fitness schedule, not public skate.
+  // Queries: "body zone ice skating", "bodyzone ice skating", "body zone public skating".
+  'ChIJK7SR0Z93xokRVFXJK1ETwk4': {
+    website: 'https://bodyzonesports.com/public-ice-skating/',
+    title: 'Body Zone Ice Skating: Public Skating Hours',
+    description: 'Body Zone ice skating in Reading, PA lists public skate at $15 with skates included. The posted 5 a.m. hours are the fitness club. Call 610-376-2100 first.',
+    lede: 'Body Zone ice skating in Reading, Pennsylvania. Also searched as Body Zone public skating and Bodyzone ice skating.',
+    suppressOpeningHours: true,
+    hoursCaution: 'These hours match the fitness schedule on the operator hours page, checked December 14, 2026. That page says ice and indoor sports hours vary by program. They are not the public skating sessions.',
+    whereFaq: 'Google lists Body Zone Sports and Wellness Complex at 3103 Paper Mill Rd, Reading, PA 19610. The operator pages, checked December 14, 2026, print 3103 Paper Mill Road, Wyomissing, PA 19610, just off Route 222 north of Reading. The street and ZIP match. The city name does not. Use the operator address if a map pin and the entrance disagree.',
+    hoursFaq: 'The public skating page, checked December 14, 2026, lists December weekends (Dec 4 to 20) as Friday 7:30 to 9:00 pm, Saturday 2:15 to 3:45 pm and 7:30 to 9:00 pm, and Sunday 2:15 to 3:45 pm. Those lines do not print a year. Holiday week lines (Dec 24 to Jan 3) print start times and do not print an end time. The same site\'s hours page dates the fitness club September 8, 2026 through May 31, 2027, Monday to Thursday 5:00 AM to 10:00 PM, Friday 5:00 AM to 9:30 PM, and Saturday and Sunday 7:00 AM to 7:00 PM. Those fitness hours match Google. The hours page says ice and indoor sports hours vary by programming.',
+    phoneFaq: 'Google and the operator pages use 610-376-2100. The policies page also prints info@bodyzonesports.com and fax 610-376-4131.',
+    extraLinks: [
+      { href: '/public-ice-skating-near-me/', label: 'Public ice skating near me' },
+      { href: '/states/pennsylvania/', label: 'Ice skating rinks in Pennsylvania' },
+      { href: '/pennsylvania/reading/', label: 'Ice skating in Reading' },
+    ],
+    extraFaqs: [
+      {
+        q: 'What are Body Zone public skating hours?',
+        a: 'The public skating page, checked December 14, 2026, lists December weekends from Dec 4 to 20: Friday 7:30 to 9:00 pm, Saturday 2:15 to 3:45 pm and 7:30 to 9:00 pm, and Sunday 2:15 to 3:45 pm. Those lines do not print a year. Holiday week (Dec 24 to Jan 3) lists Dec 24 and 29 at 11:30 am; Dec 26, 28, and Jan 2 at 11:30 am, 2:00 pm, 4:30 pm, and 7:00 pm; Dec 27, 31, and Jan 3 at 11:30 am, 2:00 pm, and 4:30 pm; and Dec 30 at 11:30 am and 2:00 pm. The holiday-week lines do not print an end time. The page says sessions are 90 minutes on Rink 2 and that more sessions may be added later in December. Google\'s 5:00 a.m. hours are the fitness club.',
+      },
+      {
+        q: 'How much is Body Zone ice skating?',
+        a: 'The public skating page, checked December 14, 2026, lists $15 per skater, ages 3 and up, with skate rental included. Figure and hockey skates are available. Skaters 16 and under must be with a parent or guardian. Tickets are non-refundable. The page says to create a free Bond Sports account to register, and that old Body Zone logins will not work. The policies page says public skating is offered year round at designated times and that normal admission fees apply.',
+      },
+    ],
+    extraHtml: `<section class="rink-season" aria-labelledby="body-zone-public">
+      <h2 id="body-zone-public">Body Zone ice skating and public skating</h2>
+      <p>People searching for Body Zone ice skating, Bodyzone ice skating, or Body Zone public skating mean this complex: Body Zone Sports and Wellness Complex on Paper Mill Road.</p>
+      <p>On December 14, 2026 the operator's <a href="https://bodyzonesports.com/public-ice-skating/" target="_blank" rel="nofollow noopener noreferrer">public ice skating page</a> listed December weekends (Dec 4 to 20) and a holiday week (Dec 24 to Jan 3). Those date lines do not print a year. The same site's <a href="https://bodyzonesports.com/hours-and-directions/" target="_blank" rel="nofollow noopener noreferrer">hours page</a>, checked the same day, dates the fitness club September 8, 2026 through May 31, 2027.</p>
+      <h3>Public skating times on the operator page</h3>
+      <p>December weekends, Dec 4 to 20: Friday 7:30 to 9:00 pm. Saturday 2:15 to 3:45 pm and 7:30 to 9:00 pm. Sunday 2:15 to 3:45 pm.</p>
+      <p>Holiday week, Dec 24 to Jan 3, as printed, without an end time on these lines: Dec 24 and 29, 11:30 am. Dec 26, 28, and Jan 2, 11:30 am, 2:00 pm, 4:30 pm, and 7:00 pm. Dec 27, 31, and Jan 3, 11:30 am, 2:00 pm, and 4:30 pm. Dec 30, 11:30 am and 2:00 pm.</p>
+      <p>The same section says $15 per skater, ages 3 and up, skate rentals included, 90-minute sessions on Rink 2, and that more sessions may be added later in December. A details list repeats $15 per person, says figure and hockey skates are available, says sessions are open to ages 3 and older, says skaters 16 and under must be accompanied by a parent or guardian, and says tickets are non-refundable. Registration uses a free Bond Sports account. The page says old Body Zone logins will not work.</p>
+      <h3>Fitness hours are not the skate</h3>
+      <p>The hours page says fitness hours are Monday to Thursday 5:00 AM to 10:00 PM, Friday 5:00 AM to 9:30 PM, and Saturday and Sunday 7:00 AM to 7:00 PM, for September 8, 2026 through May 31, 2027. Fitness is closed on Thanksgiving. Physical therapy is Monday to Friday 6:30 AM to 7:00 PM. Ice and indoor sports hours vary based on programming. Google's weekly hours match the fitness lines. Do not use them as the public skating session. The policies page says public skating is offered year round at designated times, tells guests to ask Guest Services or consult bodyzonesports.com/skate, and says normal admission fees apply.</p>
+      <h3>Which city name to use</h3>
+      <p>Google lists 3103 Paper Mill Rd, Reading, PA 19610, phone (610) 376-2100. The operator pages print 3103 Paper Mill Road, Wyomissing, PA 19610, and the same phone. The hours page says the complex is just off Route 222, north of the city of Reading. The policies page also prints info@bodyzonesports.com and fax 610-376-4131. If the pin says Reading and the door says Wyomissing, follow the operator address.</p>
+      <p>The policies page says to park in designated spaces and describes a large overflow lot at the far end of the facility. It does not print a parking price. It says cars in handicapped spaces without authorization, on the grass, in roadways, or in fire lanes can be towed. Google's October 8, 2026 import lists a free parking lot. That price is not on the policies page.</p>
+      <p>More rinks: <a href="/pennsylvania/reading/">ice skating in Reading</a>, <a href="/states/pennsylvania/">ice skating in Pennsylvania</a>, and <a href="/public-ice-skating-near-me/">public ice skating near me</a>.</p>
+    </section>`,
+  },
+
+  // Cuddy Family Lake Ice Skating, Anchorage. Full detail is in data/enrichment.json.
+  // City ice list and winter status checked 2026-12-14. Street on the ice list is
+  // 201 W 40th Ave. Google and alaska.org use 201 E. 40th Ave.
+  'ChIJy7FITMWXyFYRNdk24gXe5hQ': {
+    website: 'https://www.muni.org/departments/parks_and_recreation/winter_maintenance.php',
+    street: '201 W 40th Ave',
+    title: 'Cuddy Family Lake Ice Skating, Anchorage',
+    description: 'Cuddy Family Lake ice skating in Anchorage is a pond and a paved oval at Midtown Park. The city status page is the live check. No daily fee or hours are posted.',
+    lede: 'Cuddy Family Lake ice skating at Cuddy Family Midtown Park in Anchorage, Alaska. The park has a skating pond and a paved oval. The city status page is the live check.',
+    suppressOpeningHours: true,
+    whereFaq: 'The city ice rinks page lists Cuddy Family Midtown Park at 201 W 40th Ave for lake skating and lists the oval at the same address. The Winter Solstice Festival page lists the park at 201 E 40th Ave. alaska.org prints 201 E. 40th Ave, Anchorage, AK 99503. Google\'s import uses 201 E 40th Ave and ZIP 99503. This page shows 201 W 40th Ave from the ice rinks list. If the pin and the entrance disagree, use the city ice list and then the status page.',
+    hoursFaq: 'No daily public hours were posted on the city pages checked December 14, 2026. The winter status page, updated December 9, 2026, said lake ice maintenance had not started and listed the skating pond at 8.5 inches, Establishing Ice (Closed). The same update said outdoor rink maintenance had not started, while the oval row said Excellent. Use that page as the live check. Do not treat either line as a permanent schedule.',
+    phoneFaq: 'No phone is printed for the pond or the oval. The city ice rinks page prints 907-343-4040 and 907-249-7570 next to 2020 W 48th Ave, which is not the park, and Registration@muni.org. The Winter Solstice Festival page lists Cathy Janigo at 907-343-4492 and cathy.janigo@anchorageak.gov. The Skater Tots page lists hollyanne.petersen@anchorageak.gov and does not print a phone.',
+    extraLinks: [
+      { href: '/states/alaska/', label: 'Ice skating rinks in Alaska' },
+      { href: '/alaska/anchorage/', label: 'Ice skating in Anchorage' },
+      { href: '/us-ice-rinks-by-state/', label: 'US ice rinks by state, 2026 count' },
+    ],
+  },
 };
 
 export function noteFor(listing) {
