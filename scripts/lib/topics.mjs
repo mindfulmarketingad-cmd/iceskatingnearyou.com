@@ -612,6 +612,7 @@ export function buildTopicPages(ctx) {
       { href: '/blog/outdoor-ice-skating-new-jersey-december-2026/', label: 'Outdoor ice skating in New Jersey this December' },
       { href: '/blog/holiday-ice-skating-southern-california-2026/', label: 'Holiday ice skating in Southern California' },
       { href: '/blog/christmas-ice-skating-washington-dc-2026/', label: 'Christmas ice skating near Washington, DC' },
+      { href: '/blog/new-years-eve-ice-skating-2026/', label: "New Year's Eve ice skating hours for 2026" },
     ],
     faqSeed: { what: 'outdoor ice rinks', where: 'the United States' },
   });

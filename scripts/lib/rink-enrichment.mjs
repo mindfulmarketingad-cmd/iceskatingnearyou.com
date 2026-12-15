@@ -161,6 +161,7 @@ export function renderEnrichment(listing) {
       <h2 id="enrich-food">Food near ${esc(name)}</h2>
       <p>${esc(e.food.intro || '')}</p>
       ${placeCards(e.food.items)}
+      ${sourceLine(e.food.sources)}
     </section>`);
   }
 
@@ -169,6 +170,7 @@ export function renderEnrichment(listing) {
       <h2 id="enrich-todo">Things to do near ${esc(name)}</h2>
       <p>${esc(e.todo.intro || '')}</p>
       ${placeCards(e.todo.items)}
+      ${sourceLine(e.todo.sources)}
     </section>`);
   }
 
