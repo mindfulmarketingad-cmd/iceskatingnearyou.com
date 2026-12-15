@@ -3085,5 +3085,374 @@
         "a": "The ice rinks page prints 907-343-4040 and 907-249-7570 next to 2020 W 48th Ave, which is not the park, and Registration@muni.org. The solstice page lists Cathy Janigo at 907-343-4492. The Skater Tots page lists hollyanne.petersen@anchorageak.gov. No phone was printed for the pond or the oval themselves. The live ice check is the winter status page."
       }
     ]
+  },
+  "ChIJfQqKhsIzDogRdWwznWFC8-g": {
+    "rink": "Bobby Hull Community Ice Rink",
+    "checked": "2026-12-15",
+    "checkedLabel": "Dec 15, 2026",
+    "operatorUrl": "https://thetownofcicero.com/wp-content/uploads/2026/11/Town-News-NOVEMBER-1.pdf",
+    "operatorLabel": "the November 2026 Cicero Town News",
+    "notice": "The rink Facebook page did not load on December 15, 2026. No town page read that day printed a daily public-skate grid for the weeks after the November 29 opening event. Call (708) 477-6875 before you go.",
+    "intro": "Bobby Hull Community Ice Rink is the Town of Cicero sheet at Cicero Community Park. The FY2026 budget says the rink runs on ice in winter when temperatures allow and as a roller rink in spring and summer. The November 2026 Town News advertised a November 29 opening event. Ticket prices below are from a Do312 venue page that prints no date, repeated on a Nova directory page. They are not a town fee schedule.",
+    "glance": [
+      {
+        "label": "Operator",
+        "value": "Town of Cicero. The FY2026 budget calls the department Community Park Ice Rink."
+      },
+      {
+        "label": "Address on this page",
+        "value": "3400 S 53rd Ave, Cicero, IL 60804, from Google. The town news uses 34th St. and Laramie Ave for the park."
+      },
+      {
+        "label": "Phone on directory pages",
+        "value": "(708) 477-6875. Not printed on the town pages read December 15, 2026."
+      },
+      {
+        "label": "Opening event",
+        "value": "November 29, 2026, 4:00 p.m. to 7:00 p.m., Christmas in the Park, from the November 2026 Town News."
+      },
+      {
+        "label": "Daily public skate",
+        "value": "Not published on the town pages read December 15, 2026."
+      }
+    ],
+    "prices": {
+      "intro": "The Town of Cicero FY2026 budget, transmitted March 19, 2026, has an Ice Rink Admission Fees revenue line and a rink-rental line. It does not print a per-skater price, so that budget is not a ticket price. The dollar amounts below are the Do312 venue page, checked December 15, 2026, which prints no date on the fees. Nova's listing repeats the open-skate and rental figures and does not repeat the hockey or stick-and-puck figures.",
+      "rows": [
+        {
+          "label": "Open skate, Cicero resident",
+          "value": "$1 on Do312. Nova repeats $1."
+        },
+        {
+          "label": "Skate rental, Cicero resident",
+          "value": "$1 on Do312. Nova repeats $1."
+        },
+        {
+          "label": "Recreational hockey, resident",
+          "value": "$5 on Do312. Goalies free on that page."
+        },
+        {
+          "label": "Stick and puck, resident",
+          "value": "$5 on Do312."
+        },
+        {
+          "label": "Open skate, non-resident",
+          "value": "$5 on Do312. Nova repeats $5."
+        },
+        {
+          "label": "Skate rental, non-resident",
+          "value": "$3 on Do312. Nova repeats $3."
+        },
+        {
+          "label": "Recreational hockey, non-resident",
+          "value": "$10 on Do312. Goalies free on that page."
+        },
+        {
+          "label": "Stick and puck, non-resident",
+          "value": "$10 on Do312."
+        }
+      ],
+      "notes": [
+        "Do312 does not say which year these fees cover. Treat them as that page's undated list, not as the town's 2026-27 fee schedule.",
+        "Nova's page says outdoor session times and pricing can change and tells visitors to check Facebook. Facebook did not load on December 15, 2026.",
+        "The FY2026 budget does not print a resident or non-resident rate."
+      ],
+      "sources": [
+        {
+          "label": "Do312 venue page",
+          "url": "https://do312.com/venues/bobby-hull-community-ice-rink"
+        },
+        {
+          "label": "Nova Ice Skating listing",
+          "url": "https://novaiceskating.com/rinks/listing/bobby-hull-community-ice-rink/"
+        },
+        {
+          "label": "Town of Cicero FY2026 budget",
+          "url": "https://thetownofcicero.com/wp-content/uploads/2026/03/Cicero-2026-BUDGET-FINAL.pdf"
+        }
+      ]
+    },
+    "hours": {
+      "intro": "The November 2026 Cicero Town News, pages 16 and 22, advertises November 29, 2026, 4:00 p.m. to 7:00 p.m., at Cicero Community Park, 34th St. and Laramie Ave, under the heading Opening of the Bobby Hull Ice Rink. The listed activities are a photo with Santa, characters, a Christmas train, crafts, horse and carriage rides, and story time. That 4:00 to 7:00 p.m. window is the event. It is not a weekly public-skate grid, and December 15 is after that date. The FY2026 budget says the rink operates in winter while temperatures support skating and as a roller rink in spring and summer. It does not print a clock time. Structured opening hours are omitted on purpose.",
+      "rows": [
+        {
+          "days": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "value": "No town public-skate time published. Google lists 10:00 a.m. to 8:30 p.m. Do312 lists 9:00 a.m. to 9:00 p.m. with no date."
+        }
+      ],
+      "noStructuredHours": true,
+      "summary": "No confirmed daily public-skate grid. The Nov. 29, 2026 town event was 4:00 to 7:00 p.m. Google lists 10:00 a.m. to 8:30 p.m.",
+      "googleNote": "Google's October 8, 2026 import lists 10:00 a.m. to 8:30 p.m. every day. Do312, checked December 15, 2026, lists 9:00 a.m. to 9:00 p.m. next to the address and does not date that line. Neither string is published here as the current session.",
+      "holiday": [
+        "November 29, 2026, 4:00 p.m. to 7:00 p.m.: Christmas in the Park and the opening of the Bobby Hull Ice Rink, at Cicero Community Park. That is the only holiday clock time in the November 2026 Town News.",
+        "Christmas Day, New Year's Eve, and New Year's Day hours were not in the town pages read December 15, 2026."
+      ],
+      "sources": [
+        {
+          "label": "Cicero Town News, November 2026",
+          "url": "https://thetownofcicero.com/wp-content/uploads/2026/11/Town-News-NOVEMBER-1.pdf"
+        },
+        {
+          "label": "Town of Cicero FY2026 budget",
+          "url": "https://thetownofcicero.com/wp-content/uploads/2026/03/Cicero-2026-BUDGET-FINAL.pdf"
+        },
+        {
+          "label": "Do312 venue page",
+          "url": "https://do312.com/venues/bobby-hull-community-ice-rink"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "town",
+        "heading": "What the town publishes",
+        "paragraphs": [
+          "The FY2026 budget says the Town of Cicero, joined by representatives of Wirtz Beverage and Chicago Blackhawk Hall of Famer Bobby Hull, opened the rink in January 2012. The same paragraph says it operates during the winter months while temperatures support skating and as a roller rink during the spring and summer. The budget's Community Park Ice Rink department is still in the FY2026 expenditure tables. The transmittal letter is dated March 19, 2026.",
+          "The November 2026 Town News is a resident newsletter, volume 43. The English and Spanish flyers both name November 29, 2026, 4:00 p.m. to 7:00 p.m., Cicero Community Park, 34th St. and Laramie Ave, and the opening of the Bobby Hull ice rink. They do not print admission, a weekly schedule, or a closing date for the season."
+        ],
+        "sources": [
+          {
+            "label": "Town of Cicero FY2026 budget",
+            "url": "https://thetownofcicero.com/wp-content/uploads/2026/03/Cicero-2026-BUDGET-FINAL.pdf"
+          },
+          {
+            "label": "Cicero Town News, November 2026",
+            "url": "https://thetownofcicero.com/wp-content/uploads/2026/11/Town-News-NOVEMBER-1.pdf"
+          }
+        ]
+      }
+    ],
+    "parking": {
+      "parking": [
+        "The May 2025 Cicero town news tells volunteers to meet at the Bobby Hull Ice Rink parking lot, 5410 West 34th Street. That line does not print a parking fee. The same sentence is about a spring cleanup, not a winter skate.",
+        "The November 2026 Town News contact page lists 5410 W. 34th Street as the Cicero Public Safety Building and Senior Services, Monday through Friday 8 a.m. to 4 p.m. That is the same street address the May 2025 news uses for the rink parking lot. This page does not treat the public safety building hours as the rink hours.",
+        "Nova's directory page says free parking at Community Park. The town pages read December 15, 2026 do not say the lot is free. Google's October 8, 2026 import lists a wheelchair accessible parking lot and does not list a price."
+      ],
+      "transit": [
+        "CTA's 54th/Cermak station page, checked December 15, 2026, lists the Pink Line station at 2134 S. 54th Av., Cicero, IL 60804. It says the station is accessible, between 54th Avenue and Laramie Avenue, just north of Cermak Road. Park and Ride is $4 for 12 hours, $80 monthly, and $68 at the bulk rate. Connections listed there are CTA bus 21 and N60, and Pace buses 322, 302, and 316. Those connections are at the station, not a promise that a bus stops at the rink door.",
+        "OpenStreetMap's Nominatim point for 54th/Cermak CTA Station, searched December 15, 2026, is 2151 South 54th Avenue. Straight-line from the rink pin at 41.830631, -87.75619 to that point is about 1.46 miles, rounded here to 1.5 miles. CTA prints 2134 and OpenStreetMap prints 2151. Use the CTA station page for the address.",
+        "The Pink Line timetable was not copied. The station page is the source for the address, the fare for the park-and-ride lot, and the bus numbers."
+      ],
+      "access": [
+        "Google's October 8, 2026 import lists a wheelchair accessible entrance and a wheelchair accessible parking lot.",
+        "CTA's 54th/Cermak page says the station is accessible, with accessible entry and farecard vending. That is the station, not the rink building.",
+        "No town page read December 15, 2026 said whether the rink sheet, rental counter, or restrooms are step-free."
+      ],
+      "sources": [
+        {
+          "label": "Cicero Town News, May 2025",
+          "url": "https://thetownofcicero.com/wp-content/uploads/2025/05/CTN_May_2025_Spanish.pdf"
+        },
+        {
+          "label": "Cicero Town News, November 2026",
+          "url": "https://thetownofcicero.com/wp-content/uploads/2026/11/Town-News-NOVEMBER-1.pdf"
+        },
+        {
+          "label": "CTA 54th/Cermak station",
+          "url": "https://www.transitchicago.com/station/54th/"
+        },
+        {
+          "label": "Nova Ice Skating listing",
+          "url": "https://novaiceskating.com/rinks/listing/bobby-hull-community-ice-rink/"
+        },
+        {
+          "label": "Nominatim, 54th/Cermak",
+          "url": "https://nominatim.openstreetmap.org/search?q=54th%2FCermak%20CTA&format=json"
+        }
+      ]
+    },
+    "programs": [
+      {
+        "title": "Open skate, recreational hockey, and stick and puck",
+        "text": "Do312's venue page, checked December 15, 2026, prices open skate, recreational hockey, and stick and puck, with goalies free for the hockey line. Nova's page says open skate and stick-and-puck sessions are offered in season and that hours are posted seasonally. Neither page prints a 2026-27 calendar. The town budget does not name those programs."
+      },
+      {
+        "title": "Lessons and birthday parties",
+        "text": "No lesson price, lesson schedule, or birthday-party package was on the Town News, the FY2026 budget, Do312, or Nova when those pages were read on December 15, 2026. Nova's page also inserts unrelated rink addresses in other states, so it is a directory, not the town. Ask the rink before you book a class or a party."
+      },
+      {
+        "title": "Roller season",
+        "text": "The FY2026 budget says the same facility is a roller rink in spring and summer. It does not print roller hours or a roller price. December 15 is inside the months the budget calls the ice season, and the November 29, 2026 Town News advertised an ice opening. That does not prove the sheet is ice on a later day. Cold weather is the budget's condition."
+      }
+    ],
+    "amenities": [
+      "Do312 says children 13 and under must be with an adult 19 or older.",
+      "Do312 says family skate requires an adult with children under 18.",
+      "Do312 says photo identification is required for all activities to verify age. It accepts a school ID, state ID, state driver's license, foreign ID with a photo and date of birth, passport, or military ID.",
+      "Nova says a photo ID is required to verify residency and age, and that visits are walk-in during posted session times. It does not print the session times.",
+      "Google's October 8, 2026 import: 4.7 stars from 235 reviews.",
+      "The November 29, 2026 town event lists Santa photos, characters, a Christmas train, crafts, carriage rides, and story time. Those are event activities, not everyday rink amenities."
+    ],
+    "food": {
+      "intro": "Distances are straight-line miles from the rink pin at 41.830631, -87.75619 to OpenStreetMap points returned by Nominatim on December 15, 2026. They are not driving miles. Restaurant hours and prices were not checked. The June 2025 Cicero Town News names Portillo's among businesses in town and does not give these street numbers.",
+      "items": [
+        {
+          "name": "Portillo's",
+          "address": "3300 South Cicero Avenue, Cicero, IL 60804",
+          "distance": "About 0.6 miles",
+          "note": "OpenStreetMap lists it as fast food. The straight-line distance is about 0.62 miles, rounded here to 0.6."
+        },
+        {
+          "name": "Golden Corral",
+          "address": "3330 South Cicero Avenue, Cicero, IL 60804",
+          "distance": "About 0.6 miles",
+          "note": "OpenStreetMap lists it as a restaurant. The straight-line distance is about 0.61 miles, rounded here to 0.6."
+        },
+        {
+          "name": "Dunkin'",
+          "address": "3146 South Cicero Avenue, Cicero, IL 60804",
+          "distance": "About 0.7 miles",
+          "note": "OpenStreetMap lists a Dunkin' at this address about 0.68 miles away, rounded here to 0.7. A second Dunkin' on Roosevelt Road was farther and is not listed."
+        },
+        {
+          "name": "Sonic",
+          "address": "2922 South Cicero Avenue, Cicero, IL 60804",
+          "distance": "About 0.9 miles",
+          "note": "OpenStreetMap lists it as fast food. The straight-line distance is about 0.86 miles, rounded here to 0.9."
+        },
+        {
+          "name": "McDonald's",
+          "address": "2827 South Cicero Avenue, Cicero, IL 60804",
+          "distance": "About 1.0 mile",
+          "note": "OpenStreetMap lists it as fast food. The straight-line distance is about 0.96 miles, rounded here to 1.0."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Nominatim searches, Dec 15, 2026",
+          "url": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "label": "Cicero Town News, June 2025",
+          "url": "https://thetownofcicero.com/wp-content/uploads/2025/07/English-Town-News-June-2025.pdf"
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Distances are straight-line miles from the rink pin to OpenStreetMap points returned by Nominatim on December 15, 2026. They are not driving miles. Attraction hours were not checked, except the library phone and address printed in the November 2026 Town News.",
+      "items": [
+        {
+          "name": "Cicero Community Park",
+          "address": "Cicero, at 34th St. and Laramie Ave on the town flyer",
+          "distance": "About 0.1 miles",
+          "note": "The rink pin sits in the park. OpenStreetMap's park point is about 0.06 miles from the pin, rounded here to 0.1. The November 29, 2026 opening event is at this park."
+        },
+        {
+          "name": "Hawthorne Race Course",
+          "address": "3501 South Laramie Avenue, Stickney, IL 60804",
+          "distance": "About 0.5 miles",
+          "note": "OpenStreetMap lists it as a stadium. The straight-line distance is about 0.46 miles, rounded here to 0.5. Race dates were not checked."
+        },
+        {
+          "name": "Morton College",
+          "address": "3801 South Central Avenue, Cicero, IL 60804",
+          "distance": "About 0.5 miles",
+          "note": "OpenStreetMap lists the college at this address. The straight-line distance is about 0.53 miles, rounded here to 0.5."
+        },
+        {
+          "name": "Cicero Public Library",
+          "address": "5225 West Cermak Road, Cicero, IL 60804",
+          "distance": "About 1.4 miles",
+          "url": "https://cicerolibrary.org/",
+          "phone": "(708) 652-8084",
+          "note": "The November 2026 Town News prints this address, phone, and cicerolibrary.org. OpenStreetMap's point is about 1.39 miles from the rink pin, rounded here to 1.4. Library hours were not copied."
+        },
+        {
+          "name": "Chicago Portage National Historic Site",
+          "address": "OpenStreetMap point in Lyons",
+          "distance": "About 3.1 miles",
+          "note": "OpenStreetMap lists the site in Lyons. The point includes the number 4800 and no street name. The straight-line distance is about 3.10 miles, rounded here to 3.1."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Nominatim searches, Dec 15, 2026",
+          "url": "https://nominatim.openstreetmap.org/"
+        },
+        {
+          "label": "Cicero Town News, November 2026",
+          "url": "https://thetownofcicero.com/wp-content/uploads/2026/11/Town-News-NOVEMBER-1.pdf"
+        }
+      ]
+    },
+    "tips": [
+      "The November 29, 2026 opening event has already passed as of December 15. A flyer for that night is not this week's session.",
+      "Bring a photo ID if you use the Do312 rules. That page requires one for every activity, and it lists which IDs count.",
+      "The budget's ice-versus-roller line depends on temperature. Ask whether the sheet is ice before you bring skates.",
+      "CTA park-and-ride prices are for the 54th/Cermak station lot, not for the rink lot."
+    ],
+    "confirm": [
+      "Daily public-skate hours for the rest of the 2026-27 season, and any Christmas, New Year's Eve, or New Year's Day hours. The Facebook page did not load on December 15, 2026.",
+      "Whether Do312's undated $1 and $5 fees are the fees charged now. The town budget does not print a per-skater price.",
+      "Whether the parking lot at 5410 West 34th Street is free. Nova says free. The town news does not.",
+      "Lessons, hockey clinics, and birthday parties. None of the pages read on December 15, 2026 priced them.",
+      "Whether a Pace or CTA bus stops at the rink, rather than at the 54th/Cermak station.",
+      "Which door to use if Google's 3400 S 53rd Ave pin and the 34th and Laramie park entrance do not match.",
+      "Whether the rink is on ice or set up for roller on the day you go."
+    ],
+    "contact": {
+      "phone": "(708) 477-6875",
+      "phoneNote": "Google's October 8, 2026 import, Do312, and Nova. Not printed on the town pages read December 15, 2026"
+    },
+    "sources": [
+      {
+        "label": "Cicero Town News, November 2026",
+        "url": "https://thetownofcicero.com/wp-content/uploads/2026/11/Town-News-NOVEMBER-1.pdf"
+      },
+      {
+        "label": "Town of Cicero FY2026 budget",
+        "url": "https://thetownofcicero.com/wp-content/uploads/2026/03/Cicero-2026-BUDGET-FINAL.pdf"
+      },
+      {
+        "label": "Do312 venue page",
+        "url": "https://do312.com/venues/bobby-hull-community-ice-rink"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "When did Bobby Hull Community Ice Rink open for 2026?",
+        "a": "The November 2026 Cicero Town News advertises November 29, 2026, 4:00 p.m. to 7:00 p.m., at Cicero Community Park, 34th St. and Laramie Ave, as the opening of the Bobby Hull Ice Rink, with Santa, a Christmas train, crafts, and carriage rides. That is an event window. It is not a weekly schedule, and it does not say the rink stays open after that night."
+      },
+      {
+        "q": "How much does it cost to skate at Bobby Hull?",
+        "a": "Do312, checked December 15, 2026, lists Cicero residents at $1 for open skate and $1 for skate rental, and non-residents at $5 and $3. Recreational hockey is $5 for residents and $10 for non-residents, goalies free. Stick and puck is $5 and $10. The page has no date. Nova repeats the open-skate and rental figures. The FY2026 town budget does not print a per-skater price. Call (708) 477-6875 to confirm."
+      },
+      {
+        "q": "What are the public skate hours?",
+        "a": "No daily grid was on the town pages read December 15, 2026. Google's October 8, 2026 import lists 10:00 a.m. to 8:30 p.m. every day. Do312 lists 9:00 a.m. to 9:00 p.m. with no date. The Facebook page did not load. Do not treat either clock time as the session."
+      },
+      {
+        "q": "Is the rink ice or roller?",
+        "a": "The FY2026 budget says ice in winter when temperatures support skating, and roller in spring and summer. The November 29, 2026 Town News advertised an ice opening. Ask the rink which surface is down on the day you go."
+      },
+      {
+        "q": "What are the rules for kids?",
+        "a": "Do312 says children 13 and under must be with an adult 19 or older, family skate requires an adult with children under 18, and a photo ID is required. Accepted IDs on that page are a school ID, state ID, driver's license, foreign ID with a photo and date of birth, passport, and military ID. The town pages read December 15, 2026 do not print those rules."
+      },
+      {
+        "q": "Where do I park?",
+        "a": "The May 2025 town news names a Bobby Hull Ice Rink parking lot at 5410 West 34th Street and does not print a fee. The November 2026 contact page uses that address for the Public Safety Building, open Monday through Friday 8 a.m. to 4 p.m. Nova says parking at Community Park is free. The town pages do not say that. Google lists an accessible parking lot and no price."
+      },
+      {
+        "q": "How do I get there by train?",
+        "a": "CTA's 54th/Cermak Pink Line station is at 2134 S. 54th Av. The station page lists Park and Ride at $4 for 12 hours and connections to CTA buses 21 and N60 and Pace buses 322, 302, and 316. OpenStreetMap places a station point at 2151 South 54th Avenue, about 1.5 miles straight-line from the rink pin. Those buses are station connections, not a stop confirmed at the rink."
+      },
+      {
+        "q": "What is there to eat nearby?",
+        "a": "Straight-line from the rink pin to OpenStreetMap points on December 15, 2026: Portillo's at 3300 South Cicero Avenue and Golden Corral at 3330 South Cicero Avenue are about 0.6 miles, Dunkin' at 3146 South Cicero Avenue is about 0.7 miles, Sonic at 2922 South Cicero Avenue is about 0.9 miles, and McDonald's at 2827 South Cicero Avenue is about 1.0 mile. Hours were not checked."
+      },
+      {
+        "q": "What else is near the rink?",
+        "a": "Cicero Community Park is the park the rink sits in, about 0.1 miles from the pin to the OpenStreetMap park point. Hawthorne Race Course at 3501 South Laramie Avenue in Stickney is about 0.5 miles. Morton College at 3801 South Central Avenue is about 0.5 miles. Cicero Public Library at 5225 West Cermak Road is about 1.4 miles, phone (708) 652-8084 in the November 2026 Town News. Chicago Portage National Historic Site's OpenStreetMap point in Lyons is about 3.1 miles."
+      }
+    ]
   }
 }

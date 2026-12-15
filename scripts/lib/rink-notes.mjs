@@ -449,6 +449,47 @@ const NOTES = {
       { href: '/us-ice-rinks-by-state/', label: 'US ice rinks by state, 2026 count' },
     ],
   },
+
+  // New Year's Eve guide, 2026-12-15. Facts stay on the blog page.
+  'ChIJi0BlVx1T5okRJRttpvnaV1Q': {
+    extraLinks: [
+      { href: '/blog/new-years-eve-ice-skating-2026/', label: "New Year's Eve ice skating hours for 2026" },
+    ],
+  },
+  'ChIJl8iUI2IDyIkREe4AnnYLwyQ': {
+    extraLinks: [
+      { href: '/blog/new-years-eve-ice-skating-2026/', label: "New Year's Eve ice skating hours for 2026" },
+    ],
+  },
+  'ChIJs5oJNHyJwokROlfcr53cFu8': {
+    extraLinks: [
+      { href: '/blog/new-years-eve-ice-skating-2026/', label: "New Year's Eve ice skating hours for 2026" },
+    ],
+  },
+  'ChIJ7W9nsCQK3okRRlYgJGZ_qTw': {
+    extraLinks: [
+      { href: '/blog/new-years-eve-ice-skating-2026/', label: "New Year's Eve ice skating hours for 2026" },
+    ],
+  },
+
+  // Bobby Hull Community Ice Rink, Cicero, IL. Full detail is in data/enrichment.json.
+  // Town News November 2026 and the FY2026 budget were read December 15, 2026.
+  // facebook.com/bobbyhullcommunityicerink did not load that day.
+  'ChIJfQqKhsIzDogRdWwznWFC8-g': {
+    website: 'https://www.facebook.com/bobbyhullcommunityicerink',
+    title: 'Bobby Hull Ice Rink, Cicero: Prices and Hours',
+    description: 'Bobby Hull Community Ice Rink in Cicero, IL. The town advertised a Nov. 29, 2026 opening event. Do312 lists $1 resident skate. Confirm this week\'s hours first.',
+    lede: 'Bobby Hull Community Ice Rink is the Town of Cicero rink in Cicero Community Park. The November 2026 town news advertised a November 29 opening event. It does not print a daily public-skate grid.',
+    suppressOpeningHours: true,
+    hoursCaution: 'Google\'s October 8, 2026 import lists 10:00 a.m. to 8:30 p.m. every day. Do312 lists 9:00 a.m. to 9:00 p.m. with no date. Neither string is a confirmed 2026-27 public-skate session.',
+    whereFaq: 'Google lists 3400 S 53rd Ave, Cicero, IL 60804. The November 2026 Cicero Town News places the November 29 opening event at Cicero Community Park, 34th St. and Laramie Ave. The May 2025 town news tells volunteers to meet at the Bobby Hull Ice Rink parking lot, 5410 West 34th Street. The November 2026 contact page lists that same street address as the Public Safety Building and Senior Services. Use 34th and Laramie if the pin and the park entrance disagree.',
+    hoursFaq: 'No daily 2026-27 public-skate grid was on the town pages read December 15, 2026. The November 2026 Town News advertises November 29, 2026, 4:00 p.m. to 7:00 p.m., as Christmas in the Park and the opening of the Bobby Hull Ice Rink. That clock time is the event, not a weekly session. Google lists 10:00 a.m. to 8:30 p.m. daily. Do312 lists 9:00 a.m. to 9:00 p.m. with no date. The rink Facebook page did not load. Call (708) 477-6875 before you go.',
+    phoneFaq: 'Google\'s October 8, 2026 import and the Do312 and Nova directory pages print (708) 477-6875. The Town of Cicero pages read on December 15, 2026 did not print a rink phone. The November 2026 Town News prints (708) 652-8084 for the Cicero Public Library, which is not the rink.',
+    extraLinks: [
+      { href: '/states/illinois/', label: 'Ice skating rinks in Illinois' },
+      { href: '/illinois/cicero/', label: 'Ice skating in Cicero' },
+    ],
+  },
 };
 
 export function noteFor(listing) {

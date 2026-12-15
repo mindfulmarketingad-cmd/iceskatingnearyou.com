@@ -41,6 +41,7 @@ import { viatorBookSection, viatorPlaceFromText } from './lib/viator.mjs';
 import { ebookBuySection, EBOOK_AUTHOR, EBOOK_COVER_HEIGHT, EBOOK_COVER_SRC, EBOOK_COVER_WIDTH, EBOOK_DOWNLOAD_PATH, EBOOK_DOWNLOAD_SLUG, EBOOK_OG_IMAGE, EBOOK_PAGE_DESCRIPTION, EBOOK_PAGE_PATH, EBOOK_PAGE_TITLE, EBOOK_PAYMENT_URL, EBOOK_PDF_HREF, EBOOK_PDF_NAME, EBOOK_PREVIEWS, EBOOK_PRICE_LABEL, EBOOK_SOURCE_PDF, EBOOK_TITLE } from './lib/ebook.mjs';
 import { applyRinkNotes, noteFor } from './lib/rink-notes.mjs';
 import { directoryStudyPages, PUBLIC_SKATE_PATH, STUDY_PATH } from './lib/directory-study.mjs';
+import { admissionStudyPage, ADMISSION_PATH } from './lib/admission-study.mjs';
 import { enrichmentFor, renderEnrichment } from './lib/rink-enrichment.mjs';
 import { directionsTargets, telHref } from './lib/directions.mjs';
 import { applyBadges, applySocials, SOCIAL_LABELS, BADGE_RULES, fiveStarShare } from './lib/badges.mjs';
@@ -1604,8 +1605,10 @@ function homeHubLinks() {
   metroLinks.push({ href: '/blog/outdoor-ice-skating-new-jersey-december-2026/', label: 'Outdoor ice skating in New Jersey this December' });
   metroLinks.push({ href: '/blog/holiday-ice-skating-southern-california-2026/', label: 'Holiday ice skating in Southern California' });
   metroLinks.push({ href: '/blog/christmas-ice-skating-washington-dc-2026/', label: 'Christmas ice skating near Washington, DC' });
+  metroLinks.push({ href: '/blog/new-years-eve-ice-skating-2026/', label: "New Year's Eve ice skating hours for 2026" });
   metroLinks.push({ href: PUBLIC_SKATE_PATH, label: 'Public ice skating near me' });
   metroLinks.push({ href: STUDY_PATH, label: 'US ice rinks by state, 2026 count' });
+  metroLinks.push({ href: ADMISSION_PATH, label: 'Cheapest public ice skating by state' });
   if (!stateLinks.length && !metroLinks.length) return '';
   return `<section class="section section-tint directory-hubs" aria-labelledby="directory-hubs-heading">
   <div class="wrap">
@@ -1659,15 +1662,18 @@ const IOWA_GUIDE_PATH = '/blog/outdoor-ice-skating-central-iowa-december-2026/';
 const NJ_GUIDE_PATH = '/blog/outdoor-ice-skating-new-jersey-december-2026/';
 const SOCAL_GUIDE_PATH = '/blog/holiday-ice-skating-southern-california-2026/';
 const DC_XMAS_PATH = '/blog/christmas-ice-skating-washington-dc-2026/';
+const NYE_GUIDE_PATH = '/blog/new-years-eve-ice-skating-2026/';
 
 function holidayGuideBlurb(stateName) {
   const href = HOLIDAY_GUIDE_PATH;
   const text = {
     California: `December skaters in California can start with <a href="${href}">holiday ice skating near me this December</a>. It quotes the Fields of Ice operator page and cited dates for new outdoor rinks in Selma, Thousand Oaks, and West Hollywood. Christmas week hours for Pershing Square and L.A. LIVE are on <a href="${SOCAL_GUIDE_PATH}">holiday ice skating in Southern California</a>, checked December 12, 2026. The Long Beach rink is still unconfirmed there.`,
-    'New York': `For the Albany holiday season, see <a href="${href}">holiday ice skating near me this December</a>. It quotes the Empire State Plaza season page checked December 9, 2026, including free skating and the published holiday hours.`,
+    'New York': `For the Albany holiday season, see <a href="${href}">holiday ice skating near me this December</a>. It quotes the Empire State Plaza season page. December 31 hours for Empire State Plaza and Great Neck, re-read December 15, 2026, are on <a href="${NYE_GUIDE_PATH}">New Year's Eve ice skating hours</a>.`,
     Virginia: `Martinsville's temporary outdoor rink is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the city's Uptown Nights on Ice page for dates, hours, and ticket prices. Reston and Cameron Run are on <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>, checked December 13, 2026. Cameron Run's 2026 page does not mention ice.`,
     'District of Columbia': `The Wharf's operator page, checked December 13, 2026, says the rink opens December 16, 2026 and does not print weekly hours or a price. See <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>.`,
-    Maryland: `Herbert Wells Ice Rink in College Park publishes public skate hours separate from office hours, including Christmas Day and New Year's Day closures. The county page was checked December 13, 2026. See <a href="/maryland/college-park/herbert-wells-ice-rink/">Herbert Wells</a> and <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>.`,
+    Maryland: `Herbert Wells Ice Rink in College Park publishes public skate hours separate from office hours, including Christmas Day and New Year's Day closures. The county page was checked December 13, 2026. See <a href="/maryland/college-park/herbert-wells-ice-rink/">Herbert Wells</a> and <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>. Inner Harbor's December 31 hours, checked December 15, 2026, are on <a href="${NYE_GUIDE_PATH}">New Year's Eve ice skating hours</a>.`,
+    Texas: `Bee Cave on Ice is not in the October import. <a href="${NYE_GUIDE_PATH}">New Year's Eve ice skating hours</a> quotes the city page checked December 15, 2026, including the two December 31 lines that overlap.`,
+    Connecticut: `Winterfest Hartford's December 31 session is on <a href="${NYE_GUIDE_PATH}">New Year's Eve ice skating hours</a>, quoted from the operator page checked December 15, 2026.`,
     Pennsylvania: `The Brandywine Museum rink in Chadds Ford is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the museum's November 16, 2026 announcement, which sets opening day as December 18, 2026. <a href="/pennsylvania/reading/body-zone-sports-and-wellness-complex/">Body Zone in Reading</a> publishes public skating times that are not the fitness hours. That page was checked December 14, 2026.`,
     Iowa: `December outdoor skating in Ames, Des Moines, and Johnston is on <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>. It quotes city pages checked December 10, 2026, plus KCCI's December 2, 2026 list of free Iowa Wild community rinks.`,
     'New Jersey': `December outdoor hours for Cooper River, Roosevelt Park in Edison, and Littell's Pond are on <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>. It quotes county and township pages checked December 11, 2026.`,
@@ -2377,6 +2383,47 @@ function findQueryLabel(cat) {
 
 const CLASSES_NOTE = '<p>People searching for ice skating classes near them usually mean a learn-to-skate or group class. A rink is listed only when its own Google listing mentions lessons, classes, or a skating school.</p>';
 
+/**
+ * S11: "ice skating classes near me" still lands on these state pages at
+ * positions 7 to 9 with 0 clicks (Maryland 395 impressions at 7.1, Michigan
+ * 402 at 8.6, in the window ending 2026-12-12). S8 put "Ice Skating Classes"
+ * in the title. The description still named no city. Name the cities the
+ * way state hubs do. Ties stay alphabetical. This is not a class schedule.
+ */
+function lessonCityRows(items) {
+  const counts = new Map();
+  for (const listing of items) counts.set(listing.city, (counts.get(listing.city) || 0) + 1);
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+function lessonCityDescription(stateName, items) {
+  const rows = lessonCityRows(items);
+  const k = items.length;
+  const leads = [];
+  for (const n of [3, 2, 1]) {
+    if (rows.length < n) continue;
+    const where = joinNatural(rows.slice(0, n).map(([city]) => city));
+    leads.push(
+      `Ice skating classes near you in ${stateName}: ${where}. ${k} listings whose Google text mentions lessons or a skating school.`,
+      `Find ice skating classes near you in ${stateName}, including ${where}. ${k} rinks tagged from their own listings.`,
+    );
+  }
+  leads.push(`Ice skating classes near you in ${stateName}. ${k} listings mention lessons or a skating school in the Google text.`);
+  return fitDescription(leads, ['Confirm the class is open.', 'Not a class schedule.', 'Check before you go.', `Updated ${YEAR}.`]);
+}
+
+function lessonCityParagraph(stateName, items) {
+  const rows = lessonCityRows(items);
+  if (!rows.length) return '';
+  const shown = rows.slice(0, 3);
+  const where = joinNatural(shown.map(([city, n]) => `${city} (${n})`));
+  const tied = shown.every(([, n]) => n === shown[0][1]);
+  const lead = tied
+    ? `The first cities on this list, alphabetical where the counts tie, are ${where}.`
+    : `${shown[0][0]} has the most of these listings (${shown[0][1]}). Also named here: ${joinNatural(shown.slice(1).map(([city, n]) => `${city} (${n})`)) || 'no other city'}.`;
+  return `<p>In ${esc(stateName)}, ${items.length} ${plural(items.length, 'listing mentions', 'listings mention')} lessons, classes, or a skating school. They are in ${rows.length} ${plural(rows.length, 'city', 'cities')}. ${esc(lead)} That count is not a class schedule.</p>`;
+}
+
 const findCounts = categories.map((c) => ({ c, n: featureCount(listings, c) }));
 
 for (const { c: cat, n } of findCounts) {
@@ -2441,7 +2488,9 @@ ${entryList(top, { peers: items })}
       title: queryLabel
         ? fitTitle(`${queryLabel} Near Me in ${stateName} (${YEAR})`, `${queryLabel} Near Me in ${stateName}`, `${queryLabel} in ${stateName}`, `${queryLabel} in ${code}`)
         : fitTitle(`${cat.name} Near Me in ${stateName} (${YEAR})`, `${cat.name} Near Me in ${stateName}`, `${cat.name} in ${stateName}`, `${cat.name} in ${code}`),
-      description: queryLabel
+      description: cat.slug === 'ice-skating-lessons'
+        ? lessonCityDescription(stateName, sItems)
+        : queryLabel
         ? fitDescription(
           [
             `${queryLabel} near you in ${stateName}: ${k} ${plural(k, cat.singular, cat.plural)}, ranked by Google reviews, with hours, phones and addresses.`,
@@ -2480,7 +2529,7 @@ ${cat.slug === 'outdoor-ice-rinks' || cat.slug === 'seasonal-ice-rinks' ? `<p>Po
 ${cat.slug === 'outdoor-ice-rinks' && stateName === 'Iowa' ? `<p>Central Iowa's December outdoor rinks, including free community ice and Brenton Skating Plaza's city-page prices, are on <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>.</p>` : ''}
 ${cat.slug === 'outdoor-ice-rinks' && stateName === 'New Jersey' ? `<p>Cooper River, Roosevelt Park, and Littell's Pond have December 2026 details on <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>, quoted from county and township pages checked December 11, 2026.</p>` : ''}
 ${cat.slug === 'seasonal-ice-rinks' && stateName === 'California' ? `<p>Christmas week hours for Pershing Square and L.A. LIVE are on <a href="${SOCAL_GUIDE_PATH}">holiday ice skating in Southern California</a>, quoted from operator pages checked December 12, 2026. The Long Beach listing is still unconfirmed there.</p>` : ''}
-${cat.slug === 'ice-skating-lessons' ? CLASSES_NOTE : ''}
+${cat.slug === 'ice-skating-lessons' ? `${CLASSES_NOTE}${lessonCityParagraph(stateName, sItems)}` : ''}
 ${cat.slug === 'indoor-ice-rinks' ? `<p>A rink on this list can be open for hockey or lessons when public skating is not on the ice. <a href="${PUBLIC_SKATE_PATH}">Public ice skating near me</a> keeps only listings whose own text says public skate or open skate. It does not print session hours.</p>` : ''}
 ${listSection(sItems, { peers: byState.get(stateName), stateName, headingTag: 'h2' })}
 <p class="crumb-links"><a href="${findPath(cat)}">${esc(cat.name)} in other states</a></p>
@@ -2546,6 +2595,22 @@ ${items.map((l) => `  <li><a href="${l.url}">${esc(l.name)}</a> <span>${esc(l.ci
     addToSitemap(page.meta.path, '0.7', '2026-12-14');
     pageIndex.push({ path: page.meta.path, title: page.meta.h1, group: 'Topics' });
   }
+  const admission = admissionStudyPage({
+    root: ROOT,
+    listings,
+    statePath,
+    esc,
+    num,
+    plural,
+    fitTitle,
+    fitDescription,
+    faqBlock,
+    faqJsonLd,
+    SITE_URL,
+  });
+  writePage(admission.meta.path, render(admission.meta, withBottomAd(admission.body), { jsonld: admission.jsonld.filter(Boolean) }));
+  addToSitemap(admission.meta.path, '0.7', '2026-12-15');
+  pageIndex.push({ path: admission.meta.path, title: admission.meta.h1, group: 'Topics' });
 }
 
 /* --- static pages (src/pages/*.html) with tokens -------------------------- */
