@@ -1,22 +1,50 @@
 <!--meta
 {
   "path": "/search/",
-  "title": "Search Ice Rinks, Cities and Skating Guides",
-  "description": "Search every ice rink in the directory by name, city or state, plus rink types and skating guides. Results update as you type, so you can jump straight in.",
-  "h1": "Search the Directory",
-  "lede": "Search by rink name, city or state.",
+  "title": "Search Ice Rinks Near You",
+  "description": "Search every ice rink in the directory by ZIP, city, state or rink name, with filters for indoor, outdoor, hockey, lessons and rinks open now.",
+  "h1": "Search Ice Rinks",
   "nav": "search",
-  "layout": "wide",
-  "scripts": ["search"],
-  "trail": [{ "label": "Search" }]
+  "layout": "raw",
+  "noindex": true,
+  "bodyClass": "serp-page",
+  "scripts": ["gsearch"]
 }
 -->
-<div class="wrap-narrow search-box">
-  <form class="hero-search search-page-form" action="/search/" method="get" role="search" onsubmit="return false">
-    <label class="visually-hidden" for="site-search-input">Search rinks, cities, states and guides</label>
-    <input id="site-search-input" name="q" type="search" placeholder="Try a city, a state or a rink name" autocomplete="off">
-  </form>
-  <p class="search-status" id="site-search-status" role="status">Start typing to search {{STAT_LISTINGS}} rinks, {{STAT_CITIES}} cities and {{STAT_GUIDES}} guides.</p>
-  <div class="search-results" id="site-search-results"></div>
-  <p>Prefer to browse? Go <a href="/states/">state by state</a>, use the <a href="/map/">map</a>, or <a href="/find/">filter by rink type</a>.</p>
+<div class="serp" data-gs>
+  <div class="serp-top">
+    <div class="wrap">
+      <form class="gh-form serp-form" action="/search/" method="get" role="search" data-gsearch>
+        <h1 class="visually-hidden" data-gs-h1>Search ice rinks</h1>
+        <div class="gh-box">
+          <svg class="gh-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <label class="visually-hidden" for="gs-q">Search ice rinks</label>
+          <input id="gs-q" name="q" type="search" placeholder="ZIP, city, state or rink name" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gs-sug" enterkeyhint="search">
+          <button class="gh-clear" type="button" aria-label="Clear search" data-clear hidden>&times;</button>
+          <button class="gh-locate" type="button" aria-label="Ice rinks near me" title="Ice rinks near me" data-locate><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        </div>
+        <ul class="gsug" id="gs-sug" role="listbox" aria-label="Search suggestions" hidden></ul>
+      </form>
+      <nav class="serp-tabs" aria-label="Search type">
+        <a href="/search/" data-tab="all" aria-current="page">All</a>
+        <a href="/map/" data-tab="maps">Maps</a>
+        <a href="/blog/" data-tab="guides">Guides</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap serp-body">
+    <div class="serp-main">
+      <p class="serp-fix" data-gs-fix hidden></p>
+      <div class="serp-filters" data-gs-filters></div>
+      <p class="serp-about" data-gs-about role="status">Loading rinks...</p>
+      <ol class="serp-list" data-gs-list></ol>
+      <div class="serp-ad" data-gs-ad>
+{{AD_SEARCH}}
+      </div>
+      <ol class="serp-list" data-gs-list2></ol>
+      <p class="serp-more-wrap"><button class="gh-btn" type="button" data-gs-more hidden>More rinks</button></p>
+      <div class="serp-extra" data-gs-extra></div>
+      <p class="serp-browse">Prefer to browse? Go <a href="/states/">state by state</a>, use the <a href="/map/">map</a>, or <a href="/find/">filter by rink type</a>.</p>
+    </div>
+  </div>
 </div>

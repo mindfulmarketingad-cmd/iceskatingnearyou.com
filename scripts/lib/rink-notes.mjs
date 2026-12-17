@@ -134,7 +134,7 @@ const NOTES = {
     extraLinks: [
       { href: '/blog/holiday-ice-skating-december-2026/', label: 'Holiday ice skating near me this December' },
       { href: '/california/turlock/r-a-m-farms-inc/', label: 'R.A.M. Farms in Turlock' },
-      { href: '/states/california/', label: 'Ice skating rinks in California' },
+      { href: '/california/', label: 'Ice skating rinks in California' },
     ],
   },
 
@@ -154,7 +154,7 @@ const NOTES = {
     hoursFaq: 'The operator page, checked December 11, 2026, says the rink is open every day from mid-November through March 1, including all holidays. It does not print session times or prices. The same site footer lists property hours of Monday to Saturday 11 a.m. to 7 p.m. and Sunday noon to 5 p.m., and those are not labeled as skating hours. Macaroni KID\'s guide, which says it checked details on December 1, 2026, lists Monday to Thursday 4 to 9 p.m., Friday 4 to 10 p.m., Saturday 11 a.m. to 10 p.m., and Sunday 11 a.m. to 9 p.m., with holiday hours that may differ. Those times were not on the operator page we read. Call (913) 663-2070.',
     phoneFaq: 'Google lists (913) 663-2070. Macaroni KID\'s December 1, 2026 guide prints the same number. The operator page we read on December 11, 2026 did not print a phone number in the page text.',
     extraLinks: [
-      { href: '/states/kansas/', label: 'Ice skating rinks in Kansas' },
+      { href: '/kansas/', label: 'Ice skating rinks in Kansas' },
       { href: '/kansas/leawood/', label: 'Ice skating in Leawood' },
     ],
     extraHtml: `<section class="rink-season" aria-labelledby="park-place-season">
@@ -166,7 +166,7 @@ const NOTES = {
       <h3>What a December 1 guide listed</h3>
       <p><a href="https://overlandpark.macaronikid.com/guides/69126ca8b3ec840c2445c033/ice-skating-sledding-and-snow-tubing-in-kansas-city-2026-27-guide" target="_blank" rel="nofollow noopener noreferrer">Macaroni KID's November 29, 2026 Kansas City guide</a> says its outdoor-rink details were checked on December 1, 2026. For The Ice at Park Place it lists Monday to Thursday 4 to 9 p.m., Friday 4 to 10 p.m., Saturday 11 a.m. to 10 p.m., and Sunday 11 a.m. to 9 p.m., and says holiday hours may differ. It lists $12 per session, children 4 and under free, skate rental at $4, and a $9 after-school special on weekdays from 4 to 6 p.m. that does not apply on school breaks or holidays. It says the rink is open every day, including holidays, through March 1, weather permitting, near 117th Street and Nall Avenue, and it prints 913-663-2070.</p>
       <p>Those prices and session times were not on the operator page we read on December 11, 2026. Treat them as a published guide from December 1, then call (913) 663-2070 before you go.</p>
-      <p>More rinks: <a href="/kansas/leawood/">ice skating in Leawood</a> and <a href="/states/kansas/">ice skating in Kansas</a>.</p>
+      <p>More rinks: <a href="/kansas/leawood/">ice skating in Leawood</a> and <a href="/kansas/">ice skating in Kansas</a>.</p>
     </section>`,
   },
 
@@ -202,7 +202,7 @@ const NOTES = {
     extraLinks: [
       { href: '/blog/outdoor-ice-skating-central-iowa-december-2026/', label: 'Outdoor ice skating in central Iowa this December' },
       { href: '/iowa/ames/ames-isu-ice-arena/', label: 'Ames/ISU Ice Arena' },
-      { href: '/states/iowa/', label: 'Ice skating rinks in Iowa' },
+      { href: '/iowa/', label: 'Ice skating rinks in Iowa' },
     ],
   },
 
@@ -220,7 +220,7 @@ const NOTES = {
     hoursFaq: 'The operator homepage, checked December 12, 2026, says the rink opens November 22, 2026 through January 3, 2027. It does not print weekly public skate hours. It does print hockey: Saturday morning hockey from 6:00 a.m. to 8:00 a.m., a separate Saturday, December 12 line from 7:30 a.m. to 9:30 a.m., and Monday, December 14 shinny from 6:00 p.m. to 9:00 p.m. Those are hockey sessions. Call before you go, because the page also still invites readers to a November 28 grand opening.',
     phoneFaq: 'Google lists (209) 356-4377. The operator homepage and party page we read on December 12, 2026 did not print a phone number.',
     extraLinks: [
-      { href: '/states/california/', label: 'Ice skating rinks in California' },
+      { href: '/california/', label: 'Ice skating rinks in California' },
       { href: '/california/city-of-atwater/', label: 'Ice skating in Atwater' },
       { href: '/blog/holiday-ice-skating-december-2026/', label: 'Holiday ice skating near me this December' },
     ],
@@ -242,7 +242,7 @@ const NOTES = {
       <p>The homepage does not print weekly public skate hours or an admission price. It does print hockey. Saturday morning hockey is listed from 6:00 a.m. to 8:00 a.m. at $20 to $25 per player, and a separate line says Saturday, December 12, 7:30 a.m. to 9:30 a.m. Both Saturday times are on the page. Monday, December 14, co-ed shinny is 6:00 p.m. to 9:00 p.m., $25 for a player and $5 for a spectator. Those are hockey sessions, not a public skate ticket.</p>
       <p>The <a href="https://therinkatcastle.com/party-reservations" target="_blank" rel="nofollow noopener noreferrer">party page</a>, checked the same day, says party reservations run November 27 through January 3, 2027, with a private party room and discounted skate admission. It does not print the discount or a package price. It says to use the request form for current pricing. It also still says to check back closer to an opening date of November 20, and it spells "begin" as "bmegin."</p>
       <p>Google's October 8, 2026 import has no weekly hours and no star rating. This page does not fill those in.</p>
-      <p>More rinks: <a href="/california/city-of-atwater/">ice skating in Atwater</a> and <a href="/states/california/">ice skating in California</a>.</p>
+      <p>More rinks: <a href="/california/city-of-atwater/">ice skating in Atwater</a> and <a href="/california/">ice skating in California</a>.</p>
     </section>`,
   },
 
@@ -295,7 +295,7 @@ const NOTES = {
     phoneFaq: 'The county page and the Google listing both use 301-277-3717. The page also prints wellsicerink@pgparks.com.',
     extraLinks: [
       { href: '/blog/christmas-ice-skating-washington-dc-2026/', label: 'Christmas ice skating near Washington, DC' },
-      { href: '/states/maryland/', label: 'Ice skating rinks in Maryland' },
+      { href: '/maryland/', label: 'Ice skating rinks in Maryland' },
       { href: '/maryland/college-park/', label: 'Ice skating in College Park' },
     ],
     extraFaqs: [
@@ -361,7 +361,7 @@ const NOTES = {
     hoursFaq: 'Southwest Montana\'s listing, checked December 13, 2026, says public skating is offered Sundays and that hours vary. It does not print a Sunday clock time. It says the ice is available from October to early April. Google lists 9:00 a.m. to 5:00 p.m. daily, which is not labeled as public skate. coppercitykings.org/iceschedule did not load that day. A December 5, 2024 NBC Montana article listed free skate times for late December 2024 and January 1. Those are not 2026 hours.',
     phoneFaq: 'Butte Amateur Hockey Association and the Google listing use 406-498-8313. Southwest Montana\'s listing prints 406-782-2901 and admin@coppercitykings.org. The December 5, 2024 NBC Montana article also lists Butte-Silver Bow Parks and Recreation at 406-497-6571.',
     extraLinks: [
-      { href: '/states/montana/', label: 'Ice skating rinks in Montana' },
+      { href: '/montana/', label: 'Ice skating rinks in Montana' },
       { href: '/montana/butte/', label: 'Ice skating in Butte' },
     ],
   },
@@ -400,7 +400,7 @@ const NOTES = {
     phoneFaq: 'Google and the operator pages use 610-376-2100. The policies page also prints info@bodyzonesports.com and fax 610-376-4131.',
     extraLinks: [
       { href: '/public-ice-skating-near-me/', label: 'Public ice skating near me' },
-      { href: '/states/pennsylvania/', label: 'Ice skating rinks in Pennsylvania' },
+      { href: '/pennsylvania/', label: 'Ice skating rinks in Pennsylvania' },
       { href: '/pennsylvania/reading/', label: 'Ice skating in Reading' },
     ],
     extraFaqs: [
@@ -426,7 +426,7 @@ const NOTES = {
       <h3>Which city name to use</h3>
       <p>Google lists 3103 Paper Mill Rd, Reading, PA 19610, phone (610) 376-2100. The operator pages print 3103 Paper Mill Road, Wyomissing, PA 19610, and the same phone. The hours page says the complex is just off Route 222, north of the city of Reading. The policies page also prints info@bodyzonesports.com and fax 610-376-4131. If the pin says Reading and the door says Wyomissing, follow the operator address.</p>
       <p>The policies page says to park in designated spaces and describes a large overflow lot at the far end of the facility. It does not print a parking price. It says cars in handicapped spaces without authorization, on the grass, in roadways, or in fire lanes can be towed. Google's October 8, 2026 import lists a free parking lot. That price is not on the policies page.</p>
-      <p>More rinks: <a href="/pennsylvania/reading/">ice skating in Reading</a>, <a href="/states/pennsylvania/">ice skating in Pennsylvania</a>, and <a href="/public-ice-skating-near-me/">public ice skating near me</a>.</p>
+      <p>More rinks: <a href="/pennsylvania/reading/">ice skating in Reading</a>, <a href="/pennsylvania/">ice skating in Pennsylvania</a>, and <a href="/public-ice-skating-near-me/">public ice skating near me</a>.</p>
     </section>`,
   },
 
@@ -444,7 +444,7 @@ const NOTES = {
     hoursFaq: 'No daily public hours were posted on the city pages checked December 14, 2026. The winter status page, updated December 9, 2026, said lake ice maintenance had not started and listed the skating pond at 8.5 inches, Establishing Ice (Closed). The same update said outdoor rink maintenance had not started, while the oval row said Excellent. Use that page as the live check. Do not treat either line as a permanent schedule.',
     phoneFaq: 'No phone is printed for the pond or the oval. The city ice rinks page prints 907-343-4040 and 907-249-7570 next to 2020 W 48th Ave, which is not the park, and Registration@muni.org. The Winter Solstice Festival page lists Cathy Janigo at 907-343-4492 and cathy.janigo@anchorageak.gov. The Skater Tots page lists hollyanne.petersen@anchorageak.gov and does not print a phone.',
     extraLinks: [
-      { href: '/states/alaska/', label: 'Ice skating rinks in Alaska' },
+      { href: '/alaska/', label: 'Ice skating rinks in Alaska' },
       { href: '/alaska/anchorage/', label: 'Ice skating in Anchorage' },
       { href: '/us-ice-rinks-by-state/', label: 'US ice rinks by state, 2026 count' },
     ],
@@ -486,7 +486,7 @@ const NOTES = {
     hoursFaq: 'No daily 2026-27 public-skate grid was on the town pages read December 15, 2026. The November 2026 Town News advertises November 29, 2026, 4:00 p.m. to 7:00 p.m., as Christmas in the Park and the opening of the Bobby Hull Ice Rink. That clock time is the event, not a weekly session. Google lists 10:00 a.m. to 8:30 p.m. daily. Do312 lists 9:00 a.m. to 9:00 p.m. with no date. The rink Facebook page did not load. Call (708) 477-6875 before you go.',
     phoneFaq: 'Google\'s October 8, 2026 import and the Do312 and Nova directory pages print (708) 477-6875. The Town of Cicero pages read on December 15, 2026 did not print a rink phone. The November 2026 Town News prints (708) 652-8084 for the Cicero Public Library, which is not the rink.',
     extraLinks: [
-      { href: '/states/illinois/', label: 'Ice skating rinks in Illinois' },
+      { href: '/illinois/', label: 'Ice skating rinks in Illinois' },
       { href: '/illinois/cicero/', label: 'Ice skating in Cicero' },
     ],
   },

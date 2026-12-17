@@ -508,7 +508,7 @@ for (const pagePath of blogPostPaths) {
 {
   const { VIATOR_PID, VIATOR_MCID, VIATOR_MEDIUM, viatorSearchUrl } = await import('./lib/viator.mjs');
   const samples = [
-    { path: '/states/new-york/', expect: 'ice skating New York' },
+    { path: '/new-york/', expect: 'ice skating New York' },
     { path: '/new-york/new-york/', expect: 'ice skating New York New York' },
     { path: '/blog/how-to-ice-skate-for-beginners/', expect: 'ice skating' },
   ];
@@ -551,7 +551,7 @@ for (const pagePath of blogPostPaths) {
     EBOOK_PREVIEWS,
     EBOOK_OG_IMAGE,
   } = await import('./lib/ebook.mjs');
-  const samples = ['/', '/states/new-york/', '/new-york/new-york/', '/blog/how-to-ice-skate-for-beginners/'];
+  const samples = ['/', '/new-york/', '/new-york/new-york/', '/blog/how-to-ice-skate-for-beginners/'];
   for (const path of samples) {
     const file = path === '/' ? join(DIST, 'index.html') : join(DIST, path.replace(/^\//, ''), 'index.html');
     if (!existsSync(file)) {

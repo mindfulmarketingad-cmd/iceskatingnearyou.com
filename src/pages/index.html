@@ -3,68 +3,18 @@
   "path": "/",
   "title": "Ice Skating Near Me: Find Public Ice Rinks Nearby",
   "description": "Ice skating near me, sorted by distance: public ice rinks in every state with hours, Google ratings, phone numbers and directions. Find your nearest rink.",
-  "h1": "Ice Skating Near Me",
+  "h1": "Find Ice Skating Near Me",
   "nav": "home",
   "layout": "raw",
   "bodyClass": "home",
-  "scripts": ["home"]
+  "scripts": ["gsearch"]
 }
 -->
-<section class="hero">
-  <video class="hero-video" muted loop playsinline preload="none" poster="/assets/img/hero-poster.jpg" aria-hidden="true" data-hero-video>
-    <source src="/assets/video/hero.mp4" type="video/mp4">
-  </video>
-  <div class="hero-shade"></div>
-  <div class="wrap hero-inner">
-    <h1>Ice Skating Near Me</h1>
-    <p class="hero-sub">Public ice rinks, skating sessions and seasonal outdoor ice</p>
-    <p class="hero-copy">Search ice rinks across the United States, from neighborhood arenas to holiday rinks under the lights. Every rink has its hours, Google rating, phone number and directions in one place.</p>
-    <form class="hero-search" action="/search/" method="get" role="search">
-      <label class="visually-hidden" for="hero-q">Search rinks, cities or states</label>
-      <input id="hero-q" name="q" type="search" placeholder="Search rinks, cities or states" autocomplete="off">
-      <button class="btn btn-primary" type="submit">Search</button>
-    </form>
-    <p class="hero-popular"><span>Popular:</span> {{POPULAR_LINKS}}</p>
-  </div>
-</section>
-
-<div class="tagline-band">
-  <p>Whether it is a first wobble around the boards, a birthday party on the ice or a crisp night under the lights, <strong>there is a rink near you.</strong></p>
-</div>
+{{HOME_HERO}}
 
 <div class="ad-band ad-band-home"><div class="wrap">
 {{AD_HOME}}
 </div></div>
-
-<section class="section near-you" data-near-you data-has-data="{{HAS_DATA_ATTR}}">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Tailored to your location</p>
-        <h2>Ice Rinks Near You</h2>
-        <p class="section-sub" data-near-status>Top-rated rinks nationwide. Share your location to see the closest ones, sorted by straight-line distance.</p>
-      </div>
-      <div class="section-actions">
-        <button class="btn btn-outline btn-sm" type="button" data-locate>Use my location</button>
-        <button class="carousel-btn" type="button" data-scroll="-1" aria-label="Scroll left">&lsaquo;</button>
-        <button class="carousel-btn" type="button" data-scroll="1" aria-label="Scroll right">&rsaquo;</button>
-      </div>
-    </div>
-    <div class="carousel" data-carousel tabindex="0" aria-label="Nearby ice rinks">
-      {{TOP_RATED}}
-    </div>
-    {{DATA_STATUS}}
-  </div>
-</section>
-
-<section class="explore-band">
-  <div class="wrap explore-inner">
-    <p class="eyebrow eyebrow-light">Explore the directory</p>
-    <h2>{{EXPLORE_HEADING}}</h2>
-    <p>From hockey arenas in the Upper Midwest to rooftop and plaza rinks that only open for the holidays, every rink we list has its own page. Each one shows hours, contact details, ratings, nearby rinks and directions.</p>
-    <a class="btn btn-light" href="/states/">Browse ice rinks by state</a>
-  </div>
-</section>
 
 <section class="section">
   <div class="wrap">

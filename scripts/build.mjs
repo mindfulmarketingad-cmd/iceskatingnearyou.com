@@ -11,10 +11,10 @@
  * URL map (all generated from the data except the hand-written pages):
  *   /                                   homepage (src/pages/index.html)
  *   /states/                            state hub (src/pages/states.html)
- *   /states/<state>/                    state money page: ranked listicle
+ *   /<state>/                           state page: state-scoped search, then the ranked listicle
  *   /<state>/<city>/                    city listicle
  *   /<state>/<city>/<rink>/             one page per listing
- *   /<state>/                           redirect stub to /states/<state>/
+ *   /states/<state>/                    301 to /<state>/ (vercel.json)
  *   /find/  /find/<type>/  /find/<type>/<state>/   feature pages (filter chips)
  *   /map/   /map/<state>/               Leaflet maps
  *   /search/                            client-side search
@@ -222,7 +222,7 @@ const SHORT_FILLERS = ['Free to use.', 'Plan ahead.', 'Updated often.', 'Check b
 /* ------------------------------------------------------------------ paths */
 
 const stateSlug = (stateName) => slugify(stateName);
-const statePath = (stateName) => `/states/${stateSlug(stateName)}/`;
+const statePath = (stateName) => `/${stateSlug(stateName)}/`;
 const cityPath = (stateName, cityName) => `/${stateSlug(stateName)}/${slugify(cityName)}/`;
 const findPath = (cat) => `/find/${cat.slug}/`;
 const findStatePath = (cat, stateName) => `/find/${cat.slug}/${stateSlug(stateName)}/`;
@@ -1218,6 +1218,23 @@ function layoutContent(meta, body) {
   const layout = meta.layout || 'prose';
   body = splitLongParagraphs(body);
   if (layout === 'raw') return body;
+  if (meta.hero) {
+    // Search-first pages (state pages): breadcrumbs, then the search hero in place of the H1 block.
+    return `<div class="page-head page-head-search">
+  <div class="wrap">
+    ${breadcrumbs(meta.trail)}
+  </div>
+  ${meta.hero}
+</div>
+<div class="ad-band"><div class="wrap">
+${renderAdSlot('square', 'top')}
+</div></div>
+<div class="section">
+  <div class="wrap">
+${body}
+  </div>
+</div>`;
+  }
   const figure = featuredFigure(meta.featuredImage);
   const heading = figure
     ? `<div class="hub-hero-inner">
@@ -1714,6 +1731,70 @@ function missouriIceSection(items) {
 </section>`;
 }
 
+/* Short feature codes for the search page and homepage search (see src/assets/js/gsearch.js). */
+const FEATURE_CODES = {
+  'Indoor rink': 'indoor', 'Outdoor rink': 'outdoor', 'Seasonal rink': 'seasonal', Hockey: 'hockey', 'Figure skating': 'figure',
+  'Skating lessons': 'lessons', Curling: 'curling', 'Skate rentals': 'rentals', 'Birthday parties': 'parties',
+  'Wheelchair accessible': 'accessible', 'Good for kids': 'kids',
+};
+function featureCodes(l) {
+  return (l.features || []).map((f) => FEATURE_CODES[f]).filter(Boolean).join(' ');
+}
+
+/* Homepage near-you carousel, server-rendered with the top-rated open rinks nationwide;
+   gsearch.js swaps in the closest rinks once it knows the visitor's area. */
+function nearCard(l) {
+  return `<li><a class="nc-card" href="${l.url}"${l.openHours ? ` data-open-hours="${attr(JSON.stringify(l.openHours))}" data-tz="${attr(l.timeZone)}"` : ''}>
+  <span class="nc-thumb"><img src="${attr(l.image.card)}" alt="${attr(l.image.alt || l.name)}" width="64" height="64" loading="lazy" decoding="async"></span>
+  <span class="nc-body"><span class="nc-name">${esc(l.name)}</span><span class="nc-loc">${esc(l.city)}, ${esc(l.stateCode)}</span>
+  <span class="nc-meta">${l.rating ? `<span class="nc-rate"><span class="nc-star" aria-hidden="true">&#9733;</span><b>${l.rating.toFixed(1)}</b> <em>(${num(l.reviews || 0)})</em></span>` : ''}<span class="nc-open" hidden></span></span></span>
+</a></li>`;
+}
+
+/* Search-first hero (homepage and state pages): Google-style box, buttons, chips and
+   the near-you carousel. gsearch.js wires it up; data-state scopes it to one state. */
+const SEARCH_ICON = '<svg class="gh-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const LOCATE_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function searchHero({ h1, sub = '', placeholder, chips, cards, carouselTitle, note, state = null }) {
+  const scope = state ? ` data-state="${attr(state.code)}" data-state-name="${attr(state.name)}"` : '';
+  return `<div class="gh"${scope}>
+  <div class="gh-inner">
+    <form class="gh-form" action="/search/" method="get" role="search" data-gsearch>
+      <h1 class="gh-title">${esc(h1)}</h1>
+      ${sub ? `<p class="gh-sub">${sub}</p>` : ''}
+      <div class="gh-box">
+        ${SEARCH_ICON}
+        <label class="visually-hidden" for="gh-q">${esc(h1)}</label>
+        <input id="gh-q" name="q" type="search" placeholder="${attr(placeholder)}" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="gh-sug" enterkeyhint="search">
+        <button class="gh-clear" type="button" aria-label="Clear search" data-clear hidden>&times;</button>
+        <button class="gh-locate" type="button" aria-label="Ice rinks near me" title="Ice rinks near me" data-locate>${LOCATE_ICON}</button>
+      </div>
+      <ul class="gsug" id="gh-sug" role="listbox" aria-label="Search suggestions" hidden></ul>
+    </form>
+    <div class="gh-btns">
+      <button class="gh-btn" type="button" data-gsubmit>Search Rinks</button>
+      <button class="gh-btn" type="button" data-lucky>I'm Feeling Lucky</button>
+    </div>
+    <div class="gh-chips">
+${chips.map((c) => `      <a class="gh-chip" href="/search/?q=${encodeURIComponent(c).replace(/%20/g, '+')}">${esc(c.charAt(0).toUpperCase() + c.slice(1))}</a>`).join('\n')}
+    </div>
+  </div>
+  <section class="nc" data-nc aria-labelledby="nc-title">
+    <div class="nc-head">
+      <h2 id="nc-title" data-nc-title>${esc(carouselTitle)}</h2>
+      <div class="nc-nav">
+        <button class="nc-arrow" type="button" aria-label="Scroll left" data-nc-prev disabled>&lsaquo;</button>
+        <button class="nc-arrow" type="button" aria-label="Scroll right" data-nc-next>&rsaquo;</button>
+      </div>
+    </div>
+    <ul class="nc-track" data-nc-track>
+${cards.map(nearCard).join('\n')}
+    </ul>
+    <p class="nc-note" data-nc-note>${note}</p>
+  </section>
+</div>`;
+}
+
 for (const stateName of stateNames) {
   const allItems = byState.get(stateName);
   const activeItems = allItems.filter((l) => !inactiveReason(l));
@@ -1743,14 +1824,31 @@ for (const stateName of stateNames) {
     ogTitle: `${n} ice skating rinks in ${stateName}`,
     ogDescription: description,
     ogImageAlt: `Directory of ice skating rinks in ${stateName}`,
-    h1: `${n} Ice ${rinkWord} Near Me in ${stateName}`,
+    h1: `Find Ice Rinks Near Me in ${stateName}`,
     lede: `Every open ice rink we list in ${esc(stateName)}, ranked by rating and review volume across ${cities.length} ${plural(cities.length, 'city', 'cities')}.${closedItems.length ? ` ${closedItems.length} closed ${plural(closedItems.length, 'rink is', 'rinks are')} listed separately at the bottom.` : ''} Search by name or city, or filter by type. Always confirm session times before you drive out, since public skating shares the ice with hockey, lessons and events.`,
     layout: 'wide',
     nav: 'states',
     featuredState: stateName,
-    adAfterIntro: true,
     trail: [{ label: 'States', href: '/states/' }, { label: stateName }],
   };
+  const chipDefs = [
+    ['public ice skating', () => true],
+    ['indoor ice rinks', (l) => (l.features || []).includes('Indoor rink')],
+    ['outdoor ice skating', (l) => (l.features || []).some((f) => f === 'Outdoor rink' || f === 'Seasonal rink')],
+    ['ice skating lessons', (l) => (l.features || []).includes('Skating lessons')],
+    ['hockey rinks', (l) => (l.features || []).includes('Hockey')],
+    ['ice rinks open now', (l) => !!l.openHours],
+  ];
+  meta.hero = searchHero({
+    h1: meta.h1,
+    sub: `${n} ${plural(n, 'rink', 'rinks')} in ${cities.length} ${plural(cities.length, 'city', 'cities')}, ranked below`,
+    placeholder: `Search a city, ZIP or rink in ${stateName}`,
+    chips: chipDefs.filter(([, test]) => items.some(test)).map(([label]) => `${label} in ${stateName}`),
+    cards: items.filter((l) => l.status !== 'CLOSED_TEMPORARILY').slice(0, 14),
+    carouselTitle: `Top-rated ice rinks in ${stateName}`,
+    note: `The best-reviewed rinks in ${esc(stateName)}. <button type="button" class="link-btn" data-nc-precise>Show the closest to me</button>`,
+    state: { code, name: stateName },
+  });
 
   const neighbors = (STATE_NEIGHBORS[code] || []).map((c) => STATES[c]).filter((s) => byState.has(s));
   const faqItems = stateFaq(stateName, items);
@@ -1785,7 +1883,9 @@ for (const stateName of stateNames) {
     ...guidePosts.slice(0, 4).map((p) => ({ href: p.path, label: p.meta.h1 || p.meta.title })),
   ];
 
-  const body = `${compareTable(items.slice(0, 5), stateName)}
+  const body = `<h2 class="state-list-h2" id="ranked">${n >= 3 ? `The ${n} best ice ${plural(n, 'rink', 'rinks')} in ${esc(stateName)}` : `Ice ${plural(n, 'rink', 'rinks')} in ${esc(stateName)}`}</h2>
+<p class="lede">${meta.lede}</p>
+${compareTable(items.slice(0, 5), stateName)}
 <p class="rank-note">Ranked by Google rating weighted by how many people left reviews. <a href="#how-we-rank">How we rank and what the badges mean</a>.</p>
 ${listTools(items, stateName, { viewToggle: false })}
 <div class="list-view" data-view="list">
@@ -1842,14 +1942,10 @@ ${neighbors.map((st) => `    <li><a href="${statePath(st)}"><span>${esc(st)}</sp
     itemListJsonLd(items, items.length),
     faqJsonLd(faqItems),
   ];
-  writePage(path, render(meta, withBottomAd(body), { jsonld, scripts: `${listToolScripts()}\n${mapScripts()}` }));
+  writePage(path, render(meta, withBottomAd(body), { jsonld, scripts: `${listToolScripts()}\n${mapScripts()}\n<script src="/assets/js/gsearch.js?v=${ASSET_VERSION}" defer></script>` }));
   addToSitemap(path, '0.9', DATA_DATE);
   pageIndex.push({ path, title: `Ice skating in ${stateName}`, group: 'States' });
 
-  // /<state>/ is the natural parent of /<state>/<city>/; send anyone who
-  // trims the URL to the state hub instead of a 404.
-  const stub = `/${stateSlug(stateName)}/`;
-  writePage(stub, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Ice skating in ${esc(stateName)}</title><link rel="canonical" href="${SITE_URL}${path}"><meta name="robots" content="noindex, follow"><meta http-equiv="refresh" content="0; url=${path}"></head><body><p><a href="${path}">Ice skating in ${esc(stateName)}</a></p></body></html>`);
 }
 
 /* --- city pages ----------------------------------------------------------- */
@@ -2617,6 +2713,8 @@ ${items.map((l) => `  <li><a href="${l.url}">${esc(l.name)}</a> <span>${esc(l.ci
 
 const topRated = rank(listings.filter((l) => (l.reviews || 0) >= 20)).slice(0, 12);
 
+const nearTop = rank(listings.filter((l) => (l.reviews || 0) >= 100 && l.status !== 'CLOSED_TEMPORARILY')).slice(0, 14);
+
 /** Category card image: one of the site's own skating photos, never a hotlinked listing photo. */
 function findImage(cat) {
   const src = `/assets/img/photos/cover-${(seededHash(cat.slug) % 6) + 1}.jpg`;
@@ -2651,6 +2749,15 @@ const tokens = {
   '{{HAS_DATA_ATTR}}': hasData ? 'true' : 'false',
   '{{FAQ}}': faqBlock(faqs, null),
   '{{AD_HOME}}': renderAdSlot('square', 'home'),
+  '{{AD_SEARCH}}': renderAdSlot('horizontal', 'search'),
+  '{{HOME_HERO}}': searchHero({
+    h1: 'Find Ice Skating Near Me',
+    placeholder: 'Enter your ZIP or city to find ice rinks near you',
+    chips: ['public ice skating near me', 'outdoor ice skating near me', 'indoor ice rinks near me', 'ice skating lessons near me', 'hockey rinks near me', 'ice rinks open now near me'],
+    cards: nearTop,
+    carouselTitle: 'Top-rated ice rinks',
+    note: 'The best-reviewed rinks nationwide. <button type="button" class="link-btn" data-nc-precise>Show rinks near me</button>',
+  }),
   '{{TOP_RATED}}': topRated.length
     ? `<div class="card-row" data-near-list>\n${topRated.map((l) => renderCard(l)).join('\n')}\n</div>`
     : '<div class="card-row" data-near-list></div>',
@@ -2948,6 +3055,9 @@ writeFileSync(
   JSON.stringify(listings.map((l) => ({
     n: l.name, u: l.url, c: `${l.city}, ${l.stateCode}`, a: l.lat, o: l.lng, r: l.rating, v: l.reviews, k: l.slug,
     i: l.image.card, f: l.image.card, t: l.image.alt, tel: telHref(l.phone) || undefined,
+    // Search fields: feature codes, Bayesian score, ZIP, temporarily closed, open windows and time zone.
+    g: featureCodes(l) || undefined, s: Math.round((l.score || 0) * 1000) / 1000, zp: l.postalCode || undefined,
+    x: l.status === 'CLOSED_TEMPORARILY' ? 1 : undefined, h: l.openHours || undefined, z: l.openHours ? l.timeZone : undefined,
   })))
 );
 writeFileSync(
