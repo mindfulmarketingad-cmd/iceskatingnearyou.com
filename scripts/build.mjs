@@ -1755,6 +1755,18 @@ function nearCard(l) {
    the near-you carousel. gsearch.js wires it up; data-state scopes it to one state. */
 const SEARCH_ICON = '<svg class="gh-ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const LOCATE_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+/* Banner units right above and below the hero search box (user asked Dec 17).
+   Fixed sizes per screen width, set in style.css (.gh-ad ins), so the box
+   never moves when an ad fills: 728x90 on desktop, 320x100 on phones.
+   Same responsive horizontal unit as the in-list ads. */
+function heroAd(position) {
+  return `<div class="gh-ad gh-ad-${position}">
+        <span class="ad-label" aria-hidden="true">Advertisement</span>
+        <ins class="adsbygoogle" style="display:inline-block" data-ad-client="${AD_CLIENT}" data-ad-slot="${attr(AD_SLOTS.horizontal)}"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>`;
+}
+
 function searchHero({ h1, sub = '', placeholder, chips, cards, carouselTitle, note, state = null }) {
   const scope = state ? ` data-state="${attr(state.code)}" data-state-name="${attr(state.name)}"` : '';
   return `<div class="gh"${scope}>
@@ -1762,6 +1774,7 @@ function searchHero({ h1, sub = '', placeholder, chips, cards, carouselTitle, no
     <form class="gh-form" action="/search/" method="get" role="search" data-gsearch>
       <h1 class="gh-title">${esc(h1)}</h1>
       ${sub ? `<p class="gh-sub">${sub}</p>` : ''}
+      ${heroAd('above')}
       <div class="gh-box">
         ${SEARCH_ICON}
         <label class="visually-hidden" for="gh-q">${esc(h1)}</label>
@@ -1771,6 +1784,7 @@ function searchHero({ h1, sub = '', placeholder, chips, cards, carouselTitle, no
       </div>
       <ul class="gsug" id="gh-sug" role="listbox" aria-label="Search suggestions" hidden></ul>
     </form>
+    ${heroAd('below')}
     <div class="gh-btns">
       <button class="gh-btn" type="button" data-gsubmit>Search Rinks</button>
       <button class="gh-btn" type="button" data-lucky>I'm Feeling Lucky</button>
