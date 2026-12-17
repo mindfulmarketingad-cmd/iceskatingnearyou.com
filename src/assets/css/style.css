@@ -649,10 +649,10 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 .gh-title { font-size: clamp(2rem, 5.4vw, 3.3rem); color: var(--navy); margin: 0 0 22px; }
 .gh-sub { margin: -12px 0 18px; color: var(--muted); font-size: 1rem; }
 .gh-form { position: relative; margin: 0; }
-.gh-ad { text-align: center; contain: layout; margin: 6px auto 14px; }
+.gh-ad { text-align: center; contain: layout paint; overflow: hidden; max-width: 100vw; margin: 6px auto 14px; }
 .gh-ad-below { margin: 14px auto 6px; }
 .gh-ad .ad-label { margin-bottom: 2px; }
-.gh-ad ins { width: 728px; height: 90px; max-width: 100%; }
+.gh-ad ins { width: 728px; height: 90px; max-width: 100%; overflow: hidden; }
 @media (min-width: 761px) { .gh-ad { margin-left: -39px; margin-right: -39px; } }
 @media (max-width: 760px) { .gh-ad ins { width: 320px; height: 100px; } }
 .gh-box { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #c9d6e6; border-radius: 28px; padding: 0 8px 0 18px; min-height: 54px; box-shadow: 0 1px 6px rgba(18, 35, 59, .08); transition: box-shadow .15s, border-color .15s; text-align: left; }
