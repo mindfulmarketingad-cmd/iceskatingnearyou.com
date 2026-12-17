@@ -1805,6 +1805,7 @@ for (const stateName of stateNames) {
   const code = codeOf(stateName);
   const path = statePath(stateName);
   const cities = citiesInState(stateName);
+  const openCities = new Set(items.map((l) => l.city)).size;
   const ratedItems = items.filter((l) => l.rating);
   const avg = ratedItems.length ? ratedItems.reduce((s, l) => s + l.rating, 0) / ratedItems.length : null;
   const withHours = items.filter((l) => l.hours).length;
@@ -1825,7 +1826,7 @@ for (const stateName of stateNames) {
     ogDescription: description,
     ogImageAlt: `Directory of ice skating rinks in ${stateName}`,
     h1: `Find Ice Rinks Near Me in ${stateName}`,
-    lede: `Every open ice rink we list in ${esc(stateName)}, ranked by rating and review volume across ${cities.length} ${plural(cities.length, 'city', 'cities')}.${closedItems.length ? ` ${closedItems.length} closed ${plural(closedItems.length, 'rink is', 'rinks are')} listed separately at the bottom.` : ''} Search by name or city, or filter by type. Always confirm session times before you drive out, since public skating shares the ice with hockey, lessons and events.`,
+    lede: `Every open ice rink we list in ${esc(stateName)}, ranked by rating and review volume across ${openCities} ${plural(openCities, 'city', 'cities')}.${closedItems.length ? ` ${closedItems.length} closed ${plural(closedItems.length, 'rink is', 'rinks are')} listed separately at the bottom.` : ''} Search by name or city, or filter by type. Always confirm session times before you drive out, since public skating shares the ice with hockey, lessons and events.`,
     layout: 'wide',
     nav: 'states',
     featuredState: stateName,
@@ -1841,7 +1842,7 @@ for (const stateName of stateNames) {
   ];
   meta.hero = searchHero({
     h1: meta.h1,
-    sub: `${n} ${plural(n, 'rink', 'rinks')} in ${cities.length} ${plural(cities.length, 'city', 'cities')}, ranked below`,
+    sub: `${n} ${plural(n, 'rink', 'rinks')} in ${openCities} ${plural(openCities, 'city', 'cities')}, ranked below`,
     placeholder: `Search a city, ZIP or rink in ${stateName}`,
     chips: chipDefs.filter(([, test]) => items.some(test)).map(([label]) => `${label} in ${stateName}`),
     cards: items.filter((l) => l.status !== 'CLOSED_TEMPORARILY').slice(0, 14),
@@ -2752,7 +2753,7 @@ const tokens = {
   '{{AD_SEARCH}}': renderAdSlot('horizontal', 'search'),
   '{{HOME_HERO}}': searchHero({
     h1: 'Find Ice Skating Near Me',
-    placeholder: 'Enter your ZIP or city to find ice rinks near you',
+    placeholder: 'Enter your ZIP or city',
     chips: ['public ice skating near me', 'outdoor ice skating near me', 'indoor ice rinks near me', 'ice skating lessons near me', 'hockey rinks near me', 'ice rinks open now near me'],
     cards: nearTop,
     carouselTitle: 'Top-rated ice rinks',
