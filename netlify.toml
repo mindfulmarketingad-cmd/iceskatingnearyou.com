@@ -11,3 +11,15 @@
   for = "/data/*"
   [headers.values]
     Cache-Control = "public, max-age=3600"
+
+[[redirects]]
+  from = "/states/:state"
+  to = "https://www.iceskatingnearyou.com/:state/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/states/:state/"
+  to = "https://www.iceskatingnearyou.com/:state/"
+  status = 301
+  force = true

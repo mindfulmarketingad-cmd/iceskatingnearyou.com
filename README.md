@@ -73,10 +73,10 @@ npm run photos:lifestyle -- --force
 ```
 /                                  homepage                 src/pages/index.html
 /states/                           state hub                src/pages/states.html
-/states/<state>/                   state money page         generated, one per state with rinks
+/<state>/                          state money page         generated, one per state with rinks
 /<state>/<city>/                   city listicle            generated, one per city with rinks
 /<state>/<city>/<rink>/            listing page             generated, one per rink
-/<state>/                          redirect stub            noindex, refreshes to /states/<state>/
+/states/<state>/                   301 to /<state>/         single hop, including the apex and www hosts
 /find/                             rink types hub           src/pages/find.html
 /find/<type>/                      type, national           generated (src/data/categories.json)
 /find/<type>/<state>/              type, per state          generated; the target of the filter chips
@@ -100,16 +100,14 @@ Links run Home > Hub > Individual, and every page links back up through breadcru
 
 ### State pages are the money pages
 
-`/states/<state>/` follows the reference layout:
+`/<state>/` follows this layout, top to bottom:
 
-- intro and jump links
-- search, city, type and sort tools, with a List/Map toggle
-- every rink as a numbered entry: rating, review count, data-grounded summary, address, phone, website, hours
-- city links, type chips and guides
-- a planning section built from the state's own data
-- a photo strip
-- highest rated, and the northernmost, southernmost, easternmost and westernmost rinks
-- a city table, nearby states and FAQs (FAQPage JSON-LD)
+- H1
+- SEO description
+- filter tool
+- one long listicle of the rinks in that state, with a featured image and one skating video
+- related content: every city page, every rink page, and the state's find, map, metro and guide pages
+- FAQs (FAQPage JSON-LD aligned with the visible questions)
 
 Titles lead with the generic head term ("Ice Skating Near Me: 24 Best Rinks in Ohio (2026)"), because Google matches these hubs to "ice skating near me" by the searcher's location.
 

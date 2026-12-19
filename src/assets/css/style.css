@@ -260,6 +260,10 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 .hub-hero-img img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow-md); }
 .hub-hero-img figcaption { font-size: .8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
 .hub-hero-img figcaption a { color: var(--blue); }
+.state-featured { margin: 0 0 22px; }
+.state-video { margin: 0 0 22px; }
+.state-video video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: #071f42; border-radius: var(--radius); box-shadow: var(--shadow-md); }
+.state-video figcaption { font-size: .8rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
 @media (max-width: 800px) { .hub-hero-inner { grid-template-columns: 1fr; gap: 18px; } }
 .table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; margin: 12px 0 18px; }
 .data-table { font-size: .92rem; line-height: 1.5; }

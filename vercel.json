@@ -26,6 +26,40 @@
   ],
   "redirects": [
     {
+      "source": "/states/:state([a-z-]+)",
+      "has": [{ "type": "host", "value": "iceskatingnearyou.com" }],
+      "destination": "https://www.iceskatingnearyou.com/:state/",
+      "statusCode": 301
+    },
+    {
+      "source": "/states/:state([a-z-]+)/",
+      "has": [{ "type": "host", "value": "iceskatingnearyou.com" }],
+      "destination": "https://www.iceskatingnearyou.com/:state/",
+      "statusCode": 301
+    },
+    {
+      "source": "/states/:state([a-z-]+)",
+      "has": [{ "type": "host", "value": "www.iceskatingnearyou.com" }],
+      "destination": "https://www.iceskatingnearyou.com/:state/",
+      "statusCode": 301
+    },
+    {
+      "source": "/states/:state([a-z-]+)/",
+      "has": [{ "type": "host", "value": "www.iceskatingnearyou.com" }],
+      "destination": "https://www.iceskatingnearyou.com/:state/",
+      "statusCode": 301
+    },
+    {
+      "source": "/states/:state([a-z-]+)",
+      "destination": "https://www.iceskatingnearyou.com/:state/",
+      "statusCode": 301
+    },
+    {
+      "source": "/states/:state([a-z-]+)/",
+      "destination": "https://www.iceskatingnearyou.com/:state/",
+      "statusCode": 301
+    },
+    {
       "source": "/blog/best-ice-skating-rinks-in-alabama/",
       "destination": "/alabama/",
       "permanent": true
@@ -2573,16 +2607,6 @@
     {
       "source": "/blog/best-ice-rink-birthday-parties-in-wyoming/",
       "destination": "/wyoming/",
-      "permanent": true
-    },
-    {
-      "source": "/states/:state([a-z-]+)/",
-      "destination": "/:state/",
-      "permanent": true
-    },
-    {
-      "source": "/states/:state([a-z-]+)",
-      "destination": "/:state/",
       "permanent": true
     }
   ]

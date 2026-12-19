@@ -21,6 +21,7 @@ import { resolve, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLOG_FEATURED_POOL, DEFAULT_BLOG_FEATURED_ID, featuredImageForBlogPost, featuredImageForPath, loadLifestylePhotos, OUTDOOR_FEATURED_PAGES } from './lib/lifestyle.mjs';
 import { directionsTargets, telHref } from './lib/directions.mjs';
+import { STATES, slugify } from './lib/listings.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -320,6 +321,7 @@ for (const file of htmlFiles) {
     const url = m[2].replace(/&amp;/g, '&');
     if (url.startsWith('/') && !url.startsWith('//')) {
       linkCount++;
+      if (/^\/states\/[a-z-]+\/?$/.test(url.split('#')[0])) warn(file, `legacy state URL ${url}; use /{state}/`);
       if (!resolves(url)) warn(file, `broken internal ${m[1]}: ${url}`);
       const hash = url.split('#')[1];
       if (hash) {
@@ -403,6 +405,35 @@ const ads = readFileSync(join(DIST, 'ads.txt'), 'utf8').trim();
 if (ads !== ADS_TXT) errors.push(`ads.txt is "${ads}"`);
 if (!/Sitemap: https:\/\/www\.iceskatingnearyou\.com\/sitemap\.xml/.test(readFileSync(join(DIST, 'robots.txt'), 'utf8'))) errors.push('robots.txt has no www sitemap line');
 if (sitemap.includes('googleusercontent.com') || sitemap.includes('https://iceskatingnearyou.com/')) errors.push('sitemap.xml contains a non-www or Google photo URL');
+if (sitemapUrls.some((url) => /\/states\/[a-z-]+\/?$/.test(url.replace(SITE_URL, '')))) {
+  errors.push('sitemap.xml still lists a /states/{state}/ URL');
+}
+
+/* State pages: /{state}/ layout, featured image, one video, FAQ schema, no search hero. */
+const stateSlugs = new Set(Object.values(STATES).map((name) => slugify(name)));
+const statePagePaths = [...stateSlugs].map((slug) => `/${slug}/`).filter((pagePath) => existsSync(join(DIST, pagePath, 'index.html')));
+for (const pagePath of statePagePaths) {
+  const html = readFileSync(join(DIST, pagePath, 'index.html'), 'utf8');
+  if (html.includes('data-gsearch') || html.includes('gh-form')) errors.push(`${pagePath}: state page still has the Google-style search box`);
+  const h1At = html.indexOf('<h1');
+  const ledeAt = html.indexOf('class="lede"');
+  const filterAt = html.indexOf('data-list-tools');
+  const listAt = html.indexOf('state-listicle');
+  const relatedAt = html.indexOf('id="related-content"');
+  const faqAt = html.indexOf('class="faq"');
+  if (!(h1At > -1 && ledeAt > h1At && filterAt > ledeAt && listAt > filterAt && relatedAt > listAt && faqAt > relatedAt)) {
+    errors.push(`${pagePath}: state page sections are out of order`);
+  }
+  if (!html.includes('class="hub-hero-img state-featured"') || !html.includes('/assets/img/lifestyle/')) {
+    errors.push(`${pagePath}: missing featured image`);
+  }
+  if (!html.includes('<video') || !html.includes('/assets/video/hero.mp4')) {
+    errors.push(`${pagePath}: missing the state video`);
+  }
+  if (!html.includes('"@type":"FAQPage"') && !html.includes('"@type": "FAQPage"')) {
+    errors.push(`${pagePath}: missing FAQPage JSON-LD`);
+  }
+}
 
 /* Outdoor hubs need a unique hosted hero, not the site-wide social image. */
 const seenHeroes = new Set();

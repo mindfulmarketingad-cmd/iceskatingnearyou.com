@@ -189,6 +189,25 @@ function blogFeaturedId(image, slug) {
 }
 
 /**
+ * Hosted featured image for one state listicle. The same state always maps
+ * to the same public-skate photo, so every /{state}/ page has a valid hero.
+ */
+export function featuredImageForState(stateName) {
+  const photo = blogCatalogPhoto(BLOG_FEATURED_POOL[stableHash(`state:${stateName}`) % BLOG_FEATURED_POOL.length]);
+  return {
+    id: photo.id,
+    card: `/assets/img/lifestyle/${photo.cardFile}`,
+    hero: `/assets/img/lifestyle/${photo.file}`,
+    alt: photo.alt,
+    author: photo.author || null,
+    sourceUrl: photo.sourceUrl,
+    width: HERO_WIDTH,
+    height: HERO_HEIGHT,
+    note: BLOG_PHOTO_NOTE,
+  };
+}
+
+/**
  * Hosted hero for one blog post.
  * Front matter `image` may be a catalog id (`pexels-6539264`) or a path to
  * that photo under /assets/img/lifestyle/. Without one, the slug picks a

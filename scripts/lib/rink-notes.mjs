@@ -16,13 +16,32 @@ const NOTES = {
   // The October 2026 import still pointed at the summer roller page.
   'ChIJiQK_B9-Aa4cRn4FP5NJDLFE': {
     website: 'https://belmarcolorado.com/the-rink-at-belmar',
-    title: 'Belmar Ice Skating Rink in Lakewood, CO',
-    description: 'The Rink at Belmar is the Belmar ice rink in Lakewood, CO. Seasonal public skating runs November 20, 2026 through January 31, 2027. Confirm hours before you go.',
+    title: 'Belmar Ice Skating: $12, Nov 20-Jan 31',
+    description: 'The Rink at Belmar in Lakewood, CO is open Nov 20, 2026 through Jan 31, 2027. Public skate is $12 adults, $10 kids 12 and under, rental included. Call first.',
     lede: 'Seasonal ice skating in Lakewood, Colorado. Also searched as the Belmar ice rink.',
-    suppressOpeningHours: true,
-    hoursCaution: 'These hours are what Google listed, and they do not match the public skate schedule the operator published. Use the season section above, then confirm before you go.',
+    hoursSource: 'operator',
+    hoursValidFrom: '2026-11-20',
+    hoursValidThrough: '2027-01-31',
+    hoursSchedule: [
+      {
+        from: '2026-11-20',
+        through: '2026-12-20',
+        hours: { monday: '4PM-9PM', tuesday: '4PM-9PM', wednesday: '4PM-9PM', thursday: '4PM-9PM', friday: '4PM-10PM', saturday: '12PM-10PM', sunday: '12PM-9PM' },
+      },
+      {
+        from: '2026-12-21',
+        through: '2027-01-03',
+        hours: { monday: '12PM-9PM', tuesday: '12PM-9PM', wednesday: '12PM-9PM', thursday: '12PM-9PM', friday: '12PM-10PM', saturday: '12PM-10PM', sunday: '12PM-9PM' },
+      },
+      {
+        from: '2027-01-04',
+        through: '2027-01-31',
+        hours: { monday: 'Closed', tuesday: 'Closed', wednesday: 'Closed', thursday: 'Closed', friday: '4PM-10PM', saturday: '12PM-10PM', sunday: '12PM-7PM' },
+      },
+    ],
+    hoursCaution: 'These are the operator public skate hours checked December 9, 2026. Winter-break and January hours differ, Christmas Eve is 12PM-4PM, Christmas Day is closed, and January 19 is 12PM-9PM. Confirm before you go.',
     whereFaq: 'Google lists The Rink at Belmar at 439 S Teller St, Lakewood, CO 80226. The operator\'s season page lists 7450 W Alaska Drive, Lakewood, CO 80226. Use the season page if those two addresses disagree.',
-    hoursFaq: 'The operator\'s season page, checked December 9, 2026, says public skating runs November 20, 2026 through January 31, 2027. Through December 21, 2026 the posted hours are Monday to Thursday 4:00 PM to 9:00 PM, Friday 4:00 PM to 10:00 PM, Saturday 12:00 PM to 10:00 PM, and Sunday 12:00 PM to 9:00 PM. Winter break and January hours differ, and Christmas Day is closed. The Google hours on this page do not match that schedule.',
+    hoursFaq: 'The operator\'s season page, checked December 9, 2026, says public skating runs November 20, 2026 through January 31, 2027. Through December 20, 2026 the posted hours are Monday to Thursday 4:00 PM to 9:00 PM, Friday 4:00 PM to 10:00 PM, Saturday 12:00 PM to 10:00 PM, and Sunday 12:00 PM to 9:00 PM. Winter break and January hours differ, and Christmas Day is closed. This page shows those operator hours.',
     phoneFaq: 'The Google listing and the operator\'s rink hotline both use (303) 742-1525. The season page also prints (303) 742-1520.',
     extraLinks: [
       { href: '/blog/ice-skating-near-denver-this-winter/', label: 'Ice skating near Denver this winter' },
@@ -49,7 +68,7 @@ const NOTES = {
       <p>The same page listed prices that include skate rental: adults $12, children 12 and under $10, admission only with your own skates $8, military with ID $8, and seniors 65 and over free. A ticket is for one hour. The ice closes for about 30 minutes when it is resurfaced. Confirm the live schedule before you buy a ticket.</p>
       <h3>Which address to use</h3>
       <p>Google lists 439 S Teller St, Lakewood, CO 80226, and the phone (303) 742-1525. The season page lists 7450 W Alaska Drive, Lakewood, CO 80226, and also prints (303) 742-1520. If the two addresses disagree, follow the season page.</p>
-      <p>The Google hours lower on this page do not match this public skate schedule. Plan around the operator's hours above.</p>
+      <p>The hours table on this page uses this operator public skate schedule, not the conflicting Google listing hours.</p>
       <p>Other ice nearby: <a href="/blog/ice-skating-near-denver-this-winter/">ice skating near Denver this winter</a>, <a href="/near/denver/">rinks within 30 miles of downtown Denver</a>, and <a href="/colorado/lakewood/">Lakewood rinks</a>.</p>
     </section>`,
   },
@@ -123,8 +142,8 @@ const NOTES = {
   // The October 2026 import marks the listing CLOSED_TEMPORARILY and has no hours.
   'ChIJ_d2_cQ0GkYAReJSw4manwjs': {
     website: 'https://turlockfieldsofice.com/',
-    title: 'Fields of Ice Turlock: Hours & Reviews',
-    description: 'Fields of Ice in Turlock, CA: outdoor rink at R.A.M. Farms, 4.5 stars from 115 reviews. Weekday admission includes skates from $14. Confirm hours first.',
+    title: 'Fields of Ice Turlock: $14 Skate, Hours',
+    description: 'Fields of Ice in Turlock, CA: weekday skating 12pm-8pm, admission from $14 with skate rental included. Weekend sessions run weather permitting. Call first.',
     lede: 'Outdoor seasonal ice skating at R.A.M. Farms in Turlock, California. Also searched as Turlock on Ice.',
     suppressClosedNotice: true,
     hoursCaution: 'The October 8, 2026 Google import has no weekly hours for this rink and still marks it temporarily closed. Use the operator schedule above. Weekend sessions are listed as weather permitting. Friday is not given its own line on the homepage.',
@@ -144,8 +163,8 @@ const NOTES = {
   // The imported URL https://www.parkplaceleawood.com/theice returned 404.
   'ChIJgUgnNSDqwIcRQm6mSrKVDLc': {
     website: 'https://parkplaceleawood.com/the-ice/',
-    title: 'The Ice at Park Place: Leawood Skating Hours',
-    description: 'The Ice at Park Place in Leawood, KS runs daily mid-November through March 1, holidays included. Google still marks it closed. Call (913) 663-2070 to confirm.',
+    title: 'Ice at Park Place: $12 Skate, $6 Rental',
+    description: 'The Ice at Park Place in Leawood, KS: $12 admission, $6 skate rental, season Nov 20, 2026 to Feb 28, 2027. Call (913) 663-2070 to confirm today\'s hours.',
     lede: 'Outdoor ice skating at Park Place in Leawood, Kansas. Also searched as The Ice at Park Place.',
     suppressClosedNotice: true,
     suppressOpeningHours: true,
@@ -211,8 +230,8 @@ const NOTES = {
   // Google has no hours and no rating. The city field is "City of Atwater",
   // which made the generated title unreadable. Do not invent session hours.
   'ChIJ68dYFQBrkYARQrtc8cn45ZI': {
-    title: 'The Rink at Castle: Atwater Ice Skating',
-    description: 'The Rink at Castle in Atwater, CA runs outdoor ice skating through January 3, 2027. The operator page posts no weekly public skate hours and no admission price.',
+    title: 'Rink at Castle: Skating Through Jan 3',
+    description: 'The Rink at Castle in Atwater, CA runs outdoor ice skating Nov 22, 2026 through Jan 3, 2027 at 3450 D St. Call (209) 356-4377 for that day\'s session times.',
     lede: 'Seasonal outdoor ice skating at Castle Commerce Center in Atwater, California, through January 3, 2027.',
     suppressOpeningHours: true,
     hoursCaution: 'The October 8, 2026 Google import has no weekly hours for this rink. The operator homepage checked December 12, 2026 does not post a public skate grid either. The hockey times on that page are not admission hours.',
@@ -490,6 +509,28 @@ const NOTES = {
       { href: '/illinois/cicero/', label: 'Ice skating in Cicero' },
     ],
   },
+
+  // Ice Palace Hawaii, Honolulu. Prices from data/prices.json, checked 2026-12-12
+  // against http://icepalacehawaii.com/. Hours are the October Google import.
+  'ChIJnXgdbz9vAHwRQ0Xit_zXmH8': {
+    title: 'Ice Palace Hawaii: $19 Skate, Hours',
+    description: 'Ice Palace Hawaii in Honolulu: $19 general admission with skate rental included. Weekday hours start at 10AM. Call (808) 487-9921 to confirm today\'s skate.',
+    extraLinks: [
+      { href: '/hawaii/', label: 'Ice skating rinks in Hawaii' },
+      { href: '/hawaii/honolulu/', label: 'Ice skating in Honolulu' },
+    ],
+  },
+
+  // Downtown Cuyahoga Falls Ice Skating Rink. October import has no hours and
+  // no sourced price. Do not invent either.
+  'ChIJ95SjddAnMYgRLPnl2QxDgbQ': {
+    title: 'Cuyahoga Falls Downtown Ice Skating Rink',
+    description: 'Downtown Cuyahoga Falls Ice Skating Rink at 2085 Front St, Cuyahoga Falls, OH. Rated 4.3 from 116 Google reviews. Call (330) 971-8100 before you visit.',
+    extraLinks: [
+      { href: '/ohio/', label: 'Ice skating rinks in Ohio' },
+      { href: '/ohio/cuyahoga-falls/', label: 'Ice skating in Cuyahoga Falls' },
+    ],
+  },
 };
 
 export function noteFor(listing) {
@@ -498,7 +539,7 @@ export function noteFor(listing) {
 }
 
 /** Apply website and address corrections before any page is rendered. */
-export function applyRinkNotes(listings) {
+export function applyRinkNotes(listings, { today = new Date().toISOString().slice(0, 10) } = {}) {
   for (const listing of listings) {
     const note = noteFor(listing);
     if (!note) continue;
@@ -507,6 +548,16 @@ export function applyRinkNotes(listings) {
       listing.street = note.street;
       const zip = listing.postalCode ? ` ${listing.postalCode}` : '';
       listing.fullAddress = [note.street, listing.city, `${listing.stateCode || ''}${zip}`.trim()].filter(Boolean).join(', ');
+    }
+    const scheduled = (note.hoursSchedule || []).find((row) => today >= row.from && today <= row.through);
+    if (scheduled?.hours) {
+      listing.hours = scheduled.hours;
+      listing.hoursSource = note.hoursSource || 'operator';
+      listing.hoursValidFrom = scheduled.from;
+      listing.hoursValidThrough = scheduled.through;
+    } else if (note.hours) {
+      listing.hours = note.hours;
+      listing.hoursSource = note.hoursSource || 'operator';
     }
   }
 }
