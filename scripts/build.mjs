@@ -2577,6 +2577,36 @@ function lessonCityParagraph(stateName, items) {
   return `<p>In ${esc(stateName)}, ${items.length} ${plural(items.length, 'listing mentions', 'listings mention')} lessons, classes, or a skating school. They are in ${rows.length} ${plural(rows.length, 'city', 'cities')}. ${esc(lead)} That count is not a class schedule.</p>`;
 }
 
+/**
+ * Dec 19, 2026: "ice skating classes near me" is 501 impressions at position
+ * 9.0 with 0 clicks on the Michigan lessons page (Nov 19 to Dec 16), and 200
+ * at 7.2 on Maryland. Michigan lists only 4 lesson-tagged rinks out of 116.
+ * A searcher who lands here wants a class nearby, so name the open indoor
+ * rinks that do not mention classes in their listing as places to ask, and
+ * say plainly that they are not confirmed class providers.
+ */
+function lessonAskSection(stateName, tagged) {
+  const taggedIds = new Set(tagged.map((l) => l.url));
+  const ask = rank((byState.get(stateName) || []).filter((l) =>
+    !taggedIds.has(l.url) && !inactiveReason(l) && (l.features || []).includes('Indoor rink')));
+  if (!ask.length) return '';
+  // The import has a few doubles such as "Buhr Park" and "Buhr Park Ice Arena"
+  // in the same city. Keep the first (higher ranked) one.
+  const norm = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const shown = [];
+  for (const l of ask) {
+    if (shown.length >= 12) break;
+    if (shown.some((x) => x.city === l.city && (norm(x.name).startsWith(norm(l.name)) || norm(l.name).startsWith(norm(x.name))))) continue;
+    shown.push(l);
+  }
+  return `<h2>Other indoor rinks in ${esc(stateName)} to ask about classes</h2>
+<p>These ${shown.length} indoor ${plural(shown.length, 'rink', 'rinks')} ${shown.length === 1 ? 'is' : 'are'} the highest rated in ${esc(stateName)} that we have not tagged for lessons, because ${shown.length === 1 ? 'its' : 'their'} own Google ${plural(shown.length, 'listing does', 'listings do')} not mention classes or a skating school. That does not mean ${shown.length === 1 ? 'it has' : 'they have'} none. Call or check the rink's site and ask about learn-to-skate or group classes for your age group before you sign up.</p>
+<ul class="link-grid">
+${shown.map((l) => `  <li><a href="${l.url}">${esc(l.name)}</a> <span>${esc(l.city)}${l.rating ? ` &middot; ${l.rating.toFixed(1)}` : ''}</span></li>`).join('\n')}
+</ul>
+${ask.length > shown.length ? `<p>See <a href="${findStatePath(categories.find((c) => c.slug === 'indoor-ice-rinks'), stateName)}">every indoor rink in ${esc(stateName)}</a>, ranked by Google reviews.</p>` : ''}`;
+}
+
 const findCounts = categories.map((c) => ({ c, n: featureCount(listings, c) }));
 
 for (const { c: cat, n } of findCounts) {
@@ -2685,6 +2715,7 @@ ${cat.slug === 'seasonal-ice-rinks' && stateName === 'California' ? `<p>Christma
 ${cat.slug === 'ice-skating-lessons' ? `${CLASSES_NOTE}${lessonCityParagraph(stateName, sItems)}` : ''}
 ${cat.slug === 'indoor-ice-rinks' ? `<p>A rink on this list can be open for hockey or lessons when public skating is not on the ice. <a href="${PUBLIC_SKATE_PATH}">Public ice skating near me</a> keeps only listings whose own text says public skate or open skate. It does not print session hours.</p>` : ''}
 ${listSection(sItems, { peers: byState.get(stateName), stateName, headingTag: 'h2' })}
+${cat.slug === 'ice-skating-lessons' ? lessonAskSection(stateName, sItems) : ''}
 <p class="crumb-links"><a href="${findPath(cat)}">${esc(cat.name)} in other states</a></p>
 <p class="data-note">Tagged from each rink's own Google listing, so this list may be incomplete. See <a href="${statePath(stateName)}">all ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> for the full picture. Data last updated ${DATA_DATE_LABEL}.</p>`;
     writePage(sPath, render(sMeta, withBottomAd(sBody), {
