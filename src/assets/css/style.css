@@ -355,6 +355,18 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 .ad-slot ins { display: block; min-height: calc(100% - 20px); }
 .ad-slot-square ins, .ad-slot-vertical ins { min-height: 280px; }
 .ad-slot-horizontal ins { min-height: 100px; }
+/* Fixed-size units (350x350 in content, 728x250 header on desktop/tablet,
+   350x350 header on phones). window.isnyAd picks the unit with the same
+   768px breakpoint, so the reserved box always matches what loads. */
+.ad-slot-s350, .ad-slot-header { min-height: 372px; }
+.ad-slot-s350 ins, .ad-slot-header ins { min-height: 0; vertical-align: top; }
+@media (min-width: 768px) { .ad-slot-header { min-height: 272px; } }
+/* Phones: the 350px ad is wider than the text column (20px side padding),
+   so the slot spans the full screen width and centres the ad. */
+@media (max-width: 767px) {
+  .ad-slot-s350, .ad-slot-header { max-width: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+}
+.ad-band-header .ad-slot { margin: 18px auto 0; }
 /* Band between the page intro and the content on listing pages. */
 .ad-band { padding: 8px 0 0; }
 .ad-band .ad-slot { margin: 16px auto 0; }
@@ -653,6 +665,9 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 .gh-ad-below { margin: 14px auto 6px; }
 .gh-ad .ad-label { margin-bottom: 2px; }
 .gh-ad ins { width: 728px; height: 90px; max-width: 100%; overflow: hidden; }
+/* Above the search box: 728x250 header unit on desktop and tablet. */
+@media (min-width: 768px) { .gh-ad-above { min-height: 272px; } }
+@media (max-width: 767px) { .gh-ad-above { min-height: 120px; } }
 @media (min-width: 761px) { .gh-ad { margin-left: -39px; margin-right: -39px; } }
 @media (max-width: 760px) { .gh-ad ins { width: 320px; height: 100px; } }
 .gh-box { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #c9d6e6; border-radius: 28px; padding: 0 8px 0 18px; min-height: 54px; box-shadow: 0 1px 6px rgba(18, 35, 59, .08); transition: box-shadow .15s, border-color .15s; text-align: left; }

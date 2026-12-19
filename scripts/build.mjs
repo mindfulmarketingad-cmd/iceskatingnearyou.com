@@ -81,6 +81,25 @@ const AD_SLOTS = {
   horizontal: '8358040461',
 };
 
+/* Fixed-size units (user asked Dec 19, page RPM test): 350x350 in content,
+   728x250 in the header on desktop and tablet, 350x350 in the header on
+   phones (728 is wider than any phone). Each placement has its own unit so
+   AdSense reports show which one earns:
+     ISNY Header 728x250         2418725172
+     ISNY Header Mobile 350x350  1419312155
+     ISNY In-content 350x350     9685474128
+   The unit is picked in the browser by screen width (pickAdScript below),
+   with the same 768px breakpoint the CSS uses to reserve the space. A phone
+   narrower than 350px gets the responsive square instead, so nothing spills
+   off screen. */
+const AD_FIXED = {
+  header: '2418725172',
+  headerMobile: '1419312155',
+  content350: '9685474128',
+};
+const AD_BREAKPOINT = 768;
+const AD_PICKER_SCRIPT = `<script>window.isnyAd=function(){var s=document.currentScript,b=s&&s.parentNode;if(!b)return;var k=b.getAttribute('data-ad'),w=window.innerWidth||document.documentElement.clientWidth,wide=window.matchMedia('(min-width: ${AD_BREAKPOINT}px)').matches,slot,z;if((k==='header'||k==='hero')&&wide){slot='${AD_FIXED.header}';z=[728,250];}else if(k==='hero'){slot='${AD_SLOTS.horizontal}';z=[320,100];}else if(w>=350){slot=k==='header'?'${AD_FIXED.headerMobile}':'${AD_FIXED.content350}';z=[350,350];}else{slot='${AD_SLOTS.square}';}var i=document.createElement('ins');i.className='adsbygoogle';i.setAttribute('data-ad-client','${AD_CLIENT}');i.setAttribute('data-ad-slot',slot);if(z){i.style.cssText='display:inline-block;width:'+z[0]+'px;height:'+z[1]+'px';b.setAttribute('data-ad-size',z[0]+'x'+z[1]);}else{i.style.display='block';i.setAttribute('data-ad-format','auto');i.setAttribute('data-full-width-responsive','true');b.setAttribute('data-ad-size','auto');}b.insertBefore(i,s);(window.adsbygoogle=window.adsbygoogle||[]).push({});};</script>`;
+
 /* Listing photos from Google are signed lh3.googleusercontent.com URLs.
    They expire, and hotlinking them is not a licensed photo source. The
    build never emits those URLs. Cards and rink pages use hosted Pexels
@@ -475,6 +494,14 @@ function photoCaption(l) {
  *  position: optional label used for placement styling, e.g. 'top', 'in-list',
  *  'bottom', 'article-top', 'article-mid', 'article-end', 'home'. */
 function renderAdSlot(format = 'square', position = '') {
+  // 's350' (in-content 350x350) and 'header' (728x250 / 350x350 on phones)
+  // are fixed-size units chosen in the browser by window.isnyAd.
+  if (format === 's350' || format === 'header') {
+    return `<div class="ad-slot ad-slot-${format}${position ? ` ad-pos-${position}` : ''}" data-ad="${format}">
+  <span class="ad-label" aria-hidden="true">Advertisement</span>
+  <script>isnyAd()</script>
+</div>`;
+  }
   const slot = AD_SLOTS[format];
   if (!slot) return '';
   return `<div class="ad-slot ad-slot-${format}${position ? ` ad-pos-${position}` : ''}">
@@ -512,7 +539,9 @@ function injectArticleAds(bodyHtml) {
 
   const textLen = (from, to) => stripTags(bodyHtml.slice(from, to)).replace(/\s+/g, ' ').trim().length;
   const total = textLen(0, bodyHtml.length);
-  const first = blocks[0];
+  // The header unit already sits above the article, so the first in-article
+  // ad waits until after the third block (paragraph 3 or so).
+  const first = blocks[Math.min(2, blocks.length - 1)];
   let mid = -1;
   let best = Infinity;
   for (const b of blocks.slice(1, -1)) {
@@ -522,9 +551,9 @@ function injectArticleAds(bodyHtml) {
   // Keep the middle ad away from the first-paragraph ad on short posts.
   if (mid !== -1 && (textLen(first, mid) < 1200 || mid === first)) mid = -1;
 
-  let out = bodyHtml + '\n' + renderAdSlot('square', 'article-end');
-  if (mid !== -1) out = out.slice(0, mid) + '\n' + renderAdSlot('square', 'article-mid') + '\n' + out.slice(mid);
-  out = out.slice(0, first) + '\n' + renderAdSlot('square', 'article-top') + '\n' + out.slice(first);
+  let out = bodyHtml + '\n' + renderAdSlot('s350', 'article-end');
+  if (mid !== -1) out = out.slice(0, mid) + '\n' + renderAdSlot('s350', 'article-mid') + '\n' + out.slice(mid);
+  out = out.slice(0, first) + '\n' + renderAdSlot('s350', 'article-top') + '\n' + out.slice(first);
   return out;
 }
 
@@ -533,7 +562,7 @@ function injectArticleAds(bodyHtml) {
    featured-rinks block and footer). */
 const FAQ_OPEN = '<section class="faq"';
 function withBottomAd(body) {
-  const ad = renderAdSlot('square', 'bottom');
+  const ad = renderAdSlot('s350', 'bottom');
   const at = body.indexOf(FAQ_OPEN);
   if (at === -1) return `${body}\n${ad}`;
   let start = at;
@@ -956,7 +985,7 @@ function entryList(items, opts) {
     parts.push(i < richLimit ? renderEntry(l, i + 1, opts) : renderCompactEntry(l, i + 1));
     const n = i + 1;
     if (n < items.length && (n === 5 || n === 10)) {
-      const ad = renderAdSlot('horizontal', 'in-list');
+      const ad = renderAdSlot('s350', 'in-list');
       if (ad) parts.push(`<li class="entry-ad">${ad}</li>`);
     }
   });
@@ -1227,7 +1256,7 @@ function layoutContent(meta, body) {
   ${meta.hero}
 </div>
 <div class="ad-band"><div class="wrap">
-${renderAdSlot('square', 'top')}
+${renderAdSlot('s350', 'top')}
 </div></div>
 <div class="section">
   <div class="wrap">
@@ -1255,9 +1284,13 @@ ${body}
 </div>`;
   // Listing pages: a square directly under the page intro (H1 + lede), above
   // the filter chips, list tools and first listings.
-  const introAd = meta.adAfterIntro
-    ? `<div class="ad-band"><div class="${headWrap}">
-${renderAdSlot('square', 'top')}
+  // Header unit right under the page intro on every page that carries ads
+  // (listing pages, rink pages, guides, blog posts): 728x250 on desktop and
+  // tablet, 350x350 on phones.
+  const wantsHeaderAd = meta.adAfterIntro || meta.headerAd || body.includes('class="ad-slot');
+  const introAd = wantsHeaderAd && !meta.noHeaderAd
+    ? `<div class="ad-band ad-band-header"><div class="${headWrap}">
+${renderAdSlot('header', 'header')}
 </div></div>
 `
     : '';
@@ -1293,6 +1326,7 @@ function render(meta, body, opts = {}) {
     '{{OG_TYPE}}': meta.ogType || 'website',
     '{{BODY_CLASS}}': meta.bodyClass || 'page',
     '{{AD_CLIENT}}': AD_CLIENT,
+    '{{AD_PICKER}}': AD_PICKER_SCRIPT,
     '{{HEAD_EXTRA}}': opts.headExtra || '',
     '{{SCRIPTS}}': opts.scripts || '',
     '{{JSONLD}}': jsonld,
@@ -1760,6 +1794,14 @@ const LOCATE_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden
    never moves when an ad fills: 728x90 on desktop, 320x100 on phones.
    Same responsive horizontal unit as the in-list ads. */
 function heroAd(position) {
+  // Above the box: the header unit, 728x250 on desktop and tablet. Phones keep
+  // the 320x100 banner there so the search box stays on the first screen.
+  if (position === 'above') {
+    return `<div class="gh-ad gh-ad-above" data-ad="hero">
+        <span class="ad-label" aria-hidden="true">Advertisement</span>
+        <script>isnyAd()</script>
+      </div>`;
+  }
   return `<div class="gh-ad gh-ad-${position}">
         <span class="ad-label" aria-hidden="true">Advertisement</span>
         <ins class="adsbygoogle" style="display:inline-block" data-ad-client="${AD_CLIENT}" data-ad-slot="${attr(AD_SLOTS.horizontal)}"></ins>
@@ -2382,7 +2424,6 @@ for (const l of listings) {
       ${listingImage(l, { size: 'hero', className: 'detail-hero-img', eager: true })}
       ${photoCaption(l)}
     </figure>
-    ${renderAdSlot('square', 'top')}
     ${l.status === 'CLOSED_TEMPORARILY' && !note?.suppressClosedNotice ? `<div class="notice"><p><strong>Temporarily closed.</strong> Google currently marks ${esc(l.name)} as temporarily closed. Seasonal rinks often show this between seasons. Check with the rink before you go.</p></div>` : ''}
     <p class="entry-rating">${ratingHtml(l)}${l.reviews ? ` <span class="entry-reviews">${num(l.reviews)} Google ${plural(l.reviews, 'review', 'reviews')}</span>` : ''}</p>
     ${badgesHtml(l, { why: true })}
@@ -2393,7 +2434,7 @@ for (const l of listings) {
     ${enr?.html || ''}
     <h2>About ${esc(l.name)}</h2>
     <div class="prose">${summaryHtml(l, peers)}</div>
-    ${renderAdSlot('square', 'mid')}
+    ${renderAdSlot('s350', 'mid')}
     ${enr?.hoursSummary ? '' : `<h2>Hours of operation</h2>
     ${hoursTable}
     <p class="data-note">Hours from the rink's Google listing as of ${DATA_DATE_LABEL}. Public skate sessions, hockey and lessons share the ice, so confirm session times with the rink.</p>
@@ -2411,7 +2452,8 @@ ${payments.length ? `      <li><b>Payments:</b> ${esc(payments.join(', '))}</li>
     ${nearby.length ? `<h2>Other ice rinks near ${esc(l.name)}</h2>
     <div class="card-grid">
 ${nearby.map((x) => renderCard(x.l, { miles: x.miles })).join('\n')}
-    </div>` : ''}
+    </div>
+    ${renderAdSlot('s350', 'end')}` : ''}
     <section aria-labelledby="nearby-related">
       <h2 id="nearby-related">Nearby and related</h2>
       ${plainLinkList(nearbyRelatedLinks(l))}
@@ -2763,7 +2805,7 @@ const tokens = {
     : posts.slice(0, 3).map((p) => `<a href="${p.path}">${esc(p.meta.h1 || p.meta.title)}</a>`).join(' <span aria-hidden="true">&middot;</span> '),
   '{{HAS_DATA_ATTR}}': hasData ? 'true' : 'false',
   '{{FAQ}}': faqBlock(faqs, null),
-  '{{AD_HOME}}': renderAdSlot('square', 'home'),
+  '{{AD_HOME}}': renderAdSlot('s350', 'home'),
   '{{AD_SEARCH}}': renderAdSlot('horizontal', 'search'),
   '{{HOME_HERO}}': searchHero({
     h1: 'Find Ice Skating Near Me',
@@ -3219,7 +3261,7 @@ if (!hasData) console.log('  note: data/listings.json is empty. Run `npm run imp
   if (worst.n) console.log(`  photo variety: busiest repeat is ${worst.city} (${worst.unique} different photos across ${worst.n} rinks)`);
 }
 console.log('  note: Google listing photo URLs are not published. Cards use hosted Pexels photos, not hotlinked images.');
-console.log(`  manual AdSense units: square ${AD_SLOTS.square}, vertical ${AD_SLOTS.vertical}, horizontal ${AD_SLOTS.horizontal}`);
+console.log(`  manual AdSense units: square ${AD_SLOTS.square}, vertical ${AD_SLOTS.vertical}, horizontal ${AD_SLOTS.horizontal}; fixed header ${AD_FIXED.header}, header mobile ${AD_FIXED.headerMobile}, in-content 350 ${AD_FIXED.content350}`);
 {
   const counts = {};
   for (const l of listings) for (const b of l.badges || []) counts[b.label] = (counts[b.label] || 0) + 1;
