@@ -367,6 +367,10 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
    unit to the full screen width, which would push the page down. */
 @media (max-width: 767px) {
   .ad-slot-s350, .ad-slot-header { width: min(350px, 100vw); max-width: none; margin-left: calc(50% - min(175px, 50vw)) !important; margin-right: 0 !important; }
+  /* AdSense may widen a fixed unit to the full screen width on phones
+     (a square as wide as the screen), so reserve that much height up front
+     and the content below never jumps when the ad loads. */
+  .ad-slot-s350, .ad-slot-header { min-height: calc(min(100vw, 480px) + 22px); }
 }
 .ad-band-header .ad-slot { margin: 18px auto 0; }
 /* Band between the page intro and the content on listing pages. */
