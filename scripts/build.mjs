@@ -2291,35 +2291,67 @@ function nearestMetroHub(l) {
   return hubs.find((hub) => hub.state === l.state && hub.name.toLowerCase() === city) || null;
 }
 
+/** "Compare nearby rinks": a short list right under a rink's hours. */
+function compareNearbyHtml(l, items, statePeers) {
+  if (!items.length) return '';
+  const rows = items.map((x) => {
+    const o = x.l;
+    const dist = x.miles < 1 ? 'under 1 mi' : `${Math.round(x.miles)} mi`;
+    const rating = o.rating ? ` <span aria-hidden="true">&middot;</span> ${o.rating.toFixed(1)} stars (${num(o.reviews || 0)})` : '';
+    const hrs = o.hours && Object.values(o.hours).some(Boolean) ? ' <span aria-hidden="true">&middot;</span> hours listed' : '';
+    return `      <li><a href="${o.url}">${esc(o.name)}</a> <span class="cmp-meta">${esc(o.city)}, ${esc(o.stateCode)} <span aria-hidden="true">&middot;</span> ${dist}${rating}${hrs}</span></li>`;
+  }).join('\n');
+  return `<section class="compare-nearby" aria-labelledby="compare-nearby-h">
+    <h2 id="compare-nearby-h">Compare nearby rinks</h2>
+    <p>The ${items.length === 1 ? 'closest rink' : `${items.length} closest rinks`} to ${esc(l.name)} that Google lists as open for business:</p>
+    <ol class="compare-list">
+${rows}
+    </ol>
+    <p class="compare-more"><a href="${statePath(l.state)}">Compare all ${statePeers} rinks in ${esc(l.state)}</a></p>
+  </section>`;
+}
+
 /** Names that already say ice or skating do not need those words forced into the title. */
 function saysIceSkating(name) {
   return /\b(ice|skating|skates?)\b/i.test(name || '');
 }
 
+/** Rink names that more than one listing shares; their titles add the city so every title stays unique. */
+const sharedNames = (() => {
+  const counts = new Map();
+  for (const o of listings) counts.set(o.name.toLowerCase(), (counts.get(o.name.toLowerCase()) || 0) + 1);
+  return new Set([...counts].filter(([, n]) => n > 1).map(([k]) => k));
+})();
+
 /**
- * Rink titles were "{name}, {city}: Hours & Reviews". That never says "ice
- * skating" when the business name does not, so a query like "belmar ice
- * skating" saw a title with no "ice" in it. Put the words in front when they
- * fit in 60 characters, and keep the old hours-and-reviews title otherwise.
+ * Rink titles follow "{Rink}: Hours, Reviews & Public Skate" (Dec 19, 2026,
+ * chosen by the site owner). Searches for rink names add "reviews" (2,630
+ * impressions), "hours" (1,506) and "open" (1,281) in the 28 days to Dec 18,
+ * while the Dec 11 "{Rink}: Ice Skating in {City}" titles got 0.57% CTR.
+ * Each word is used only when the page backs it: "Hours" needs Google hours,
+ * "Reviews" needs Google reviews, "Prices" needs a sourced data/prices.json
+ * entry. Names shared by several rinks add the city so titles stay unique.
  */
 function rinkPageTitle(l, where) {
-  const place = `${l.city}, ${l.stateCode}`;
+  const sameCity = nameCityCounts.get(`${l.name.toLowerCase()}|${l.city}|${l.state}`) > 1 && l.street;
+  const label = sameCity ? `${l.name}, ${l.street}` : sharedNames.has(l.name.toLowerCase()) ? `${l.name}, ${l.city}` : l.name;
+  const labelShort = sameCity ? `${l.name}, ${l.street}` : sharedNames.has(l.name.toLowerCase()) ? `${l.name}, ${l.stateCode}` : l.name;
+  const hasHours = Boolean(l.hours && Object.values(l.hours).some(Boolean));
+  const hasReviews = Boolean(l.reviews);
+  const hasPrices = Boolean(priceFor(l));
+  const facts = [hasHours ? 'Hours' : '', hasPrices ? 'Prices' : '', hasReviews ? 'Reviews' : ''].filter(Boolean);
+  const factsNoPrice = facts.filter((f) => f !== 'Prices');
+  const list = (arr) => (arr.length > 1 ? `${arr.slice(0, -1).join(', ')} & ${arr[arr.length - 1]}` : arr[0] || '');
+  const withSkate = (arr) => (arr.length ? `${arr.join(', ')} & Public Skate` : 'Public Skate');
   const candidates = [];
-  if (!saysIceSkating(l.name)) {
-    candidates.push(
-      `${l.name}: Ice Skating in ${place}`,
-      `${l.name} Ice Skating, ${place}`,
-      `Ice Skating at ${l.name}, ${l.stateCode}`,
-      `${l.name} Ice Rink, ${place}`,
-    );
+  for (const name of [label, labelShort]) {
+    candidates.push(`${name}: ${withSkate(facts)}`);
+    if (hasPrices) candidates.push(`${name}: ${withSkate(factsNoPrice)}`);
+    if (facts.length) candidates.push(`${name}: ${list(facts)}`);
+    if (hasPrices && factsNoPrice.length) candidates.push(`${name}: ${list(factsNoPrice)}`);
+    if (hasHours) candidates.push(`${name}: Hours`);
   }
-  candidates.push(
-    `${l.name}, ${where}: Hours & Reviews`,
-    `${l.name}, ${where}: Hours`,
-    `${l.name}, ${where}`,
-    `${l.name}, ${l.stateCode}`,
-    l.name,
-  );
+  candidates.push(`${l.name}, ${where}`, `${l.name}, ${l.stateCode}`, l.name);
   return fitTitle(...candidates);
 }
 
@@ -2342,7 +2374,16 @@ for (const l of listings) {
   const where = dupe && l.street ? `${l.street}, ${place}` : place;
   const peers = byState.get(l.state);
   const cityItems = byCity.get(`${l.state}|${l.city}`);
-  const nearby = nearestListings(l.lat, l.lng, 6, new Set([l.slug]), 60);
+  // Compare block: the 3 closest rinks Google lists as operating, so a visitor
+  // who landed on one rink has a next page to open (rink landings averaged
+  // 1.05 pages per session in the 28 days to Dec 18, the site 1.32).
+  const compareNearby = nearestListings(l.lat, l.lng, 40, new Set([l.slug]), 60)
+    .filter((x) => x.l.status === 'OPERATIONAL')
+    .slice(0, 3);
+  const compareSlugs = new Set(compareNearby.map((x) => x.l.slug));
+  const nearby = nearestListings(l.lat, l.lng, 9, new Set([l.slug]), 60)
+    .filter((x) => !compareSlugs.has(x.l.slug))
+    .slice(0, 6);
   const note = noteFor(l);
   const enr = renderEnrichment(l);
   const iceLead = saysIceSkating(l.name)
@@ -2366,7 +2407,7 @@ for (const l of listings) {
 
   const meta = {
     path,
-    title: note?.title || rinkPageTitle(l, where),
+    title: rinkPageTitle(l, where),
     description: note?.description || fitDescription(
       [
         reviewLead,
@@ -2439,6 +2480,7 @@ for (const l of listings) {
     ${hoursTable}
     <p class="data-note">Hours from the rink's Google listing as of ${DATA_DATE_LABEL}. Public skate sessions, hockey and lessons share the ice, so confirm session times with the rink.</p>
     ${note?.hoursCaution ? `<p class="data-note">${esc(note.hoursCaution)}</p>` : ''}`}
+    ${compareNearbyHtml(l, compareNearby, peers.length)}
     ${l.rating && l.reviewsPerScore ? `<h2>Rating breakdown</h2>\n    ${ratingBars(l)}` : ''}
     ${(l.reviewTags || []).length ? `<h2>What reviewers mention</h2>
     <p>Google groups reviews of ${esc(l.name)} by topic. These are the topics, not quotes:</p>
