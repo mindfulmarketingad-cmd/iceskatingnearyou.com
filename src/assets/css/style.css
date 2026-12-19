@@ -362,9 +362,11 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 .ad-slot-s350 ins, .ad-slot-header ins { min-height: 0; vertical-align: top; }
 @media (min-width: 768px) { .ad-slot-header { min-height: 272px; } }
 /* Phones: the 350px ad is wider than the text column (20px side padding),
-   so the slot spans the full screen width and centres the ad. */
+   so the slot is exactly 350px (or the screen width if smaller), centred
+   over the column. A box this size also stops AdSense from stretching the
+   unit to the full screen width, which would push the page down. */
 @media (max-width: 767px) {
-  .ad-slot-s350, .ad-slot-header { max-width: none; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+  .ad-slot-s350, .ad-slot-header { width: min(350px, 100vw); max-width: none; margin-left: calc(50% - min(175px, 50vw)); margin-right: 0; }
 }
 .ad-band-header .ad-slot { margin: 18px auto 0; }
 /* Band between the page intro and the content on listing pages. */
