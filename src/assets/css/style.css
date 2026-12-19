@@ -366,7 +366,7 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
    over the column. A box this size also stops AdSense from stretching the
    unit to the full screen width, which would push the page down. */
 @media (max-width: 767px) {
-  .ad-slot-s350, .ad-slot-header { width: min(350px, 100vw); max-width: none; margin-left: calc(50% - min(175px, 50vw)); margin-right: 0; }
+  .ad-slot-s350, .ad-slot-header { width: min(350px, 100vw); max-width: none; margin-left: calc(50% - min(175px, 50vw)) !important; margin-right: 0 !important; }
 }
 .ad-band-header .ad-slot { margin: 18px auto 0; }
 /* Band between the page intro and the content on listing pages. */
