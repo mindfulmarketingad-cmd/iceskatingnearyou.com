@@ -319,3 +319,8 @@ Search Console window: 2026-11-19 to 2026-12-16. One change only, per the owner'
 
 - Site improvement: S12. Lessons state pages now end with "Other indoor rinks in <state> to ask about classes": up to 12 open indoor rinks whose own Google listing does not mention lessons, ranked the same way as the list, with a plain note that they are not confirmed class providers. [Michigan](https://www.iceskatingnearyou.com/find/ice-skating-lessons/michigan/) had 637 impressions, 1 click, position 15.6; "ice skating classes near me" was 501 impressions at position 9.0 with 0 clicks, and the page listed only 4 of Michigan's 116 rinks. Maryland: 200 impressions at position 7.2 for the same query. S8 (title) and S11 (city names) are unchanged. Same-city doubles in the import (Buhr Park / Buhr Park Ice Arena) show once. See `lessonAskSection` in `scripts/build.mjs`.
 - Build: `npm test`. All checks passed.
+
+### 2026-12-19 Verified listings
+- New: [Get your rink verified](https://www.iceskatingnearyou.com/get-verified/), US$59 one-time for one year, paid through the IceSkatingNearYou Stripe account (payment link plink_1UoUpOA1ecCDI99MFfe4VQdE, product prod_VqBBByMi6VYaDw). Checkout collects rink name, listing page, email and phone; rink pages pass their slug as client_reference_id. Thank-you page /get-verified/thanks/ is noindex.
+- Linked from the footer and a "Own or manage this rink? Get verified" line on every unverified rink page. About and Contact copy updated (no paid ranking; Verified does not change ranking).
+- To turn on a rink's badge after payment: add `{ "id": "<slug>", "until": "YYYY-MM-DD" }` to data/verified.json and rebuild.

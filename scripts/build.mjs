@@ -45,6 +45,7 @@ import { admissionStudyPage, ADMISSION_PATH } from './lib/admission-study.mjs';
 import { enrichmentFor, renderEnrichment } from './lib/rink-enrichment.mjs';
 import { directionsTargets, telHref } from './lib/directions.mjs';
 import { applyBadges, applySocials, SOCIAL_LABELS, BADGE_RULES, fiveStarShare } from './lib/badges.mjs';
+import { verifiedPricingCard, verifiedCheckoutUrl, VERIFIED_PAGE_PATH, VERIFIED_THANKS_PATH, VERIFIED_PRICE_LABEL, VERIFIED_PAYMENT_URL } from './lib/verified.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'src');
@@ -173,6 +174,23 @@ applyBadges(listings, {
   canShowOpen: (l) => !noteFor(l)?.hoursCaution && !enrichmentFor(l)?.hours?.summary,
 });
 const socialCount = applySocials(listings, ROOT);
+/* Verified listings: rinks whose owner paid for the $59 Verified option,
+   listed by slug or place_id in data/verified.json
+   ({ "rinks": [{ "id": "...", "until": "YYYY-MM-DD" }] }). They get a
+   "Verified" badge first in their badge row. Ranking is unchanged. */
+const verifiedFile = join(ROOT, 'data/verified.json');
+const verifiedConfig = existsSync(verifiedFile) ? JSON.parse(readFileSync(verifiedFile, 'utf8')) : { rinks: [] };
+const verifiedIds = new Set(
+  (verifiedConfig.rinks || [])
+    .filter((r) => r && r.id && (!r.until || r.until >= BUILD_DATE))
+    .map((r) => String(r.id))
+);
+for (const l of listings) {
+  if (verifiedIds.has(l.slug) || verifiedIds.has(l.placeId) || verifiedIds.has(l.id)) {
+    l.verified = true;
+    l.badges = [{ key: 'verified', label: 'Verified', why: 'The owner or manager of this rink verified the listing with IceSkatingNearYou.com.' }, ...(l.badges || [])];
+  }
+}
 
 /* --------------------------------------------------------------- utilities */
 
@@ -956,6 +974,7 @@ ${items.map((l) => `    <li><a href="${l.url}">${esc(l.name)}</a> <span>${esc(l.
 }
 
 const BADGE_RULE_LINES = [
+  ['badge-verified', 'Verified', 'The rink\'s owner or manager verified the listing with us. It is a paid option and does not change where a rink ranks.'],
   ['badge-open', 'Open now', 'The rink\'s Google hours, read in its own time zone, say it is open at this moment. It is checked in your browser and only shown when every day\'s hours are readable.'],
   ['badge-favorite', BADGE_RULES.favorite.label, `Among the most-reviewed rinks in the state (top ${Math.round(BADGE_RULES.favorite.share * 100)}%, at most ${BADGE_RULES.favorite.maxPerState}), rated ${BADGE_RULES.favorite.minRating}+ from ${BADGE_RULES.favorite.minReviews}+ Google reviews.`],
   ['badge-liked', BADGE_RULES.liked.label, `At least ${Math.round(BADGE_RULES.liked.minFiveStarShare * 100)}% of its Google reviews are 5 stars, from ${BADGE_RULES.liked.minReviews}+ reviews.`],
@@ -2513,6 +2532,7 @@ ${nearby.map((x) => renderCard(x.l, { miles: x.miles })).join('\n')}
       ${listingActions(l, 'side')}
     </div>
     <p class="side-note">Listing details come from public business data and can go out of date. <a href="/contact/">Report a correction</a>.</p>
+    ${l.verified ? '' : `<p class="side-note verified-claim">Own or manage this rink? <a href="${VERIFIED_PAGE_PATH}?rink=${attr(l.slug)}">Get verified</a></p>`}
   </aside>
 </div>`;
 
@@ -3114,6 +3134,91 @@ ${previews}
   writePage(path, render(meta, body, { jsonld }));
   addToSitemap(path, '0.8');
   pageIndex.push({ path, title: meta.h1, group: 'Guides' });
+}
+
+/* --- Verified listing page for rink owners ($59 / 1 year) ------------------ */
+
+{
+  const path = VERIFIED_PAGE_PATH;
+  const description = 'Get your ice rink verified on IceSkatingNearYou.com for US$59 a year. Claim your listing or add a new rink, get a Verified badge and keep its details current.';
+  const meta = {
+    path,
+    title: 'Get Your Ice Rink Verified | Ice Skating Near You',
+    description,
+    h1: 'Get your rink verified',
+    lede: 'For rink owners and managers. Claim your listing, or add a rink we do not list yet, and keep its details up to date.',
+    layout: 'wide',
+    nav: '',
+    trail: [{ label: 'Get verified' }],
+  };
+  const faqs = [
+    {
+      q: 'What happens after I pay?',
+      a: `Stripe emails you a receipt. We get your rink name, listing page and email from checkout, then email you to collect your logo, photos and any details you want changed. Your listing gets the Verified badge once we have confirmed you represent the rink.`,
+    },
+    {
+      q: 'Is this a subscription?',
+      a: `No. It is a one-time payment of ${VERIFIED_PRICE_LABEL} that covers one year. Nothing renews by itself. We will check with you before the year is up.`,
+    },
+    {
+      q: 'Does Verified change where my rink ranks?',
+      a: 'No. Our ranked lists use Google ratings and review counts, and nobody can pay to move up them. Verified adds a badge and lets you keep your listing accurate.',
+    },
+    {
+      q: 'My rink is not listed. Can I still get verified?',
+      a: 'Yes. Choose Add a business and give us the rink name at checkout. We add the listing and mark it Verified.',
+    },
+    {
+      q: 'Who can buy a Verified listing?',
+      a: `The owner, manager or staff of the rink or business. If we cannot confirm that you represent it, we refund you. Questions first? Email ${CONTACT_EMAIL}.`,
+    },
+  ];
+  const body = `<div class="verified-page">
+  <div class="verified-intro">
+    <h2>What you get</h2>
+    <p>Skaters use IceSkatingNearYou.com to find public sessions, hours and directions. A Verified listing tells them the details came from the rink itself.</p>
+    <p>Use <b>Claim a listing</b> if your rink already has a page here. Use <b>Add a business</b> if it does not. Checkout asks for the rink name, your listing page and an email we can reach you at.</p>
+    <p class="verified-note">One-time payment through Stripe. Covers one year and does not renew by itself.</p>
+  </div>
+  ${verifiedPricingCard({ esc, attr })}
+</div>
+<div class="wrap-narrow prose">
+  ${faqBlock(faqs)}
+</div>
+<script>
+(function () {
+  var m = /[?&]rink=([a-z0-9-]{1,200})(?:&|$)/.exec(location.search);
+  if (!m) return;
+  var links = document.querySelectorAll('.verified-card a[href^="https://buy.stripe.com/"]');
+  for (var i = 0; i < links.length; i++) {
+    var u = links[i].getAttribute('href').split('?')[0];
+    links[i].setAttribute('href', u + '?client_reference_id=' + m[1]);
+  }
+})();
+</script>`;
+  const jsonld = [
+    { '@type': 'WebPage', name: meta.title, description: meta.description, url: SITE_URL + path },
+    faqJsonLd(faqs),
+  ];
+  writePage(path, render(meta, body, { jsonld }));
+  addToSitemap(path, '0.5');
+  pageIndex.push({ path, title: meta.h1, group: 'About' });
+
+  const thanksMeta = {
+    path: VERIFIED_THANKS_PATH,
+    title: 'Thanks for Getting Verified | Ice Skating Near You',
+    description: 'Thanks for your payment. We will email you at the address you used at checkout to collect your logo, photos and listing details for your verified rink.',
+    h1: 'Thank you, your payment went through',
+    lede: 'Stripe has emailed you a receipt.',
+    layout: 'prose',
+    nav: '',
+    noindex: true,
+    trail: [{ label: 'Get verified', href: path }, { label: 'Thank you' }],
+  };
+  const thanksBody = `<p>We will email you at the address you used at checkout to collect your logo, photos and any details you want changed. Your listing gets the Verified badge once we have confirmed you represent the rink.</p>
+<p>Questions in the meantime? Email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.</p>
+<p><a class="btn btn-outline" href="/">Back to the directory</a></p>`;
+  writePage(VERIFIED_THANKS_PATH, render(thanksMeta, thanksBody));
 }
 
 /* --- photo credits (generated from the hosted Pexels catalog) ------------ */
