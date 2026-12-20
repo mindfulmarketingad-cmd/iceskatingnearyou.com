@@ -102,10 +102,12 @@ Links run Home > Hub > Individual, and every page links back up through breadcru
 
 `/<state>/` follows this layout, top to bottom:
 
+- featured image
 - H1
 - SEO description
-- filter tool
-- one long listicle of the rinks in that state, with a featured image and one skating video
+- a data-driven local summary and one skating video
+- filter tool, sitting directly above the first listicle item
+- one long listicle of the rinks in that state
 - related content: every city page, every rink page, and the state's find, map, metro and guide pages
 - FAQs (FAQPage JSON-LD aligned with the visible questions)
 

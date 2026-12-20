@@ -11,7 +11,7 @@
  * URL map (all generated from the data except the hand-written pages):
  *   /                                   homepage (src/pages/index.html)
  *   /states/                            state hub (src/pages/states.html)
- *   /<state>/                           state page: H1, SEO description, filters, ranked listicle, related, FAQ
+ *   /<state>/                           state page: featured image, H1, SEO description, filters, ranked listicle, related, FAQ
  *   /<state>/<city>/                    city listicle
  *   /<state>/<city>/<rink>/             one page per listing
  *   /states/<state>/                    301 to /<state>/ (vercel.json)
@@ -37,6 +37,7 @@ import { slugify, STATES, STATE_NEIGHBORS, DAYS, distanceMiles, nonVenueReason }
 import { METRO_RADIUS_MILES } from './lib/metros.mjs';
 import { buildTopicPages } from './lib/topics.mjs';
 import { featuredImageForBlogPost, featuredImageForState, imageForListing, isOwnHostedPhoto, loadLifestylePhotos } from './lib/lifestyle.mjs';
+import { collectPlaceFacts, findStateSummaryHtml, placeFaqItems, placeSummaryHtml, rinkPlanningHtml } from './lib/place-facts.mjs';
 import { viatorBookSection, viatorPlaceFromText } from './lib/viator.mjs';
 import { ebookBuySection, EBOOK_AUTHOR, EBOOK_COVER_HEIGHT, EBOOK_COVER_SRC, EBOOK_COVER_WIDTH, EBOOK_DOWNLOAD_PATH, EBOOK_DOWNLOAD_SLUG, EBOOK_OG_IMAGE, EBOOK_PAGE_DESCRIPTION, EBOOK_PAGE_PATH, EBOOK_PAGE_TITLE, EBOOK_PAYMENT_URL, EBOOK_PDF_HREF, EBOOK_PDF_NAME, EBOOK_PREVIEWS, EBOOK_PRICE_LABEL, EBOOK_SOURCE_PDF, EBOOK_TITLE } from './lib/ebook.mjs';
 import { applyRinkNotes, noteFor } from './lib/rink-notes.mjs';
@@ -1011,7 +1012,10 @@ function entryList(items, opts) {
   const note = items.length > richLimit
     ? `<p class="data-note">The first ${richLimit} rinks have full cards. The other ${items.length - richLimit} show a shorter summary with hours so this page stays fast. Every rink has its own page.</p>`
     : '';
-  return `${note}<ol class="entries" data-sortable>\n${parts.join('\n')}\n</ol>`;
+  const list = `<ol class="entries" data-sortable>\n${parts.join('\n')}\n</ol>`;
+  if (opts.listNoteAfter) return `${list}${note}`;
+  if (opts.omitListNote) return list;
+  return `${note}${list}`;
 }
 
 function renderCard(l, { miles = null, badge = '' } = {}) {
@@ -1250,13 +1254,13 @@ function splitLongParagraphs(html) {
   });
 }
 
-function featuredFigure(image) {
+function featuredFigure(image, extraClass = '') {
   if (!image) return '';
   const credit = image.author
     ? `Photo by <a href="${attr(image.sourceUrl)}" rel="noopener noreferrer">${esc(image.author)}</a>`
     : 'Photo';
   const note = image.note || 'A stock photo of outdoor ice skating, not a photograph of a specific rink.';
-  return `<figure class="hub-hero-img">
+  return `<figure class="hub-hero-img${extraClass ? ` ${extraClass}` : ''}">
       <img src="${attr(image.hero)}" alt="${attr(image.alt)}" width="${image.width}" height="${image.height}" fetchpriority="high" decoding="async">
       <figcaption>${credit} on <a href="https://www.pexels.com/" rel="noopener noreferrer">Pexels</a>. ${esc(note)}</figcaption>
     </figure>`;
@@ -1283,8 +1287,12 @@ ${body}
   </div>
 </div>`;
   }
-  const figure = featuredFigure(meta.featuredImage);
-  const heading = figure
+  const figure = featuredFigure(meta.featuredImage, meta.statePage ? 'state-featured' : '');
+  const heading = meta.statePage
+    ? `${figure}
+    <h1>${esc(meta.h1 || meta.title)}</h1>
+    ${meta.lede ? `<p class="lede">${meta.lede}</p>` : ''}`
+    : figure
     ? `<div class="hub-hero-inner">
       <div>
         <h1>${esc(meta.h1 || meta.title)}</h1>
@@ -1295,7 +1303,7 @@ ${body}
     : `<h1>${esc(meta.h1 || meta.title)}</h1>
     ${meta.lede ? `<p class="lede">${meta.lede}</p>` : ''}`;
   const headWrap = layout === 'wide' || figure ? 'wrap' : 'wrap-narrow';
-  const head = `<div class="page-head">
+  const head = `<div class="page-head${meta.statePage ? ' page-head-state' : ''}">
   <div class="${headWrap}">
     ${breadcrumbs(meta.trail)}
     ${heading}
@@ -1581,7 +1589,9 @@ function stateFaq(stateName, items) {
     out.push({
       q: `Which ${stateName} ice rinks are open on Sundays?`,
       a: sunday.length
-        ? `${sunday.length} of the ${items.length} rinks list Sunday hours, including ${joinNatural(sunday.slice(0, 3).map((l) => l.name))}. Public skate sessions inside those hours vary, so check each rink's session schedule.`
+        ? items.length === 1
+          ? `${sunday[0].name} lists Sunday hours. Public skate sessions inside those hours vary, so check the rink's session schedule.`
+          : `${sunday.length} of the ${items.length} rinks list Sunday hours, including ${joinNatural(sunday.slice(0, 3).map((l) => l.name))}. Public skate sessions inside those hours vary, so check each rink's session schedule.`
         : `None of the rinks we list in ${stateName} show Sunday hours on their Google listing right now. Hours change with the season, so check with the rink directly.`,
     });
   }
@@ -1614,7 +1624,7 @@ const topics = buildTopicPages({
   codeOf, esc, num, plural, joinNatural, fitTitle, fitDescription,
   listSection, faqBlock, faqJsonLd, itemListJsonLd, writePage, render,
   addToSitemap, pageIndex,
-  closesLate, openOnWeekend, isClosed,
+  closesLate, openOnWeekend, isClosed, priceFor, collectPlaceFacts, placeSummaryHtml, placeFaqItems,
   DATA_DATE, DATA_DATE_LABEL, YEAR, SITE_URL,
   listToolScripts,
   withBottomAd,
@@ -1715,8 +1725,8 @@ function stateHubDescription(stateName, items) {
     if (cities.length < k) continue;
     const where = joinNatural(cities.slice(0, k));
     leads.push(
-      `Ice skating rinks near you in ${stateName}, including ${where}. ${n} rinks with hours, phone numbers and addresses. Confirm public skate times.`,
-      `Find ice rinks near you in ${stateName}: ${where}. ${n} listings with hours, phones and addresses. Check session times first.`,
+      `Ice skating rinks near you in ${stateName}, including ${where}. ${n} ${plural(n, 'rink', 'rinks')} with hours, phone numbers and addresses. Confirm public skate times.`,
+      `Find ice rinks near you in ${stateName}: ${where}. ${n} ${plural(n, 'listing', 'listings')} with hours, phones and addresses. Check session times first.`,
     );
   }
   leads.push(
@@ -1908,6 +1918,9 @@ for (const stateName of stateNames) {
     lede: `Every open ice rink we list in ${esc(stateName)}, ranked by rating and review volume across ${openCities} ${plural(openCities, 'city', 'cities')}.${closedItems.length ? ` ${closedItems.length} closed ${plural(closedItems.length, 'rink is', 'rinks are')} listed separately at the bottom.` : ''} Filter by city or type. Always confirm session times before you drive out, since public skating shares the ice with hockey, lessons and events.`,
     layout: 'wide',
     nav: 'states',
+    statePage: true,
+    featuredImage: featured,
+    bodyClass: 'page page-state',
     featuredState: stateName,
     trail: [{ label: 'States', href: '/states/' }, { label: stateName }],
   };
@@ -1923,6 +1936,15 @@ for (const stateName of stateNames) {
   const sundayCount = items.filter((l) => l.hours && l.hours.sunday && !isClosed(l.hours.sunday)).length;
   const countOf = (slug) => featureCount(items, categories.find((c) => c.slug === slug));
   const outdoorish = items.filter((l) => (l.features || []).some((f) => f === 'Outdoor rink' || f === 'Seasonal rink')).length;
+  const stateFacts = collectPlaceFacts(items, { priceFor, isClosed });
+  faqItems.push(...placeFaqItems(stateFacts, stateName));
+  if (items.length === 1) {
+    const only = items[0];
+    faqItems.push({
+      q: `Where can I go ice skating in ${stateName}?`,
+      a: `${only.name} in ${only.city} is the only open rink we list in ${stateName}.${only.rating ? ` It is rated ${only.rating.toFixed(1)} from ${num(only.reviews || 0)} Google reviews.` : ''} Confirm public skate times with the rink before you go.`,
+    });
+  }
 
   const stateLinks = topics.linksByState.get(stateName) || [];
   const isOutdoorGuide = (href) => href === '/outdoor-ice-skating/';
@@ -1948,23 +1970,28 @@ for (const stateName of stateNames) {
   ], 80);
   const stateRinkLinks = allItems.map((l) => ({ href: l.url, label: `${l.name} in ${l.city}` }));
 
-  const body = `${listTools(items, stateName, { viewToggle: false })}
-<section class="hub-block state-listicle" aria-labelledby="ranked">
-  <h2 class="state-list-h2" id="ranked">${n >= 3 ? `The ${n} best ice ${plural(n, 'rink', 'rinks')} in ${esc(stateName)}` : `Ice ${plural(n, 'rink', 'rinks')} in ${esc(stateName)}`}</h2>
-  <figure class="hub-hero-img state-featured">
-    <img src="${attr(featured.hero)}" alt="${attr(featured.alt)}" width="${featured.width}" height="${featured.height}" fetchpriority="high" decoding="async">
-    <figcaption>${featured.author ? `Photo by <a href="${attr(featured.sourceUrl)}" rel="noopener noreferrer">${esc(featured.author)}</a> on <a href="https://www.pexels.com/" rel="noopener noreferrer">Pexels</a>. ` : ''}${esc(featured.note)}</figcaption>
-  </figure>
+  const richLimit = items.length > 30 ? RICH_ENTRY_LIMIT : items.length;
+  const listNote = items.length > richLimit
+    ? `<p class="data-note">The first ${richLimit} rinks have full cards. The other ${items.length - richLimit} show a shorter summary with hours so this page stays fast. Every rink has its own page.</p>`
+    : '';
+  const body = `<section class="state-intro prose" aria-labelledby="state-overview">
+  <h2 id="state-overview">Ice skating in ${esc(stateName)} at a glance</h2>
+  ${placeSummaryHtml(stateFacts, { placeLabel: stateName, esc })}
   <figure class="state-video">
     <video controls preload="metadata" poster="/assets/img/hero-poster.jpg" width="1200" height="675">
       <source src="/assets/video/hero.mp4" type="video/mp4">
     </video>
     <figcaption>Public ice skating clip used on this directory. It is not a video of a rink in ${esc(stateName)}.</figcaption>
   </figure>
+  <h2 class="state-list-h2" id="ranked">${n >= 3 ? `The ${n} best ice ${plural(n, 'rink', 'rinks')} in ${esc(stateName)}` : n === 1 ? `The ice rink in ${esc(stateName)}` : `Ice rinks in ${esc(stateName)}`}</h2>
   <p class="rank-note">Ranked by Google rating weighted by how many people left reviews. <a href="#how-we-rank">How we rank and what the badges mean</a>.</p>
   ${compareTable(items.slice(0, 5), stateName)}
+  ${listNote}
+</section>
+${listTools(items, stateName, { viewToggle: false })}
+<section class="hub-block state-listicle" aria-labelledby="ranked">
   <div class="list-view" data-view="list">
-    ${entryList(items, { stateName, whyFor: makeWhyFor(items, stateName) })}
+    ${entryList(items, { stateName, whyFor: makeWhyFor(items, stateName), omitListNote: true })}
     <p class="empty-state" data-empty hidden><strong>No rinks match.</strong> Try a different search or <button type="button" class="btn-link" data-reset>reset the filters</button>.</p>
   </div>
   <section class="hub-block" aria-labelledby="state-map">
@@ -2088,10 +2115,16 @@ for (const [key, items] of byCity) {
     a: `We list ${n} ${plural(n, 'rink', 'rinks')} with a ${cityName} address.${nearbyOther.length ? ` The nearest one outside the city is ${nearbyOther[0].l.name} in ${nearbyOther[0].l.city}, about ${Math.max(1, Math.round(nearbyOther[0].miles))} miles away.` : ''}`,
   });
   cityFaq.push({ q: 'Are these hours current?', a: `They come from each rink's Google listing as of ${DATA_DATE_LABEL}. Public session times change often, so check with the rink before you go.` });
+  const cityFacts = collectPlaceFacts(items, { priceFor, isClosed });
+  cityFaq.push(...placeFaqItems(cityFacts, `${cityName}, ${code}`));
 
   const cityTopics = topics.linksByCity.get(`${stateName}|${cityName}`) || [];
   const body = `${stateFilterChips(byState.get(stateName), stateName)}
 ${cityTopics.length ? `<nav class="chip-row" aria-label="More ${attr(cityName)} pages">${cityTopics.map((l) => `<a class="chip" href="${l.href}">${esc(l.label)}</a>`).join('')}</nav>` : ''}
+<section class="place-summary prose" aria-labelledby="city-overview">
+  <h2 id="city-overview">Ice skating in ${esc(cityName)}, ${esc(code)} at a glance</h2>
+  ${placeSummaryHtml(cityFacts, { placeLabel: `${cityName}, ${code}`, esc })}
+</section>
 ${listSection(items, { peers: byState.get(stateName), stateName, headingTag: 'h2', showCity: false })}
 ${stateName === 'Colorado' && cityName === 'Lakewood' ? '<p>For the holiday season, read <a href="/blog/ice-skating-near-denver-this-winter/">ice skating near Denver this winter</a>. It includes The Rink at Belmar\'s operator-published dates, hours, and prices.</p>' : ''}
 ${stateName === 'Iowa' && (cityName === 'Ames' || cityName === 'Des Moines') ? `<p>For December outdoor skating, read <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>. It quotes city pages checked December 10, 2026, including River Valley Park in Ames and Brenton Skating Plaza in Des Moines.</p>` : ''}
@@ -2490,6 +2523,31 @@ for (const l of listings) {
     ...(note?.extraFaqs || []),
     ...(enr?.faqs || []),
   ];
+  const rinkPrice = priceFor(l);
+  if (rinkPrice?.admission) {
+    faqItems.push({
+      q: `How much does it cost to skate at ${l.name}?`,
+      a: `The rink's own website, checked ${prettyDate(rinkPrice.checked)}, lists admission ${rinkPrice.admission}${rinkPrice.rental ? ` and skate rental ${rinkPrice.rental}` : ''}. Confirm the current price before you go.`,
+    });
+  } else {
+    faqItems.push({
+      q: `How much does it cost to skate at ${l.name}?`,
+      a: `No admission price is stored for ${l.name}. This page does not estimate prices. Call the rink or check its website.`,
+    });
+  }
+  if ((l.features || []).includes('Skating lessons')) {
+    faqItems.push({
+      q: `Does ${l.name} offer skating lessons?`,
+      a: `Its Google listing mentions skating lessons. Ask the rink for the current class schedule and age groups.`,
+    });
+  }
+  if ((l.features || []).includes('Indoor rink') || (l.features || []).includes('Outdoor rink') || (l.features || []).includes('Seasonal rink')) {
+    const tags = ['Indoor rink', 'Outdoor rink', 'Seasonal rink'].filter((f) => (l.features || []).includes(f));
+    faqItems.push({
+      q: `Is ${l.name} indoor or outdoor?`,
+      a: `The Google listing tags it as ${joinNatural(tags.map((f) => f.toLowerCase()))}. Confirm the ice is open on the day you plan to skate.`,
+    });
+  }
 
   const body = `<div class="detail-grid">
   <div class="detail-main">
@@ -2507,6 +2565,7 @@ for (const l of listings) {
     ${enr?.html || ''}
     <h2>About ${esc(l.name)}</h2>
     <div class="prose">${summaryHtml(l, peers)}</div>
+    <div class="prose">${rinkPlanningHtml(l, { cityCount: cityItems.length, stateCount: peers.length, nearby: nearestListings(l.lat, l.lng, 1, new Set([l.slug]), 80), price: priceFor(l) ? { ...priceFor(l), checked: prettyDate(priceFor(l).checked) } : null, esc, hoursSummary: enrichmentFor(l)?.hours?.summary || hoursSummary(l) })}</div>
     ${renderAdSlot('s350', 'mid')}
     ${enr?.hoursSummary ? '' : `<h2>Hours of operation</h2>
     ${hoursTable}
@@ -2716,12 +2775,17 @@ for (const { c: cat, n } of findCounts) {
         [`Updated ${YEAR}.`, 'Free to use.', 'Check hours before you go.', 'Browse by state.', 'Plan your next skate.']
       ),
     h1: queryLabel ? `${queryLabel} Near Me` : `${cat.name} Near Me`,
-    lede: esc(cat.intro),
+    lede: `${num(n)} ${cat.plural} across ${states.length} ${plural(states.length, 'state', 'states')}, ranked by Google reviews. ${esc(cat.intro)}`,
     layout: 'wide',
     adAfterIntro: true,
     nav: 'find',
     trail: [{ label: 'Find', href: '/find/' }, { label: cat.name }],
   };
+  const findFacts = collectPlaceFacts(items, { priceFor, isClosed });
+  const findFaq = [
+    { q: `How many ${cat.plural} do you list?`, a: `We list ${n} ${cat.plural} across ${states.length} states. A rink appears only when its own listing mentions this.` },
+    ...placeFaqItems(findFacts, `the United States`),
+  ];
   const outdoorHubBlock = cat.slug === 'outdoor-ice-rinks' && topics.outdoorHubs?.length
     ? `<h2>Outdoor and holiday hubs</h2>
 <p>These pages keep a rink only when its own name or description supports outdoor ice or a holiday rink. The <a href="/outdoor-ice-skating/">outdoor ice skating near me guide</a> explains which cities were skipped because the listings were too thin, and it tells you to confirm hours and prices with the rink. December 2026 openings that are not in the October import are on <a href="${HOLIDAY_GUIDE_PATH}">holiday ice skating near me this December</a>.</p>
@@ -2730,7 +2794,11 @@ ${topics.outdoorHubs.map((hub) => `  <li><a href="${hub.path}">${esc(hub.name)}<
 ${topics.outdoorReport.added.filter((item) => item.kind === 'city').map((item) => `  <li><a href="${item.path}">${esc(item.name)}</a> <span>${item.count}</span></li>`).join('\n')}
 </ul>`
     : '';
-  const body = `${cat.slug === 'ice-skating-lessons' ? CLASSES_NOTE : ''}${cat.slug === 'indoor-ice-rinks' ? `<p><a href="${PUBLIC_SKATE_PATH}">Public ice skating near me</a> lists rinks whose own text says public skate or open skate. It is not a session calendar. <a href="/blog/public-skating-sessions-explained/">Public skating sessions explained</a> describes what a session is.</p>` : ''}<h2>${esc(cat.name)} by state</h2>
+  const body = `${cat.slug === 'ice-skating-lessons' ? CLASSES_NOTE : ''}${cat.slug === 'indoor-ice-rinks' ? `<p><a href="${PUBLIC_SKATE_PATH}">Public ice skating near me</a> lists rinks whose own text says public skate or open skate. It is not a session calendar. <a href="/blog/public-skating-sessions-explained/">Public skating sessions explained</a> describes what a session is.</p>` : ''}<section class="place-summary prose" aria-labelledby="find-overview">
+  <h2 id="find-overview">${esc(cat.name)} nationwide at a glance</h2>
+  ${placeSummaryHtml(findFacts, { placeLabel: `the United States`, esc })}
+</section>
+<h2>${esc(cat.name)} by state</h2>
 <ul class="link-grid">
 ${states.map(({ s, n: k }) => `  <li><a href="${findStatePath(cat, s)}">${esc(s)}</a> <span>${k}</span></li>`).join('\n')}
 </ul>
@@ -2738,8 +2806,9 @@ ${outdoorHubBlock}
 ${cat.slug === 'seasonal-ice-rinks' ? `<p>December 2026 pop-up rinks that are not in the October import are listed on <a href="${HOLIDAY_GUIDE_PATH}">holiday ice skating near me this December</a>.</p>` : ''}
 <h2>Top ${top.length} nationwide</h2>
 ${entryList(top, { peers: items })}
-<p class="data-note">${esc(cap(cat.plural))} are tagged from each rink's own Google listing, so the list is incomplete by design: a rink that offers this without saying so in its listing will not appear. Data last updated ${DATA_DATE_LABEL}.</p>`;
-  writePage(path, render(meta, withBottomAd(body), { jsonld: [{ '@type': 'CollectionPage', name: meta.title, description: meta.description, url: SITE_URL + path }, itemListJsonLd(top)] }));
+<p class="data-note">${esc(cap(cat.plural))} are tagged from each rink's own Google listing, so the list is incomplete by design: a rink that offers this without saying so in its listing will not appear. Data last updated ${DATA_DATE_LABEL}.</p>
+<div class="prose">${faqBlock(findFaq, `${cat.name} FAQs`)}</div>`;
+  writePage(path, render(meta, withBottomAd(body), { jsonld: [{ '@type': 'CollectionPage', name: meta.title, description: meta.description, url: SITE_URL + path }, itemListJsonLd(top), faqJsonLd(findFaq)] }));
   addToSitemap(path, '0.6', DATA_DATE);
   pageIndex.push({ path, title: cat.name, group: 'Find by type' });
 
@@ -2768,7 +2837,7 @@ ${entryList(top, { peers: items })}
           [`Updated ${YEAR}.`, 'Free to use.', 'Check hours before you go.', 'Plan your next skate.', 'See every rink in the state too.', 'Find one near you.']
         ),
       h1: queryLabel ? `${queryLabel} Near Me in ${stateName}` : `${cat.name} in ${stateName}: ${k} Ranked`,
-      lede: esc(cat.intro),
+      lede: `${k} ${plural(k, cat.singular, cat.plural)} in ${stateName}, ranked by Google reviews. Tags come from each rink's own listing, so a rink that offers this without saying so will not appear.`,
       layout: 'wide',
       adAfterIntro: true,
       nav: 'find',
@@ -2786,7 +2855,16 @@ ${entryList(top, { peers: items })}
     // Dec 11, 2026, while state tag pages did (Illinois 562 impressions at
     // position 38.3, Ohio 401 at 31.0, North Carolina 352 at 23.3). The guide
     // link used to render only when the state already had an outdoor hub.
+    const sFacts = collectPlaceFacts(sItems, { priceFor, isClosed });
+    const sFaq = [
+      { q: `How many ${cat.plural} are in ${stateName}?`, a: `We list ${k} ${plural(k, cat.singular, cat.plural)} in ${stateName}. A rink is included only when its own Google listing mentions this.` },
+      ...placeFaqItems(sFacts, stateName),
+    ];
     const sBody = `${stateFilterChips(byState.get(stateName), stateName, cat.slug)}
+<section class="place-summary prose" aria-labelledby="find-state-overview">
+  <h2 id="find-state-overview">${esc(cat.name)} in ${esc(stateName)} at a glance</h2>
+  ${findStateSummaryHtml(sFacts, { stateName, cat, esc })}
+</section>
 ${cat.slug === 'outdoor-ice-rinks' ? `<p>This list is the Google outdoor tag for ${esc(stateName)}. The tag can mark a pool or a playground, not only outdoor ice. <a href="/outdoor-ice-skating/">Outdoor ice skating near me</a> is the national guide. It keeps a rink only when the rink's own name or description says the ice is outdoors, or the name is a holiday rink. It is not a second national directory.</p>
 <nav class="chip-row" aria-label="Outdoor hubs">${outdoorHere.map((l) => `<a class="chip" href="${l.href}">${esc(l.label)}</a>`).join('')}<a class="chip" href="/outdoor-ice-skating/">Outdoor ice skating near me</a></nav>` : ''}
 ${cat.slug === 'outdoor-ice-rinks' || cat.slug === 'seasonal-ice-rinks' ? `<p>Pop-up rinks that opened after the October import are not in this list. See <a href="${HOLIDAY_GUIDE_PATH}">holiday ice skating near me this December</a> for the ones with a cited 2026 date.</p>` : ''}
@@ -2798,9 +2876,10 @@ ${cat.slug === 'indoor-ice-rinks' ? `<p>A rink on this list can be open for hock
 ${listSection(sItems, { peers: byState.get(stateName), stateName, headingTag: 'h2' })}
 ${cat.slug === 'ice-skating-lessons' ? lessonAskSection(stateName, sItems) : ''}
 <p class="crumb-links"><a href="${findPath(cat)}">${esc(cat.name)} in other states</a></p>
-<p class="data-note">Tagged from each rink's own Google listing, so this list may be incomplete. See <a href="${statePath(stateName)}">all ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> for the full picture. Data last updated ${DATA_DATE_LABEL}.</p>`;
+<p class="data-note">Tagged from each rink's own Google listing, so this list may be incomplete. See <a href="${statePath(stateName)}">all ${byState.get(stateName).length} rinks in ${esc(stateName)}</a> for the full picture. Data last updated ${DATA_DATE_LABEL}.</p>
+<div class="prose">${faqBlock(sFaq, `${cat.name} in ${stateName} FAQs`)}</div>`;
     writePage(sPath, render(sMeta, withBottomAd(sBody), {
-      jsonld: [{ '@type': 'CollectionPage', name: sMeta.title, description: sMeta.description, url: SITE_URL + sPath }, itemListJsonLd(sItems)],
+      jsonld: [{ '@type': 'CollectionPage', name: sMeta.title, description: sMeta.description, url: SITE_URL + sPath }, itemListJsonLd(sItems), faqJsonLd(sFaq)],
       scripts: listToolScripts(),
     }));
     addToSitemap(sPath, '0.5', DATA_DATE);
@@ -2826,7 +2905,12 @@ for (const stateName of stateNames) {
     featuredState: stateName,
     trail: [{ label: 'Map', href: '/map/' }, { label: stateName, href: statePath(stateName) }, { label: `Map of ${stateName}` }],
   };
+  const mapFacts = collectPlaceFacts(items, { priceFor, isClosed });
   const body = `${mapEmbed(items)}
+<section class="place-summary prose" aria-labelledby="map-overview">
+  <h2 id="map-overview">Ice rinks in ${esc(stateName)} on this map</h2>
+  ${placeSummaryHtml(mapFacts, { placeLabel: stateName, esc })}
+</section>
 <h2>Rinks on this map</h2>
 <ol class="map-list">
 ${items.map((l) => `  <li><a href="${l.url}">${esc(l.name)}</a> <span>${esc(l.city)}${l.rating ? ` &middot; ${l.rating.toFixed(1)}` : ''}</span></li>`).join('\n')}

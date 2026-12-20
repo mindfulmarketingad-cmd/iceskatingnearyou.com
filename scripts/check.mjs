@@ -15,6 +15,11 @@
  * - a sitemap.xml URL that does not exist or is marked noindex
  * - ads.txt not matching the required line exactly
  * - a blog post that uses og-image.jpg or has no hosted hero
+ * - a /{state}/ page whose featured image, H1, filter, listicles, related
+ *   content and FAQ are out of order, or with content between the filter
+ *   and the first listicle item
+ * - an indexable generated page whose main content is below the thin-content
+ *   word-count floor for that page type
  */
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, join, relative } from 'node:path';
@@ -415,14 +420,30 @@ const statePagePaths = [...stateSlugs].map((slug) => `/${slug}/`).filter((pagePa
 for (const pagePath of statePagePaths) {
   const html = readFileSync(join(DIST, pagePath, 'index.html'), 'utf8');
   if (html.includes('data-gsearch') || html.includes('gh-form')) errors.push(`${pagePath}: state page still has the Google-style search box`);
+  const featuredAt = html.indexOf('class="hub-hero-img state-featured"');
   const h1At = html.indexOf('<h1');
   const ledeAt = html.indexOf('class="lede"');
+  const videoAt = html.indexOf('class="state-video"');
   const filterAt = html.indexOf('data-list-tools');
   const listAt = html.indexOf('state-listicle');
   const relatedAt = html.indexOf('id="related-content"');
   const faqAt = html.indexOf('class="faq"');
-  if (!(h1At > -1 && ledeAt > h1At && filterAt > ledeAt && listAt > filterAt && relatedAt > listAt && faqAt > relatedAt)) {
+  if (!(featuredAt > -1 && h1At > featuredAt && ledeAt > h1At && filterAt > ledeAt && listAt > filterAt && relatedAt > listAt && faqAt > relatedAt)) {
     errors.push(`${pagePath}: state page sections are out of order`);
+  }
+  if (videoAt === -1 || videoAt > filterAt) {
+    errors.push(`${pagePath}: skating video must sit above the filter tool`);
+  }
+  const formEnd = html.indexOf('</form>', filterAt);
+  const firstEntry = html.indexOf('<li class="entry', formEnd);
+  if (formEnd === -1 || firstEntry === -1) {
+    errors.push(`${pagePath}: filter tool or first listicle item is missing`);
+  } else {
+    const between = html.slice(formEnd + '</form>'.length, firstEntry)
+      .replace(/<!--[\s\S]*?-->/g, '')
+      .replace(/<\/?(?:div|ol|ul|section)(?:\s[^>]*)?>/g, '')
+      .replace(/\s+/g, '');
+    if (between) errors.push(`${pagePath}: content sits between the filter tool and the first listicle item`);
   }
   if (!html.includes('class="hub-hero-img state-featured"') || !html.includes('/assets/img/lifestyle/')) {
     errors.push(`${pagePath}: missing featured image`);
@@ -433,6 +454,36 @@ for (const pagePath of statePagePaths) {
   if (!html.includes('"@type":"FAQPage"') && !html.includes('"@type": "FAQPage"')) {
     errors.push(`${pagePath}: missing FAQPage JSON-LD`);
   }
+}
+
+function mainWordCount(html) {
+  const main = (html.match(/<main[\s\S]*?<\/main>/) || [html])[0]
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, ' ')
+    .replace(/<div class="ad-slot[\s\S]*?<\/div>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z]+;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return main ? main.split(' ').length : 0;
+}
+
+function thinFloorFor(pagePath) {
+  if (/^\/[a-z0-9-]+\/$/.test(pagePath) && stateSlugs.has(pagePath.slice(1, -1))) return 280;
+  if (/^\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(pagePath) && !pagePath.startsWith('/blog/') && !pagePath.startsWith('/find/') && !pagePath.startsWith('/near/') && !pagePath.startsWith('/map/') && !pagePath.startsWith('/open/')) return 180;
+  if (/^\/[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+\/$/.test(pagePath)) return 160;
+  if (pagePath.startsWith('/find/') || pagePath.startsWith('/near/')) return 180;
+  return 0;
+}
+
+for (const file of htmlFiles) {
+  const pagePath = urlPathFor(file);
+  const html = readFileSync(file, 'utf8');
+  if (/<meta name="robots" content="noindex/.test(html)) continue;
+  const floor = thinFloorFor(pagePath);
+  if (!floor) continue;
+  const words = mainWordCount(html);
+  if (words < floor) errors.push(`${pagePath}: thin content (${words} words, floor ${floor})`);
 }
 
 /* Outdoor hubs need a unique hosted hero, not the site-wide social image. */
