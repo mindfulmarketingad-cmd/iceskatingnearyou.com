@@ -40,6 +40,7 @@ export function buildTopicPages(ctx) {
     closesLate, openOnWeekend, isClosed, DATA_DATE, DATA_DATE_LABEL, YEAR, SITE_URL,
     listToolScripts,
     withBottomAd,
+    priceFor, collectPlaceFacts, placeSummaryHtml, placeFaqItems,
   } = ctx;
 
   const fillers = [`Updated ${YEAR}.`, 'Free to use.', 'Plan your skate.', 'Check before you go.'];
@@ -709,9 +710,17 @@ export function buildTopicPages(ctx) {
       if (plan.extraFaq?.length) faq.unshift(...plan.extraFaq);
     }
 
+    const skipFacts = plan.kind === 'near-index' || Boolean(plan.bodyHtml);
+    const facts = !skipFacts && collectPlaceFacts ? collectPlaceFacts(shown, { priceFor, isClosed }) : null;
+    const localSummary = facts && placeSummaryHtml
+      ? `<div class="prose place-summary">${placeSummaryHtml(facts, { placeLabel: where, esc, kind: plan.kind === 'metro' || plan.kind === 'christmas' || plan.kind === 'outdoor-metro' ? 'metro' : 'place' })}</div>`
+      : plan.kind === 'near-index'
+        ? `<div class="prose place-summary"><p>${metros.length} metro hubs are published because each has at least ${MIN_TOPIC} rinks within ${METRO_RADIUS_MILES} miles of downtown. ${esc(metros.reduce((best, metro) => (metro.items.length > best.items.length ? metro : best)).name)} has the largest circle, with ${metros.reduce((best, metro) => (metro.items.length > best.items.length ? metro : best)).items.length} rinks. Open a city hub to see every rink in that radius, including suburbs that fall inside the circle.</p></div>`
+        : '';
+    if (facts && placeFaqItems && !plan.faqOverride) faq.push(...placeFaqItems(facts, where));
     const introHtml = plan.editorial
-      ? `<div class="prose">${plan.editorial}</div>`
-      : `<p>${esc(plan.intro)}</p>`;
+      ? `<div class="prose">${plan.editorial}</div>${localSummary}`
+      : `<p>${esc(plan.intro)}</p>${localSummary}`;
     const body = plan.bodyHtml
       ? `${relatedNav(plan.related, esc)}
 ${plan.bodyHtml}
