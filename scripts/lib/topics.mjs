@@ -245,7 +245,8 @@ export function buildTopicPages(ctx) {
         intro: `${matched.length} of the ${stateItems.length} ice rinks we list in ${stateName} qualify. ${matched[0].name} in ${matched[0].city} ranks first${matched[1] ? `, then ${matched[1].name} in ${matched[1].city}` : ''}.`,
         trail: [
           { label: spec.crumb, href: spec.slug === 'late' ? '/open/late/' : '/open/weekends/' },
-          { label: stateName },
+          { label: stateName, href: statePath(stateName) },
+          { label: `${spec.crumb} in ${stateName}` },
         ],
         related: [
           { href: statePath(stateName), label: `All rinks in ${stateName}` },

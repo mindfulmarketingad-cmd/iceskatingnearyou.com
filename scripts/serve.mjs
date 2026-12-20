@@ -14,6 +14,11 @@ const TYPES = {
 
 createServer(async (req, res) => {
   let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  const legacyState = path.match(/^\/states\/([a-z-]+)\/?$/);
+  if (legacyState) {
+    res.writeHead(301, { Location: `/${legacyState[1]}/` }).end();
+    return;
+  }
   let file = join(DIST, path);
   if (!file.startsWith(DIST)) { res.writeHead(403).end(); return; }
   try {
