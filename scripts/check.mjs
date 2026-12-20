@@ -448,6 +448,10 @@ for (const pagePath of statePagePaths) {
   if (!html.includes('class="hub-hero-img state-featured"') || !html.includes('/assets/img/lifestyle/')) {
     errors.push(`${pagePath}: missing featured image`);
   }
+  const featuredTag = (html.match(/<figure class="hub-hero-img state-featured">[\s\S]*?<img [^>]+>/) || [])[0] || '';
+  if (!/width="1200"/.test(featuredTag) || !/height="675"/.test(featuredTag)) {
+    errors.push(`${pagePath}: featured image is missing width/height attributes`);
+  }
   if (!html.includes('<video') || !html.includes('/assets/video/hero.mp4')) {
     errors.push(`${pagePath}: missing the state video`);
   }
