@@ -521,6 +521,77 @@ const NOTES = {
     ],
   },
 
+  // Riverside Ice Arena at Doty Park, Belvidere, IL. Park District page
+  // checked 2026-12-21: https://www.belviderepark.org/parks-facilities/riverside-ice-arena/
+  // Google's weekly string is the building window, not the public skate grid.
+  'ChIJ70Mv1Nu1CIgRfrgbimqs5Jo': {
+    website: 'https://www.belviderepark.org/parks-facilities/riverside-ice-arena/',
+    title: 'Belvidere Ice Skating: $6, Public Skate Hours',
+    description: 'Riverside Ice Arena in Belvidere, IL: public skate $6 adults, $4 ages 4-17, rental $6. Park District hours differ from Google. Confirm before you go. Ask first.',
+    lede: 'Riverside Ice Arena at Doty Park is the Belvidere Park District rink. The Park District page prints public skate hours that differ from the Google weekly string.',
+    hours: {
+      monday: '4-7PM',
+      tuesday: '6:30-9PM',
+      wednesday: '4-7PM',
+      thursday: '6:30-9PM',
+      friday: '4-9PM',
+      saturday: '12-5PM',
+      sunday: '12:15-7PM',
+    },
+    hoursSource: 'operator',
+    suppressOpeningHours: true,
+    hoursCaution: 'These are the Park District public skate hours checked December 21, 2026. Sunday figure skate is 10 a.m. to noon, before public skate. Open shoot is a separate hockey session and requires a helmet. Google\'s October 8, 2026 import lists Monday to Friday 4-9PM, Saturday 12-5PM, and Sunday 12-7PM, which is not the public skate grid. Times can change for weather, events, and rentals.',
+    whereFaq: 'The Belvidere Park District lists Riverside Ice Arena at 365 W. Locust Street, Belvidere, IL 61008, in Doty Park. Google lists the same street. The Park District phone is (815) 547-5711. Recreation Supervisor Carlos Villarreal is listed at (815) 547-5711 x201.',
+    hoursFaq: 'The Park District page, checked December 21, 2026, lists public skate Monday and Wednesday 4-7 PM, Tuesday and Thursday 6:30-9 PM, Friday 4-9 PM, Saturday 12-5 PM, and Sunday 12:15-7 PM. Sunday figure skate is 10 AM-12 PM. The page says times are subject to change due to weather, special events, and rentals. Google\'s October hours are a wider building window and are not this public skate grid.',
+    phoneFaq: 'Google and the Belvidere Park District both use (815) 547-5711. The rink page also lists Carlos Villarreal at extension 201 and cvillarreal@belviderepark.org.',
+    extraLinks: [
+      { href: '/illinois/', label: 'Ice skating rinks in Illinois' },
+      { href: '/find/seasonal-ice-rinks/illinois/', label: 'Holiday ice skating near me in Illinois' },
+      { href: '/blog/christmas-ice-skating-near-me-2026/', label: 'Christmas ice skating near me' },
+    ],
+    extraFaqs: [
+      {
+        q: 'How much does public skating cost at Riverside Ice Arena?',
+        a: 'The Park District page, checked December 21, 2026, lists open skate at $6 for adults 18 and over, $4 for children 4 to 17, and free for ages 3 and under. Skate rental is $6. A Bobby skate-aid rental is $4 with ID. Open shoot is $7, and hockey helmets must be worn.',
+      },
+      {
+        q: 'Is Riverside Ice Arena indoor or outdoor?',
+        a: 'Google\'s October 8, 2026 import tags the listing as an indoor rink. The Park District page describes an NHL-size rink in Doty Park along the Kishwaukee River, with a warming house. This page does not change the Google tag. Confirm the ice is open, because the Park District says weather can change the schedule.',
+      },
+    ],
+    extraHtml: `<section class="rink-season" aria-labelledby="belvidere-season">
+      <h2 id="belvidere-season">Belvidere ice skating this season</h2>
+      <p>People searching for a Belvidere ice rink mean this listing: Riverside Ice Arena at Doty Park.</p>
+      <p>On December 21, 2026, the <a href="https://www.belviderepark.org/parks-facilities/riverside-ice-arena/" target="_blank" rel="nofollow noopener noreferrer">Belvidere Park District rink page</a> listed open skate at $6 for adults 18 and over, $4 for children 4 to 17, and free for ages 3 and under. Skate rental is $6. Bobby skate-aid rental is $4 with ID. Open shoot is $7, and hockey helmets must be worn on the ice for open shoot.</p>
+      <h3>Public skate hours from the Park District</h3>
+      <p>Monday and Wednesday 4:00 p.m. to 7:00 p.m. Tuesday and Thursday 6:30 p.m. to 9:00 p.m. Friday 4:00 p.m. to 9:00 p.m. Saturday noon to 5:00 p.m. Sunday 12:15 p.m. to 7:00 p.m. Sunday figure skate is 10:00 a.m. to noon. The page says times are subject to change due to weather, special events, and rentals.</p>
+      <p>Open shoot is separate from public skate. Youth 12 and under: Tuesday and Thursday 4:00 p.m. to 6:15 p.m. Adult 13 and older: Monday and Wednesday 7:15 p.m. to 9:00 p.m., and Saturday 5:15 p.m. to 7:00 p.m.</p>
+      <p>The Fall 2026 Go Guide lists opening day as November 20. Ice rentals run November through March, depending on the weather. Season passes are listed on the rink page, with resident and non-resident prices, with and without skate rental.</p>
+      <p>Google's October 8, 2026 import tags the rink indoor and lists a wider weekly window. The hours table on this page uses the Park District public skate times. The Google tag is left as imported.</p>
+      <p>More rinks: <a href="/illinois/">ice skating in Illinois</a>. Christmas Day hours quoted from other rinks are on <a href="/blog/christmas-ice-skating-near-me-2026/">Christmas ice skating near me</a>. This Park District page did not print a Christmas Day line on December 21, 2026.</p>
+    </section>`,
+  },
+
+  // Ice Rink @ North Plaza, Arlington, TX. Full detail is in data/enrichment.json.
+  // City, market, and Globe Life Field pages checked 2026-12-21.
+  'ChIJ3xa5OtmHToYRjLI0_ZDDDKM': {
+    website: 'https://txchristkindlmarket.com/',
+    title: 'Arlington North Plaza Ice Rink: 2026 Dates',
+    description: 'Ice Rink at North Plaza, Arlington TX: Christkindl Market ice through Dec 23, 2026. Market admission is free. Skating price was not posted. Confirm first. Call.',
+    lede: 'Seasonal ice at North Plaza outside Globe Life Field, listed as Ice Rink @ North Plaza. The 2026 Texas Christkindl Market dates end December 23.',
+    suppressOpeningHours: true,
+    hoursCaution: 'Google\'s October 8, 2026 import lists Monday to Friday 4-9PM, Saturday 11AM-10PM, and Sunday 12-7PM. Those hours match a November 22, 2019 Star-Telegram report, not a 2026 rink grid. The 2026 market pages print market hours of 11 a.m. to 8 p.m. and do not print a separate 2026 skating clock. Confirm with the market before you go.',
+    whereFaq: 'Google lists Ice Rink @ North Plaza at 1650 E Randol Mill Rd, Arlington, TX 76011. The Texas Christkindl Market and Globe Life Field use the same street for North Plaza outside Globe Life Field. The market site also prints that address.',
+    hoursFaq: 'The City of Arlington, Globe Life Field, and txchristkindlmarket.com, checked December 21, 2026, list the 2026 market on November 20-22 and November 27-December 23, daily 11 a.m. to 8 p.m. Those pages do not print a separate 2026 ice-rink clock. Google\'s weekly hours match a 2019 news report and are not used here as the 2026 skating schedule.',
+    phoneFaq: 'Google lists (435) 216-2375. That Utah area code was not printed on the City of Arlington, Globe Life Field, or Texas Christkindl Market pages read December 21, 2026. The market site prints info@txchristkindlmarket.com. Call or email the market before you rely on the Google number.',
+    extraLinks: [
+      { href: '/texas/', label: 'Ice skating rinks in Texas' },
+      { href: '/texas/arlington/', label: 'Ice skating in Arlington' },
+      { href: '/texas/arlington/ice-at-the-parks/', label: 'ICE at The Parks' },
+      { href: '/blog/christmas-ice-skating-near-me-2026/', label: 'Christmas ice skating near me' },
+    ],
+  },
+
   // Downtown Cuyahoga Falls Ice Skating Rink. October import has no hours and
   // no sourced price. Do not invent either.
   'ChIJ95SjddAnMYgRLPnl2QxDgbQ': {

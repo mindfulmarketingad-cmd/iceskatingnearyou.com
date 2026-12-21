@@ -1063,5 +1063,12 @@
   "sourceUrl": "https://www.rileyarena.com/skating-prices-and-parties.html",
   "checked": "2026-12-12",
   "quote": "Admission Adult $5; Admission Student $3; Skate Rental $2; Children 4 and under are FREE!"
+ },
+ "ChIJ70Mv1Nu1CIgRfrgbimqs5Jo": {
+  "admission": "$6 adults 18+, $4 children 4-17, 3 and under free",
+  "rental": "$6",
+  "sourceUrl": "https://www.belviderepark.org/parks-facilities/riverside-ice-arena/",
+  "checked": "2026-12-21",
+  "quote": "Adults (18+): $6. Children (4-17): $4. 3 Years old and under: Free. Skate Rental: $6. Bobby Rental: $4 with ID."
  }
 }
