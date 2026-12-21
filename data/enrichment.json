@@ -3454,5 +3454,373 @@
         "a": "Cicero Community Park is the park the rink sits in, about 0.1 miles from the pin to the OpenStreetMap park point. Hawthorne Race Course at 3501 South Laramie Avenue in Stickney is about 0.5 miles. Morton College at 3801 South Central Avenue is about 0.5 miles. Cicero Public Library at 5225 West Cermak Road is about 1.4 miles, phone (708) 652-8084 in the November 2026 Town News. Chicago Portage National Historic Site's OpenStreetMap point in Lyons is about 3.1 miles."
       }
     ]
+  },
+  "ChIJ3xa5OtmHToYRjLI0_ZDDDKM": {
+    "rink": "Ice Rink @ North Plaza",
+    "checked": "2026-12-21",
+    "checkedLabel": "Dec 21, 2026",
+    "operatorUrl": "https://txchristkindlmarket.com/",
+    "operatorLabel": "the Texas Christkindl Market site",
+    "notice": "The 2026 Texas Christkindl Market dates end December 23, 2026. After that date this seasonal rink is not a Christmas Day option. Confirm the ice is still up before you drive over.",
+    "glance": [
+      {
+        "label": "2026 market dates",
+        "value": "Nov 20-22 and Nov 27-Dec 23, 2026"
+      },
+      {
+        "label": "Market hours",
+        "value": "11 a.m. to 8 p.m. daily on market dates"
+      },
+      {
+        "label": "Market admission",
+        "value": "Free"
+      },
+      {
+        "label": "Skating price",
+        "value": "Not posted on the 2026 pages we read"
+      },
+      {
+        "label": "Parking",
+        "value": "Free in Rangers Lot B except stadium event days"
+      },
+      {
+        "label": "Address",
+        "value": "1650 E Randol Mill Rd, Arlington, TX 76011, North Plaza at Globe Life Field"
+      }
+    ],
+    "intro": "Ice Rink @ North Plaza is the seasonal rink Google lists at 1650 E Randol Mill Rd in Arlington. The City of Arlington, Globe Life Field, and the Texas Christkindl Market place the 2026 market on that same North Plaza. The market pages describe ice skating as part of the market. They do not print a 2026 skating ticket price or a separate rink clock.",
+    "prices": {
+      "intro": "The City of Arlington release of October 27, 2026, the Globe Life Field event page, and the market site say admission to the Texas Christkindl Market is free. None of those pages, read December 21, 2026, print a 2026 ice-skating ticket or skate-rental price. A November 22, 2019 Star-Telegram story listed $16 including skate rental for that year's rink. That figure is 2019. It is not used here as a 2026 price.",
+      "rows": [
+        {
+          "label": "Market admission, 2026",
+          "value": "Free"
+        },
+        {
+          "label": "Ice skating ticket, 2026",
+          "value": "Not posted on the pages read December 21, 2026"
+        },
+        {
+          "label": "Skate rental, 2026",
+          "value": "Not posted on the pages read December 21, 2026"
+        }
+      ],
+      "notes": [
+        "Free market admission is not the same statement as free skating. Ask the market whether a skating ticket is required.",
+        "The 2019 Star-Telegram price is labeled with that article and is not a current rate.",
+        "Google's listing says credit cards and debit cards are accepted. The market's own pages also tell visitors some vendors may prefer cash."
+      ],
+      "sources": [
+        {
+          "label": "City of Arlington, Oct 27, 2026",
+          "url": "https://www.arlingtontx.gov/News-Articles/2026/October/Texas-Christkindl-Market-Returns-Nov.-20-22-Nov.-27-Dec.-23-2026"
+        },
+        {
+          "label": "Globe Life Field event page",
+          "url": "https://globelifefield.com/event/texas-christkindl-market-20261223/"
+        },
+        {
+          "label": "Texas Christkindl Market",
+          "url": "https://txchristkindlmarket.com/"
+        },
+        {
+          "label": "Star-Telegram, Nov 22, 2019",
+          "url": "https://www.star-telegram.com/news/local/arlington/article237266334.html"
+        }
+      ]
+    },
+    "hours": {
+      "intro": "The 2026 market dates and market hours come from the City of Arlington, Globe Life Field, and the market homepage, all read December 21, 2026. Those pages say the market is open daily 11 a.m. to 8 p.m. on November 20-22 and November 27-December 23. They do not print a separate 2026 ice-skating clock. Google's weekly hours match a 2019 news report and are not treated as the 2026 rink schedule.",
+      "noStructuredHours": true,
+      "summary": "2026 market dates: 11 a.m. to 8 p.m. A separate 2026 rink clock was not printed. Market ends Dec 23",
+      "rows": [
+        {
+          "days": [
+            "monday",
+            "tuesday",
+            "wednesday",
+            "thursday",
+            "friday",
+            "saturday",
+            "sunday"
+          ],
+          "value": "Market dates: 11 a.m. to 8 p.m. Rink clock not printed for 2026"
+        }
+      ],
+      "googleNote": "Google's October 8, 2026 import lists Monday to Friday 4-9PM, Saturday 11AM-10PM, and Sunday 12-7PM. The Star-Telegram on November 22, 2019 printed the same pattern for that year's rink. This page does not copy those hours into the 2026 schedule.",
+      "holiday": [
+        "The 2026 market is closed November 23-26, between the opening weekend and the November 27 restart.",
+        "The market ends December 23, 2026. Christmas Eve, Christmas Day, and New Year's Eve are after that end date.",
+        "One market page says November 20-23. The city release, Globe Life Field, and the market homepage say November 20-22. This page uses the city, stadium, and homepage dates."
+      ],
+      "sources": [
+        {
+          "label": "City of Arlington, Oct 27, 2026",
+          "url": "https://www.arlingtontx.gov/News-Articles/2026/October/Texas-Christkindl-Market-Returns-Nov.-20-22-Nov.-27-Dec.-23-2026"
+        },
+        {
+          "label": "Globe Life Field event page",
+          "url": "https://globelifefield.com/event/texas-christkindl-market-20261223/"
+        },
+        {
+          "label": "Texas Christkindl Market homepage",
+          "url": "https://txchristkindlmarket.com/"
+        },
+        {
+          "label": "Star-Telegram, Nov 22, 2019",
+          "url": "https://www.star-telegram.com/news/local/arlington/article237266334.html"
+        }
+      ]
+    },
+    "sections": [
+      {
+        "id": "what-it-is",
+        "heading": "What this listing is",
+        "paragraphs": [
+          "Google's October 8, 2026 import names the place Ice Rink @ North Plaza, category ice skating rink, at 1650 E Randol Mill Rd, Arlington, TX 76011. The listing has no website. It has 2 Google reviews and a 2.5 rating, which is too few to lean on.",
+          "The City of Arlington's October 27, 2026 release says the 16th annual Texas Christkindl Market returns to the North Plaza of Globe Life Field. Globe Life Field's event page uses the same plaza, the same dates, and free admission. The market homepage prints 1650 E Randol Mill Road and the 2026 dates.",
+          "A market page titled Arlington German Christmas Market mentions ice skating on the market's rink. That page also prints November 20-23, which disagrees with the city, stadium, and homepage dates. The city dates are the ones used above.",
+          "ICE at The Parks, 3815 S Cooper St, is the year-round Arlington rink in this directory, about 5.5 miles straight-line from this pin. It is a different listing."
+        ],
+        "sources": [
+          {
+            "label": "City of Arlington, Oct 27, 2026",
+            "url": "https://www.arlingtontx.gov/News-Articles/2026/October/Texas-Christkindl-Market-Returns-Nov.-20-22-Nov.-27-Dec.-23-2026"
+          },
+          {
+            "label": "Globe Life Field event page",
+            "url": "https://globelifefield.com/event/texas-christkindl-market-20261223/"
+          },
+          {
+            "label": "Texas Christkindl Market homepage",
+            "url": "https://txchristkindlmarket.com/"
+          },
+          {
+            "label": "Market page mentioning the rink",
+            "url": "https://txchristkindlmarket.com/arlington-german-christmas-market/"
+          },
+          {
+            "label": "ICE at The Parks",
+            "url": "https://www.iceskatingnearyou.com/texas/arlington/ice-at-the-parks/"
+          }
+        ]
+      }
+    ],
+    "parking": {
+      "parking": [
+        "The City of Arlington release and the market news post, both read December 21, 2026, say free parking is available in the Texas Rangers' Lot B next to the market on days when events are not taking place at Globe Life Field or AT&T Stadium.",
+        "The market homepage says free parking will be available in Lot B unless otherwise noted.",
+        "Neither page prints a Lot B street address or a game-day parking price. Check the Rangers or stadium parking page on a day with an event."
+      ],
+      "transit": [
+        "Globe Life Field's transit guide, checked December 21, 2026, says Arlington does not have DART rail service and there is no train to AT&T Stadium or Globe Life Field.",
+        "The same guide says Arlington On-Demand, booked in the Via app, costs $3 per ride and operates Monday through Friday 6:00 a.m. to 9:00 p.m. and Saturday 9:00 a.m. to 9:00 p.m. There is no Sunday service.",
+        "The guide says a rideshare or rental car is otherwise needed for the Entertainment District, and that a rideshare from downtown Dallas costs $20 to $35 and takes about 25 minutes. Those figures are the stadium guide's, not a quote for a market trip."
+      ],
+      "access": [
+        "Google's October 8, 2026 import lists a wheelchair accessible entrance and a wheelchair accessible parking lot.",
+        "The market pages read December 21, 2026 do not describe rink-edge access, skate-rental access, or restrooms."
+      ],
+      "sources": [
+        {
+          "label": "City of Arlington, Oct 27, 2026",
+          "url": "https://www.arlingtontx.gov/News-Articles/2026/October/Texas-Christkindl-Market-Returns-Nov.-20-22-Nov.-27-Dec.-23-2026"
+        },
+        {
+          "label": "Texas Christkindl Market news",
+          "url": "https://txchristkindlmarket.com/news/"
+        },
+        {
+          "label": "Texas Christkindl Market homepage",
+          "url": "https://txchristkindlmarket.com/"
+        },
+        {
+          "label": "Globe Life Field transit guide",
+          "url": "https://globelifefield.com/public-transit-dallas-fort-worth-guide/"
+        }
+      ]
+    },
+    "programs": [
+      {
+        "title": "Lessons, hockey, and parties",
+        "text": "The city, stadium, and market pages read December 21, 2026 do not list learn-to-skate classes, hockey, or birthday parties at this rink. The 2019 Star-Telegram story mentioned group discounts and private skate requests at txchristkindlmarket@icerinkevents.com. That email is from 2019. Ask the market whether those options exist in 2026."
+      },
+      {
+        "title": "Market activities beside the ice",
+        "text": "The October 27, 2026 city release names a tree lighting at 6:30 p.m. on Friday, November 27, photos with St. Nikolaus on select dates, Fur Family Fridays, a red mailbox for children's letters, and Krampus on December 5. Those are market events, not skating sessions. The November 17, 2026 city holiday roundup repeats the market dates and free admission."
+      }
+    ],
+    "amenities": [
+      "Google lists a wheelchair accessible entrance and a wheelchair accessible parking lot.",
+      "Google lists credit cards and debit cards.",
+      "The market pages describe German food, Gluhwein, vendor booths, and live performances. They do not list lockers, helmet rules, or whether outside skates are allowed.",
+      "The 2019 Star-Telegram story described a 5,000 square-foot outdoor rink. That size is from 2019 and was not restated on the 2026 pages we read."
+    ],
+    "food": {
+      "intro": "Straight-line distances are from the rink pin at 32.74919, -97.08489 to OpenStreetMap points, searched December 21, 2026. Texas Live sits on the same street address as the rink pin. Hours below are only the hours a venue page printed.",
+      "items": [
+        {
+          "name": "Lockhart Smokehouse",
+          "address": "1650 E Randol Mill Rd, Texas Live!",
+          "distance": "Same complex as the rink pin",
+          "note": "Texas Live lists Lockhart Smokehouse for Texas barbecue. A December 21, 2026 fetch of the Eat and Drink page showed Thursday 11:00 a.m. to 8:00 p.m. for that venue. Other days were not copied from that snapshot.",
+          "url": "https://texas-live.com/eat-and-drink"
+        },
+        {
+          "name": "Pudge's Pizza",
+          "address": "1650 E Randol Mill Rd, Texas Live!",
+          "distance": "Same complex as the rink pin",
+          "note": "Texas Live lists Pudge's Pizza as Hall of Famer Pudge Rodriguez's pizza shop. Hours were not printed in the December 21 fetch.",
+          "url": "https://texas-live.com/eat-and-drink"
+        },
+        {
+          "name": "Troy's",
+          "address": "1650 E Randol Mill Rd, Texas Live!",
+          "distance": "Same complex as the rink pin",
+          "note": "Texas Live lists Troy's as Troy Aikman's tavern. The December 21 fetch showed that day's hours as 5:00 p.m. to 10:00 p.m. That is one day's line, not a weekly grid.",
+          "url": "https://texas-live.com/eat-and-drink"
+        },
+        {
+          "name": "The Original Roy Hutchins Barbeque",
+          "address": "1600 E Copeland Rd, Arlington, TX 76011",
+          "distance": "About 0.7 miles",
+          "note": "OpenStreetMap places 1600 East Copeland Road about 0.69 miles from the rink pin. Hours were not checked on the restaurant's own page.",
+          "url": "https://nominatim.openstreetmap.org/search?q=1600%20East%20Copeland%20Road%2C%20Arlington%2C%20Texas&format=json"
+        },
+        {
+          "name": "Pappadeaux Seafood Kitchen",
+          "address": "1304 E Copeland Rd, Arlington, TX 76011",
+          "distance": "About 0.7 miles",
+          "note": "OpenStreetMap places Pappadeaux at 1304 East Copeland Road about 0.74 miles from the rink pin. Hours were not checked on the restaurant's own page.",
+          "url": "https://nominatim.openstreetmap.org/search?q=Pappadeaux%201304%20E%20Copeland%20Rd%20Arlington%20TX&format=json"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Texas Live Eat and Drink",
+          "url": "https://texas-live.com/eat-and-drink"
+        },
+        {
+          "label": "Globe Life Field Texas Live guide",
+          "url": "https://globelifefield.com/texas-live-restaurants-bars-entertainment-guide/"
+        },
+        {
+          "label": "OpenStreetMap, Copeland Road",
+          "url": "https://nominatim.openstreetmap.org/search?q=1600%20East%20Copeland%20Road%2C%20Arlington%2C%20Texas&format=json"
+        }
+      ]
+    },
+    "todo": {
+      "intro": "Straight-line distances from the same rink pin to OpenStreetMap points, searched December 21, 2026. These are not walking times.",
+      "items": [
+        {
+          "name": "Globe Life Field",
+          "address": "734 Stadium Drive, Arlington, TX 76011",
+          "distance": "About 0.1 miles",
+          "note": "The market sits on the North Plaza at Globe Life Field. OpenStreetMap places the stadium about 0.12 miles from the rink pin.",
+          "url": "https://globelifefield.com/event/texas-christkindl-market-20261223/"
+        },
+        {
+          "name": "Texas Live!",
+          "address": "1650 E. Randol Mill Road, Arlington, TX 76011",
+          "distance": "Same complex as the rink pin",
+          "note": "Texas Live lists its address as 1650 E. Randol Mill Road and phone (817) 852-6688. The city holiday roundup lists Miracle at Live! at Texas Live! from November 21 through December 24, 2026.",
+          "url": "https://texas-live.com/eat-and-drink"
+        },
+        {
+          "name": "AT&T Stadium",
+          "address": "1 AT&T Way, Arlington, TX 76011",
+          "distance": "About 0.5 miles",
+          "note": "OpenStreetMap places AT&T Stadium about 0.47 miles from the rink pin. The city parking note names AT&T Stadium event days as days Lot B may not be free.",
+          "url": "https://nominatim.openstreetmap.org/search?q=AT%26T%20Stadium%20Arlington%20TX&format=json"
+        },
+        {
+          "name": "Six Flags Over Texas",
+          "address": "2201 Road to Six Flags, Arlington, TX",
+          "distance": "About 0.9 miles",
+          "note": "OpenStreetMap places Six Flags Over Texas about 0.89 miles from the rink pin. The city's November 17, 2026 holiday roundup lists Holiday in the Park on select dates from November 22 through December 30, 2026.",
+          "url": "https://www.arlingtontx.gov/News-Articles/2026/November/Find-Your-Holiday-Cheer-at-These-Christmas-2026-Events-in-Arlington"
+        },
+        {
+          "name": "ICE at The Parks",
+          "address": "3815 S Cooper St, Arlington, TX 76015",
+          "distance": "About 5.5 miles",
+          "note": "This is the year-round Arlington rink in the directory. OpenStreetMap places Ice at The Parks about 5.47 miles from the North Plaza pin. Google's import lists (817) 419-0095.",
+          "url": "https://www.iceskatingnearyou.com/texas/arlington/ice-at-the-parks/"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Globe Life Field event page",
+          "url": "https://globelifefield.com/event/texas-christkindl-market-20261223/"
+        },
+        {
+          "label": "Texas Live Eat and Drink",
+          "url": "https://texas-live.com/eat-and-drink"
+        },
+        {
+          "label": "City of Arlington holiday events, Nov 17, 2026",
+          "url": "https://www.arlingtontx.gov/News-Articles/2026/November/Find-Your-Holiday-Cheer-at-These-Christmas-2026-Events-in-Arlington"
+        },
+        {
+          "label": "OpenStreetMap search",
+          "url": "https://nominatim.openstreetmap.org/search?q=AT%26T%20Stadium%20Arlington%20TX&format=json"
+        }
+      ]
+    },
+    "tips": [
+      "The market ends December 23, 2026. Do not plan a Christmas Day skate here.",
+      "Lot B is free only when Globe Life Field and AT&T Stadium do not have events. Check both calendars.",
+      "Arlington On-Demand does not run on Sunday. December 20 and December 27, 2026 are Sundays.",
+      "The Google phone uses a 435 area code. The market pages we read print an email, not that number."
+    ],
+    "confirm": [
+      "The 2026 ice-skating ticket price and skate-rental price.",
+      "Whether skating hours match the market's 11 a.m. to 8 p.m. day, or keep a different clock.",
+      "Whether the Google phone (435) 216-2375 still reaches the rink operator.",
+      "Helmet rules, outside-skate rules, lockers, and skate sizes.",
+      "Lesson, party, or group-skate options for 2026.",
+      "Game-day parking prices when Lot B is not free.",
+      "Whether the rink stays up on December 23 after the market closes at 8 p.m."
+    ],
+    "contact": {
+      "email": "info@txchristkindlmarket.com"
+    },
+    "sources": [
+      {
+        "label": "City of Arlington, Oct 27, 2026",
+        "url": "https://www.arlingtontx.gov/News-Articles/2026/October/Texas-Christkindl-Market-Returns-Nov.-20-22-Nov.-27-Dec.-23-2026"
+      },
+      {
+        "label": "Texas Christkindl Market",
+        "url": "https://txchristkindlmarket.com/"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is Ice Rink @ North Plaza a real rink?",
+        "a": "Google lists it as an ice skating rink at 1650 E Randol Mill Rd. The City of Arlington, Globe Life Field, and the Texas Christkindl Market place the 2026 holiday market on that North Plaza, and a market page mentions ice skating there. It is a seasonal market rink, not a year-round arena."
+      },
+      {
+        "q": "When is the North Plaza rink open in 2026?",
+        "a": "The city, stadium, and market homepage, checked December 21, 2026, list market dates of November 20-22 and November 27-December 23, daily 11 a.m. to 8 p.m. Those pages do not print a separate 2026 skating clock. The market ends before Christmas Day."
+      },
+      {
+        "q": "How much does skating cost at North Plaza?",
+        "a": "Market admission is free. A 2026 skating price was not on the city, stadium, or market pages read December 21, 2026. A 2019 news story listed $16 including rental. That is not a 2026 price. Ask the market."
+      },
+      {
+        "q": "Where do I park?",
+        "a": "The city and the market say free parking is in Texas Rangers Lot B next to the market, except on days with events at Globe Life Field or AT&T Stadium. A game-day price was not printed on those pages."
+      },
+      {
+        "q": "Is there a train to the rink?",
+        "a": "Globe Life Field's transit guide says there is no train to Globe Life Field or AT&T Stadium. Arlington On-Demand is $3 and does not run on Sunday. Otherwise the guide points to rideshare or a car."
+      },
+      {
+        "q": "What year-round rink is nearby?",
+        "a": "ICE at The Parks, 3815 S Cooper St, is the year-round Arlington listing in this directory, about 5.5 miles straight-line from the North Plaza pin."
+      }
+    ]
   }
 }
