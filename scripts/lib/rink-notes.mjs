@@ -602,6 +602,81 @@ const NOTES = {
       { href: '/ohio/cuyahoga-falls/', label: 'Ice skating in Cuyahoga Falls' },
     ],
   },
+
+  // Manhattan Ice Rink, Manhattan, KS. City page checked 2026-12-22:
+  // https://www.manhattanks.gov/3638/Ice-Rink
+  // The old mhkprd.com URL returned 404. Google's Friday window is wider
+  // than the city public-skate grid. Stored prices.json still had $3.50
+  // from an undated copy; the city page now lists $4.
+  'ChIJa0ZWe7DTvYcRRrvcxnkS1Qc': {
+    website: 'https://www.manhattanks.gov/3638/Ice-Rink',
+    title: 'Manhattan Ice Skating: $4, City Park Hours',
+    description: 'Manhattan Ice Rink in Kansas: $4 skate and $4 rental. City hours Wednesday-Friday 4-7, Saturday-Sunday 1-7. Closed Christmas Eve and Christmas Day. Confirm.',
+    lede: 'Outdoor ice skating at Wefald Pavilion in City Park, Manhattan, Kansas. The city page prints public skate hours that differ from Google on Friday.',
+    hours: {
+      monday: 'Closed',
+      tuesday: 'Closed',
+      wednesday: '4-7PM',
+      thursday: '4-7PM',
+      friday: '4-7PM',
+      saturday: '1-7PM',
+      sunday: '1-7PM',
+    },
+    hoursSource: 'operator',
+    suppressOpeningHours: true,
+    hoursCaution: 'These are the City of Manhattan public skate hours checked December 22, 2026. During USD 383 holiday breaks the rink is open 1 p.m. to 7 p.m. Thanksgiving Day, Christmas Eve, and Christmas Day are closed. New Year\'s Eve and New Year\'s Day are 1 p.m. to 5 p.m. Google\'s October 8, 2026 import lists Friday 1-7PM, which is not the city Friday grid.',
+    whereFaq: 'The City of Manhattan lists the rink at the Wefald Pavilion in City Park, 314 Central Park Road, downtown Manhattan. Google lists 314 Central Park Rd, Manhattan, KS 66502. The city parks office phone on the rink page header is (785) 587-2757. Questions about the rink: 785-587-2747 or mhkprd@cityofmhk.com.',
+    hoursFaq: 'The city rink page, checked December 22, 2026, lists Monday and Tuesday closed, Wednesday to Friday 4 p.m. to 7 p.m., and Saturday and Sunday 1 p.m. to 7 p.m. USD 383 holiday breaks are 1 p.m. to 7 p.m. Christmas Eve and Christmas Day are closed. New Year\'s Eve and New Year\'s Day are 1 p.m. to 5 p.m. The season on that page is October 30 through February 6.',
+    phoneFaq: 'Google lists (785) 587-2754, which the city page uses for rink reservations. The rink page header lists (785) 587-2757. Questions about the rink are 785-587-2747. Use the city page if those numbers disagree.',
+    extraLinks: [
+      { href: '/kansas/', label: 'Ice skating rinks in Kansas' },
+      { href: '/kansas/manhattan/', label: 'Ice skating in Manhattan' },
+      { href: '/blog/winter-break-ice-skating-2026/', label: 'Winter break ice skating hours for 2026' },
+      { href: '/blog/christmas-ice-skating-near-me-2026/', label: 'Christmas ice skating near me' },
+    ],
+    extraFaqs: [
+      {
+        q: 'How much does Manhattan Ice Rink cost?',
+        a: 'The City of Manhattan rink page, checked December 22, 2026, lists $4 for an adult or child, $4 skate rental, a $30 punch pass for 10 punches, an $85 season pass per person, and $2 hot chocolate. An older stored copy of a previous parks URL listed $3.50. This page uses the city figures from December 22.',
+      },
+      {
+        q: 'Is Manhattan Ice Rink open on Christmas Day?',
+        a: 'No. The city page, checked December 22, 2026, says Christmas Eve and Christmas Day are closed. Thanksgiving Day is also closed. New Year\'s Eve and New Year\'s Day are 1 p.m. to 5 p.m.',
+      },
+    ],
+    extraHtml: `<section class="rink-season" aria-labelledby="manhattan-season">
+      <h2 id="manhattan-season">Manhattan ice skating this season</h2>
+      <p>People searching for Manhattan ice rink reviews, or for ice skating in Manhattan, Kansas, mean this listing: the City Park rink at Wefald Pavilion.</p>
+      <p>On December 22, 2026, the <a href="https://www.manhattanks.gov/3638/Ice-Rink" target="_blank" rel="nofollow noopener noreferrer">City of Manhattan ice rink page</a> listed the 2026/2027 season as opening October 30 and last day February 6. Admission is $4 for an adult or child. Skate rental is $4. A 10-punch pass is $30. A season pass is $85 per person. Hot chocolate is $2.</p>
+      <h3>Public skate hours from the city</h3>
+      <p>Monday and Tuesday closed. Wednesday to Friday 4:00 p.m. to 7:00 p.m. Saturday and Sunday 1:00 p.m. to 7:00 p.m. During USD 383 holiday breaks: 1:00 p.m. to 7:00 p.m. Thanksgiving Day closed. Christmas Eve and Christmas Day closed. New Year's Eve and New Year's Day 1:00 p.m. to 5:00 p.m.</p>
+      <p>Google's October 8, 2026 import lists Friday 1-7PM. The city Friday hours are 4-7PM. The hours table on this page uses the city grid. Structured opening hours are omitted so the Google Friday window is not repeated in JSON-LD.</p>
+      <p>Skate sizes on the city page: children's 6 to 13 (hockey and figure), men's 1 to 13 (hockey), women's 4 to 12 (figure). Lessons are listed for ages 4 and over, including adults. The page does not print a lesson price. Private rink rental is $275 for 1 to 75 people, $425 for 76 to 150, and $500 for 151 or more, per 1.5 hour block, with skate rentals included.</p>
+      <p>The previous parks URL, mhkprd.com/194/Ice-Rink, returned a 404 on December 22, 2026. This page uses the city URL instead.</p>
+      <p>More rinks: <a href="/kansas/">ice skating in Kansas</a>. Holiday-break hours quoted from other rinks are on <a href="/blog/winter-break-ice-skating-2026/">winter break ice skating hours for 2026</a>.</p>
+    </section>`,
+  },
+
+  // Arrabelle Ice Rink (Alderhof Ice Rink at Vail Square), Vail, CO.
+  // Full detail is in data/enrichment.json. Operator and tourism pages
+  // checked 2026-12-22. Exact daily clock hours and 2026-27 prices are
+  // not published, so structured hours are omitted.
+  'ChIJbz0bw2BwaocRnj4ZNHpTnIM': {
+    website: 'https://www.vail.com/travel-guide/ice-skating-in-vail.aspx',
+    title: 'Arrabelle Ice Skating in Vail: Confirm Hours',
+    description: 'Arrabelle Ice Rink at Vail Square, also called Alderhof, is at 675 Lionshead Pl. 2026-27 prices and daily hours are not posted online. Confirm with the rink.',
+    lede: 'Seasonal outdoor ice skating at Vail Square in Lionshead, listed as Arrabelle Ice Rink and also known as Alderhof Ice Rink. Daily clock hours and 2026-27 prices were not posted on December 22, 2026.',
+    suppressOpeningHours: true,
+    hoursCaution: 'Google\'s October 8, 2026 import lists Sunday to Friday 12-9PM and Saturday 12-8PM. Vail Resorts and Discover Vail, checked December 22, 2026, do not print exact daily clock times or Christmas and New Year\'s holiday-day hours. Confirm with The Arrabelle or the rink booth before you go.',
+    whereFaq: 'Google lists Arrabelle Ice Rink at 675 Lionshead Pl, Vail, CO 81657. Discover Vail and Vail.com place Alderhof Ice Rink at Vail Square in Lionshead Village, 675 Lionshead Place, steps from the Eagle Bahn Gondola.',
+    hoursFaq: 'Vail.com and Discover Vail, checked December 22, 2026, describe a seasonal outdoor rink that typically opens around Thanksgiving and runs through the end of ski season, open daily in the afternoons and evenings, weather permitting. They do not print exact daily opening or closing clock times. Google\'s weekly string is not used here as the 2026-27 public skate schedule.',
+    phoneFaq: 'Google\'s October import has no phone on this listing. Discover Vail lists the Lionshead Welcome Center at 970-477-3523. Call that desk or ask at the rink booth for today\'s hours and prices.',
+    extraLinks: [
+      { href: '/colorado/', label: 'Ice skating rinks in Colorado' },
+      { href: '/colorado/vail/', label: 'Ice skating in Vail' },
+      { href: '/blog/ice-skating-near-denver-this-winter/', label: 'Ice skating near Denver this winter' },
+    ],
+  },
 };
 
 export function noteFor(listing) {
