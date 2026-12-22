@@ -44,6 +44,7 @@ import { applyRinkNotes, noteFor } from './lib/rink-notes.mjs';
 import { directoryStudyPages, PUBLIC_SKATE_PATH, STUDY_PATH } from './lib/directory-study.mjs';
 import { admissionStudyPage, ADMISSION_PATH } from './lib/admission-study.mjs';
 import { ratingStudyPage, RATING_STUDY_PATH as RATING_PATH } from './lib/rating-study.mjs';
+import { rentalStudyPage, RENTAL_PATH } from './lib/rental-study.mjs';
 import { enrichmentFor, renderEnrichment } from './lib/rink-enrichment.mjs';
 import { directionsTargets, telHref } from './lib/directions.mjs';
 import { applyBadges, applySocials, SOCIAL_LABELS, BADGE_RULES, fiveStarShare } from './lib/badges.mjs';
@@ -1692,6 +1693,8 @@ function homeHubLinks() {
   metroLinks.push({ href: STUDY_PATH, label: 'US ice rinks by state, 2026 count' });
   metroLinks.push({ href: ADMISSION_PATH, label: 'Cheapest public ice skating by state' });
   metroLinks.push({ href: RATING_STUDY_PATH, label: 'Highest-rated ice rinks by state' });
+  metroLinks.push({ href: RENTAL_STUDY_PATH, label: 'Skate rental prices by state' });
+  metroLinks.push({ href: WINTER_BREAK_PATH, label: 'Winter break ice skating hours for 2026' });
   if (!stateLinks.length && !metroLinks.length) return '';
   return `<section class="section section-tint directory-hubs" aria-labelledby="directory-hubs-heading">
   <div class="wrap">
@@ -1747,13 +1750,15 @@ const SOCAL_GUIDE_PATH = '/blog/holiday-ice-skating-southern-california-2026/';
 const DC_XMAS_PATH = '/blog/christmas-ice-skating-washington-dc-2026/';
 const NYE_GUIDE_PATH = '/blog/new-years-eve-ice-skating-2026/';
 const CHRISTMAS_DAY_PATH = '/blog/christmas-ice-skating-near-me-2026/';
+const WINTER_BREAK_PATH = '/blog/winter-break-ice-skating-2026/';
 const RATING_STUDY_PATH = RATING_PATH;
+const RENTAL_STUDY_PATH = RENTAL_PATH;
 
 function holidayGuideBlurb(stateName) {
   const href = HOLIDAY_GUIDE_PATH;
   const text = {
-    California: `December skaters in California can start with <a href="${href}">holiday ice skating near me this December</a>. It quotes the Fields of Ice operator page and cited dates for new outdoor rinks in Selma, Thousand Oaks, and West Hollywood. Christmas week hours for Pershing Square and L.A. LIVE are on <a href="${SOCAL_GUIDE_PATH}">holiday ice skating in Southern California</a>, checked December 12, 2026. The Long Beach rink is still unconfirmed there.`,
-    'New York': `For the Albany holiday season, see <a href="${href}">holiday ice skating near me this December</a>. It quotes the Empire State Plaza season page. December 31 hours for Empire State Plaza and Great Neck, re-read December 15, 2026, are on <a href="${NYE_GUIDE_PATH}">New Year's Eve ice skating hours</a>.`,
+    California: `December skaters in California can start with <a href="${href}">holiday ice skating near me this December</a>. It quotes the Fields of Ice operator page and cited dates for new outdoor rinks in Selma, Thousand Oaks, and West Hollywood. Christmas week hours for Pershing Square and L.A. LIVE are on <a href="${SOCAL_GUIDE_PATH}">holiday ice skating in Southern California</a>, checked December 12, 2026. The Long Beach rink is still unconfirmed there. Holiday-break hours for Pershing Square, re-read December 22, 2026, are on <a href="${WINTER_BREAK_PATH}">winter break ice skating hours</a>.`,
+    'New York': `For the Albany holiday season, see <a href="${href}">holiday ice skating near me this December</a>. It quotes the Empire State Plaza season page. December 31 hours for Empire State Plaza and Great Neck, re-read December 15, 2026, are on <a href="${NYE_GUIDE_PATH}">New Year's Eve ice skating hours</a>. Great Neck's holiday-break sessions from December 23 through January 3, re-read December 22, 2026, are on <a href="${WINTER_BREAK_PATH}">winter break ice skating hours</a>.`,
     Virginia: `Martinsville's temporary outdoor rink is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the city's Uptown Nights on Ice page for dates, hours, and ticket prices. Reston and Cameron Run are on <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>, checked December 13, 2026. Cameron Run's 2026 page does not mention ice.`,
     'District of Columbia': `The Wharf's operator page, checked December 13, 2026, says the rink opens December 16, 2026 and does not print weekly hours or a price. See <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>.`,
     Maryland: `Herbert Wells Ice Rink in College Park publishes public skate hours separate from office hours, including Christmas Day and New Year's Day closures. The county page was checked December 13, 2026. See <a href="/maryland/college-park/herbert-wells-ice-rink/">Herbert Wells</a> and <a href="${DC_XMAS_PATH}">Christmas ice skating near Washington, DC</a>. Inner Harbor's December 31 hours, checked December 15, 2026, are on <a href="${NYE_GUIDE_PATH}">New Year's Eve ice skating hours</a>.`,
@@ -1761,6 +1766,9 @@ function holidayGuideBlurb(stateName) {
     Connecticut: `Winterfest Hartford's December 31 session is on <a href="${NYE_GUIDE_PATH}">New Year's Eve ice skating hours</a>, quoted from the operator page checked December 15, 2026.`,
     Pennsylvania: `The Brandywine Museum rink in Chadds Ford is not in the October import. <a href="${href}">Holiday ice skating near me this December</a> quotes the museum's November 16, 2026 announcement, which sets opening day as December 18, 2026. <a href="/pennsylvania/reading/body-zone-sports-and-wellness-complex/">Body Zone in Reading</a> publishes public skating times that are not the fitness hours. That page was checked December 14, 2026.`,
     Iowa: `December outdoor skating in Ames, Des Moines, and Johnston is on <a href="${IOWA_GUIDE_PATH}">outdoor ice skating in central Iowa</a>. It quotes city pages checked December 10, 2026, plus KCCI's December 2, 2026 list of free Iowa Wild community rinks.`,
+    Kansas: `Manhattan Ice Rink's city page, checked December 22, 2026, lists USD 383 holiday-break hours of 1 p.m. to 7 p.m. See <a href="/kansas/manhattan/manhattan-ice-rink/">Manhattan Ice Rink</a> and <a href="${WINTER_BREAK_PATH}">winter break ice skating hours</a>.`,
+    Illinois: `Millennium Park lists December 18, 2026 through January 10, 2027 as winter break, with the rink open daily 11 a.m. to 10:30 p.m. See <a href="${WINTER_BREAK_PATH}">winter break ice skating hours</a>, checked December 22, 2026.`,
+    Colorado: `The Rink at Belmar lists winter-break hours from December 21, 2026 through January 3, 2027. See <a href="${WINTER_BREAK_PATH}">winter break ice skating hours</a>. Arrabelle Ice Rink in Vail is on <a href="/colorado/vail/arrabelle-ice-rink/">its rink page</a>. Daily clock hours for that rink were not posted on December 22, 2026.`,
     'New Jersey': `December outdoor hours for Cooper River, Roosevelt Park in Edison, and Littell's Pond are on <a href="${NJ_GUIDE_PATH}">outdoor ice skating in New Jersey</a>. It quotes county and township pages checked December 11, 2026.`,
   }[stateName];
   return text ? `<p>${text}</p>` : '';
@@ -2727,6 +2735,42 @@ function lessonCityParagraph(stateName, items) {
 }
 
 /**
+ * S13: "indoor ice skating" was 259 impressions at position 9.5 with 1 click
+ * in the 28 days to 2026-12-21, and "indoor ice skating near me" was 221 at
+ * 8.2. S7 already put "Indoor Ice Skating" in the title. State indoor
+ * descriptions still named no city. Name the cities with the most indoor
+ * tags, the same way S11 named lesson cities. The tag is still the Google
+ * wording, not a public-skate calendar.
+ */
+function indoorCityDescription(stateName, items) {
+  const rows = lessonCityRows(items);
+  const k = items.length;
+  const leads = [];
+  for (const n of [3, 2, 1]) {
+    if (rows.length < n) continue;
+    const where = joinNatural(rows.slice(0, n).map(([city]) => city));
+    leads.push(
+      `Indoor ice skating near you in ${stateName}: ${where}. ${k} listings tagged indoor from their own Google text.`,
+      `Find indoor ice skating near you in ${stateName}, including ${where}. ${k} rinks with hours, phones and addresses.`,
+    );
+  }
+  leads.push(`Indoor ice skating near you in ${stateName}. ${k} listings are tagged indoor from their own Google text.`);
+  return fitDescription(leads, ['Confirm public skate is on.', 'Not a session calendar.', 'Check before you go.', `Updated ${YEAR}.`]);
+}
+
+function indoorCityParagraph(stateName, items) {
+  const rows = lessonCityRows(items);
+  if (!rows.length) return '';
+  const shown = rows.slice(0, 3);
+  const where = joinNatural(shown.map(([city, n]) => `${city} (${n})`));
+  const tied = shown.every(([, n]) => n === shown[0][1]);
+  const lead = tied
+    ? `The first cities on this list, alphabetical where the counts tie, are ${where}.`
+    : `${shown[0][0]} has the most of these listings (${shown[0][1]}). Also named here: ${joinNatural(shown.slice(1).map(([city, n]) => `${city} (${n})`)) || 'no other city'}.`;
+  return `<p>In ${esc(stateName)}, ${items.length} ${plural(items.length, 'listing is', 'listings are')} tagged indoor. They are in ${rows.length} ${plural(rows.length, 'city', 'cities')}. ${esc(lead)} A rink can be open for hockey or lessons when public skating is not on the ice.</p>`;
+}
+
+/**
  * Dec 19, 2026: "ice skating classes near me" is 501 impressions at position
  * 9.0 with 0 clicks on the Michigan lessons page (Nov 19 to Dec 16), and 200
  * at 7.2 on Maryland. Michigan lists only 4 lesson-tagged rinks out of 116.
@@ -2832,6 +2876,8 @@ ${entryList(top, { peers: items })}
         : fitTitle(`${cat.name} Near Me in ${stateName} (${YEAR})`, `${cat.name} Near Me in ${stateName}`, `${cat.name} in ${stateName}`, `${cat.name} in ${code}`),
       description: cat.slug === 'ice-skating-lessons'
         ? lessonCityDescription(stateName, sItems)
+        : cat.slug === 'indoor-ice-rinks'
+        ? indoorCityDescription(stateName, sItems)
         : queryLabel
         ? fitDescription(
           [
@@ -2882,7 +2928,7 @@ ${cat.slug === 'outdoor-ice-rinks' && stateName === 'New Jersey' ? `<p>Cooper Ri
 ${cat.slug === 'seasonal-ice-rinks' && stateName === 'California' ? `<p>Christmas week hours for Pershing Square and L.A. LIVE are on <a href="${SOCAL_GUIDE_PATH}">holiday ice skating in Southern California</a>, quoted from operator pages checked December 12, 2026. The Long Beach listing is still unconfirmed there.</p>` : ''}
 ${cat.slug === 'seasonal-ice-rinks' ? `<p>Christmas Day hours quoted on December 21, 2026 are on <a href="${CHRISTMAS_DAY_PATH}">Christmas ice skating near me</a>. This state list is the seasonal tag, not a Christmas schedule.</p>` : ''}
 ${cat.slug === 'ice-skating-lessons' ? `${CLASSES_NOTE}${lessonCityParagraph(stateName, sItems)}` : ''}
-${cat.slug === 'indoor-ice-rinks' ? `<p>A rink on this list can be open for hockey or lessons when public skating is not on the ice. <a href="${PUBLIC_SKATE_PATH}">Public ice skating near me</a> keeps only listings whose own text says public skate or open skate. It does not print session hours.</p>` : ''}
+${cat.slug === 'indoor-ice-rinks' ? `${indoorCityParagraph(stateName, sItems)}<p>A rink on this list can be open for hockey or lessons when public skating is not on the ice. <a href="${PUBLIC_SKATE_PATH}">Public ice skating near me</a> keeps only listings whose own text says public skate or open skate. It does not print session hours.</p>` : ''}
 ${listSection(sItems, { peers: byState.get(stateName), stateName, headingTag: 'h2' })}
 ${cat.slug === 'ice-skating-lessons' ? lessonAskSection(stateName, sItems) : ''}
 <p class="crumb-links"><a href="${findPath(cat)}">${esc(cat.name)} in other states</a></p>
@@ -2990,6 +3036,22 @@ ${items.map((l) => `  <li><a href="${l.url}">${esc(l.name)}</a> <span>${esc(l.ci
   writePage(ratings.meta.path, render(ratings.meta, withBottomAd(ratings.body), { jsonld: ratings.jsonld.filter(Boolean) }));
   addToSitemap(ratings.meta.path, '0.7', '2026-12-21');
   pageIndex.push({ path: ratings.meta.path, title: ratings.meta.h1, group: 'Topics' });
+  const rentals = rentalStudyPage({
+    root: ROOT,
+    listings,
+    statePath,
+    esc,
+    num,
+    plural,
+    fitTitle,
+    fitDescription,
+    faqBlock,
+    faqJsonLd,
+    SITE_URL,
+  });
+  writePage(rentals.meta.path, render(rentals.meta, withBottomAd(rentals.body), { jsonld: rentals.jsonld.filter(Boolean) }));
+  addToSitemap(rentals.meta.path, '0.7', '2026-12-22');
+  pageIndex.push({ path: rentals.meta.path, title: rentals.meta.h1, group: 'Topics' });
 }
 
 /* --- static pages (src/pages/*.html) with tokens -------------------------- */

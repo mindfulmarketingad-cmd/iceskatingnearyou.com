@@ -345,13 +345,12 @@
   "note": "Public skate pricing on /public-skating is an image only; not readable."
  },
  "ChIJa0ZWe7DTvYcRRrvcxnkS1Qc": {
-  "admission": "$3.50 adult or child",
-  "rental": "$3.50",
-  "lessons": "$40/session (Dec, Jan); $20 Nov mini sessions",
-  "sourceUrl": "https://www.mhkprd.com/194/Ice-Rink",
-  "checked": "2026-12-12",
-  "quote": "$3.50 Adult or Child; $3.50 Skate Rental; November mini sessions $20/session; December sessions $40/session; January sessions $40/session",
-  "note": "Fetch returned a stored copy of unknown date; prices undated."
+  "admission": "$4 adult or child",
+  "rental": "$4",
+  "sourceUrl": "https://www.manhattanks.gov/3638/Ice-Rink",
+  "checked": "2026-12-22",
+  "quote": "$4: Adult or Child. $4: Skate Rental. $30: Punch Pass (10 punches). $85: Season Pass (per person). $2: Hot Chocolate.",
+  "note": "City of Manhattan rink page. The previous mhkprd.com URL returned 404 on December 22, 2026. Lesson prices were not printed on that page."
  },
  "ChIJgUgnNSDqwIcRQm6mSrKVDLc": {
   "admission": "$12, kids 3 and under free",
