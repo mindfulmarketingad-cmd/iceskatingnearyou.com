@@ -1069,5 +1069,20 @@
   "sourceUrl": "https://www.belviderepark.org/parks-facilities/riverside-ice-arena/",
   "checked": "2026-12-21",
   "quote": "Adults (18+): $6. Children (4-17): $4. 3 Years old and under: Free. Skate Rental: $6. Bobby Rental: $4 with ID."
+ },
+ "ChIJ36V-YABhCYgR7NYuuZt7FME": {
+  "rental": "$7 adults, $5 ages 12 and under",
+  "sourceUrl": "https://peru.il.us/community/parks-recreation-special-events/things-to-do/schweickert-arena-and-ice-rink-at-washington-park",
+  "checked": "2026-12-23",
+  "quote": "Skate Rental -Adults-$7.00 -12 & Under-$5.00",
+  "note": "City page does not print an admission price."
+ },
+ "ChIJa1X8qa5V-YcRXNG_r7xXWdE": {
+  "admission": "Free",
+  "rental": "Free skate use during staffed warming-house hours",
+  "sourceUrl": "https://rotarylights.org/",
+  "checked": "2026-12-23",
+  "quote": "Admission is free. Rotary Lights asks for voluntary cash or non-perishable food donations. Free skate use is provided during staffed warming-house hours.",
+  "note": "Facts from uploads/research-2026-12-23.md, sourced to rotarylights.org and dated local reports. Daily 2026-27 staffed hours are not published."
  }
 }

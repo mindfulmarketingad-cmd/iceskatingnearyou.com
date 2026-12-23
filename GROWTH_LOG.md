@@ -46,25 +46,24 @@ Confirmed from Vercel project `iceskatingnearyou.com` (`prj_wMadVo8IpzDktbi25xoO
 
 ## Baseline
 
-Source: Search Console export `gsc-2026-12-15.json` for `sc-domain:iceskatingnearyou.com`. Current window 2026-11-15 to 2026-12-12 versus prior window 2026-10-18 to 2026-11-14. Page table is the top 1,000 rows. Query table is the top 1,000. Page+query is the top 5,000. The 2026-12-14 baseline (750 clicks, 133,157 impressions, position 17.4) is retired. The top-page table under this heading is still that prior export. The December 15 striking-distance list is in the daily ship.
+Source: Search Console export `gsc-2026-12-23.json` for `sc-domain:iceskatingnearyou.com`. Current window 2026-11-24 to 2026-12-21 versus prior window 2026-10-27 to 2026-11-23. Page table is the top 500 rows. Query table is the top 500. This export has no page+query table. The 2026-12-15 baseline is retired. The page table still uses `/states/<state>/` URLs from before the move to `/<state>/`.
 
-- Clicks 759 vs 468. Impressions 132,727 vs 90,266. Average position 17.5 vs 12.6. CTR about 0.57% vs 0.52%.
-- Position is still worse than the prior window while impressions are higher. "Ice skating near me" is 14 clicks and 2,365 impressions at position 9.8. "Outdoor ice skating near me" is 2 clicks and 448 impressions at position 9.5. `/outdoor-ice-skating/` is still absent from the top 1,000 pages. Ice Palace Hawaii is 690 impressions, 0 clicks, position 15.3. Manhattan Ice Rink in Kansas is 580 impressions, 0 clicks, position 10.6.
-- Page+query has no Body Zone row in the top 5,000. The query table still has "body zone ice skating" (105 impressions, 0 clicks, position 14.3), "bodyzone ice skating" (92, 0 clicks, position 13.2), and "body zone public skating" (88, 0 clicks, position 12.1). "Public ice skating near me" is 120 impressions at position 12.7, "open skate near me" is 61 at 9.9, and "open ice skating near me" is 41 at 8.4. Their page+query landings are scattered one- and two-impression rows, not one URL. Lane Ice Center's only page+query row is "lane ice center" (67 impressions, 2 clicks, position 6.2). The page itself is 292 impressions at position 12.2.
+- Clicks 871 vs 662 (+31.6%). Impressions 140,585 vs 130,179 (+8.0%). Average position 16.5 vs 13.7. CTR about 0.62% vs 0.51%.
+- "Ice skating near me" is 30 clicks and 3,214 impressions at position 9.5. "Outdoor ice skating near me" is 3 clicks and 511 impressions at position 8.7. "Ice skating near me open now" is 1 click and 87 impressions at position 8.2. "Steinberg skating rink reviews" is 1 click and 333 impressions at position 9.3.
 
 ### Top pages in the current window
 
 | Impr. | Clicks | CTR | Pos. | URL |
 | ---: | ---: | ---: | ---: | --- |
-| 1,663 | 9 | 0.54% | 9.2 | `/california/turlock/fields-of-ice-outdoor-seasonal-ice-skating-rink/` |
-| 1,583 | 2 | 0.13% | 9.2 | `/colorado/lakewood/the-rink-at-belmar/` |
-| 1,479 | 6 | 0.41% | 11.2 | `/states/north-carolina/` |
-| 1,204 | 1 | 0.08% | 7.2 | `/blog/ice-skating-with-kids/` |
-| 1,036 | 3 | 0.29% | 10.6 | `/kansas/leawood/the-ice-at-park-place/` |
-| 970 | 34 | 3.51% | 7.8 | `/new-york/tuxedo-park/the-village-at-tuxedo-reserve/` |
-| 923 | 3 | 0.33% | 10.7 | `/california/city-of-atwater/the-rink-at-castle/` |
-| 856 | 5 | 0.58% | 20.4 | `/states/virginia/` |
-| 762 | 2 | 0.26% | 17.4 | `/pennsylvania/reading/body-zone-sports-and-wellness-complex/` |
+| 2,683 | 13 | 0.48% | 10.1 | `/states/north-carolina/` |
+| 1,321 | 8 | 0.61% | 9.3 | `/california/turlock/fields-of-ice-outdoor-seasonal-ice-skating-rink/` |
+| 1,301 | 9 | 0.69% | 15.6 | `/states/missouri/` |
+| 1,268 | 1 | 0.08% | 7.6 | `/blog/ice-skating-with-kids/` |
+| 1,003 | 2 | 0.20% | 11.0 | `/california/city-of-atwater/the-rink-at-castle/` |
+| 984 | 1 | 0.10% | 23.5 | `/blog/how-much-does-ice-skating-cost/` |
+| 982 | 6 | 0.61% | 18.2 | `/states/virginia/` |
+| 931 | 2 | 0.21% | 10.7 | `/kansas/leawood/the-ice-at-park-place/` |
+| 829 | 3 | 0.36% | 12.2 | `/states/arkansas/` |
 
 Belmar was rewritten on the morning of 2026-12-09. The page is still 1,583 impressions at 0.13% CTR. Do not rewrite it again unless the operator page changes. Downtown Cuyahoga Falls was not in the top 500. Ice Palace Hawaii was not in the top 500. Virginia rose to 856 impressions at position 20.4. Body Zone in Reading is 762 impressions at 0.26% CTR, position 17.4.
 
@@ -72,20 +71,20 @@ Belmar was rewritten on the morning of 2026-12-09. The page is still 1,583 impre
 
 | Impr. | Clicks | CTR | Pos. | Query |
 | ---: | ---: | ---: | ---: | --- |
-| 2,496 | 14 | 0.56% | 9.8 | ice skating near me |
-| 656 | 2 | 0.30% | 8.8 | ice rinks near me |
-| 586 | 2 | 0.34% | 8.1 | ice rink near me |
-| 479 | 2 | 0.42% | 10.9 | ice skating |
-| 473 | 2 | 0.42% | 8.2 | ice skating rinks near me |
-| 448 | 5 | 1.12% | 7.9 | ice skating rink near me |
-| 435 | 2 | 0.46% | 9.7 | outdoor ice skating near me |
-| 371 | 1 | 0.27% | 9.8 | belmar ice rink |
-| 146 | 2 | 1.37% | 7.6 | indoor ice skating near me |
-| 120 | 1 | 0.83% | 12.7 | public ice skating near me |
-| 80 | 1 | 1.25% | 6.5 | herbert wells ice rink public skate hours |
-| 54 | 1 | 1.85% | 8.5 | ice skating near me open now |
+| 3,214 | 30 | 0.93% | 9.5 | ice skating near me |
+| 789 | 5 | 0.63% | 8.5 | ice rink near me |
+| 752 | 9 | 1.20% | 8.5 | ice skating rink near me |
+| 717 | 5 | 0.70% | 8.0 | ice skating rinks near me |
+| 709 | 2 | 0.28% | 8.6 | ice rinks near me |
+| 511 | 3 | 0.59% | 8.7 | outdoor ice skating near me |
+| 396 | 6 | 1.52% | 10.9 | ice skating |
+| 333 | 1 | 0.30% | 9.3 | steinberg skating rink reviews |
+| 259 | 1 | 0.39% | 9.5 | indoor ice skating |
+| 221 | 3 | 1.36% | 8.2 | indoor ice skating near me |
+| 87 | 1 | 1.15% | 8.2 | ice skating near me open now |
+| 61 | 1 | 1.64% | 10.8 | open skate near me |
 
-This export has no page+query rows, so landing pages for those queries are not restated. "Outdoor ice skating near me" is 435 impressions at position 9.7. The national outdoor guide still had no rows in the top 500. State outdoor tag pages did: Illinois 562 impressions at position 38.3, Ohio 401 at 31.0, North Carolina 352 at 23.3, Kentucky 177 at 14.8. `/blog/public-skating-sessions-explained/` had 645 impressions at position 9.0. Do not write a second generic hours guide. "Holiday ice skating near me" was 32 impressions at position 8.3. "Christmas ice skating near me" was 14 impressions at position 7.5. "Ice skating near me open now" was 54 impressions at position 8.5. "Ice skating classes near me" was not in the top 1,000 queries. "Herbert wells ice rink public skate hours" was 80 impressions at position 6.5.
+This export has no page+query rows, so landing pages for those queries are not restated. "Outdoor ice skating near me" is 511 impressions at position 8.7. Illinois outdoor find is 523 impressions at position 30.0. "Ice skating near me open now" is 87 impressions at position 8.2. "Open skate near me" is 61 at 10.8. "Open ice skating near me" is 56 at 8.6. "Christmas ice skating near me" is 19 impressions at position 7.5. Do not write a second generic hours guide, a second Christmas Day page, or a second New Year's Eve page.
 
 ### Striking distance and weak CTR
 
@@ -121,6 +120,7 @@ Status values: `ready`, `shipped`, `blocked`. Ship from the top of each list. Re
 | S10 | shipped 2026-12-14 | Google website buttons had stored the query string as `%3F` and `%26`, so the href path was not a real URL. About 60 listings. Decode once in `repairEncodedWebsite` in `scripts/build.mjs`. Body Zone's note points at the public skating page instead of the decoded homepage. |
 | S11 | shipped 2026-12-15 | Lessons state-page descriptions now name the cities with the most lesson-tagged listings. "Ice skating classes near me" was still 0 clicks at position 7.1 on Maryland (395 impressions) and position 8.6 on Michigan (402). S8 had already put "Ice Skating Classes" in the title. See `lessonCityDescription` in `scripts/build.mjs`. |
 | S13 | shipped 2026-12-22 | Indoor find state-page descriptions now name the cities with the most indoor-tagged listings. "Indoor ice skating" was 259 impressions, 1 click, position 9.5, and "indoor ice skating near me" was 221 at position 8.2. S7 had already put "Indoor Ice Skating" in the title. See `indoorCityDescription` in `scripts/build.mjs`. |
+| S14 | shipped 2026-12-23 | Outdoor find state-page descriptions now name the cities with the most outdoor-tagged listings. "Outdoor ice skating near me" was 511 impressions, 3 clicks, position 8.7. Illinois outdoor was 523 impressions at position 30.0. S7 had already put "Outdoor Ice Skating" in the title. See `outdoorCityDescription` in `scripts/build.mjs`. |
 
 ### Page updates
 
@@ -139,6 +139,7 @@ Status values: `ready`, `shipped`, `blocked`. Ship from the top of each list. Re
 | U11 | shipped 2026-12-12 | `/california/city-of-atwater/the-rink-at-castle/`. In the 2026-12-12 export: 909 impr., 3 clicks, 0.33% CTR, pos. 10.7. The operator page states the season and does not print a public skate grid or an admission price. Downtown Cuyahoga Falls was not in the top 1,000. |
 | U12 | shipped 2026-12-14 | `/pennsylvania/reading/body-zone-sports-and-wellness-complex/`. 762 impr., 2 clicks, 0.26% CTR, pos. 17.4. The public skating page, checked December 14, 2026, lists $15 with skates and December session times that do not print a year. Fitness hours match Google and are not the session. |
 | U13 | shipped 2026-12-15 | `/blog/ice-skating-with-kids/`. 1,257 impr., 1 click, pos. 7.3. Page+query age queries were positions 3 to 7 with 0 clicks. Title is now "What Age Can Kids Ice Skate? Parent Guide". Do not rewrite that title again unless a newer export shows the snippet failed. |
+| U14 | shipped 2026-12-23 | `/illinois/peru/washington-park-ice-rink/`. 591 impr., 3 clicks, pos. 9.1. City of Peru page, checked December 23, 2026, lists 1901 4th Street, 815-223-0061, weekdays 3-8 p.m., weekends noon-8 p.m., and skate rental $7 / $5. No admission price printed. |
 
 ### New pages
 
@@ -155,6 +156,7 @@ Status values: `ready`, `shipped`, `blocked`. Ship from the top of each list. Re
 | N9 | shipped 2026-12-13 | `/blog/christmas-ice-skating-washington-dc-2026/`. "Christmas ice skating near me" was still 14 impressions at position 7.5, and Virginia's state page was 856 impressions at position 20.4. The page quotes The Wharf, Reston, and Cameron Run, checked December 13, 2026. It is not a second national outdoor URL. |
 | N10 | shipped 2026-12-14 | `/public-ice-skating-near-me/`. "Public ice skating near me" was 120 impressions at position 12.7, "open skate near me" was 61 at 9.9, and "open ice skating near me" was 41 at 8.4. No URL matched them. The page lists 66 listings whose own text says public skate or open skate. It is not a second hours guide. |
 | N11 | shipped 2026-12-15 | `/blog/new-years-eve-ice-skating-2026/`. No New Year's Eve URL was in the page or page+query tables. The page quotes Bee Cave, Baltimore Inner Harbor, Great Neck, Hartford, and Empire State Plaza, checked December 15, 2026. It is not a second December holiday guide. |
+| N12 | shipped 2026-12-23 | `/ice-skating-near-me-open-now/`. "Ice skating near me open now" was 87 impressions at position 8.2. Christmas Day, New Year's Eve, and winter break already have pages. This URL lists 1,116 listings with stored weekly hours and says it is not a live clock. |
 
 ## Enriched listings
 
@@ -166,7 +168,7 @@ How it works:
 - Title, description, lede and the address, hours and phone FAQs still go in `scripts/lib/rink-notes.mjs` for the same place id. Keep the title at 60 characters or fewer and the description at 150 to 160.
 - Every block carries source links. Put anything that no public page confirms under `confirm` so the page tells visitors to ask the rink. Do not publish template placeholders from operator sites (a page that still says `[OPEN]` or `$[ ]` is not a source).
 - Keep the ad slots as they are. The enriched sections sit above the existing mid ad.
-- Pick the next rink from the Search Console page report (28 days, individual listing pages only, no hubs or guides). Butte Community Ice Center is in Butte, Montana, not Chico, California. That earlier line was wrong. Butte was enriched on 2026-12-13. Cuddy Family Lake Ice Skating was enriched on 2026-12-14. Bobby Hull Community Ice Rink in Cicero was enriched on 2026-12-15. Ice Rink @ North Plaza in Arlington, Texas, was enriched on 2026-12-21 (6 clicks / 68 impressions, position 5.2, in the window ending 2026-12-18). It is the Texas Christkindl Market rink at North Plaza, not a year-round arena. Arrabelle Ice Rink in Vail was enriched on 2026-12-22 (7 clicks / 168 impressions, position 11.7). Next: S.M.A.C. in West Bloomfield Township, Michigan (6 clicks / 73 impressions, position 6.5). Do not enrich Long Beach, Fields of Ice, Butte, Cuddy, Bobby Hull, North Plaza, or Arrabelle again. North River Ames was enriched 2026-12-10. Skipped on purpose: Centennial Park Ice Skating and Volleyball Basin, Spring TX, which has no website, phone, rating or other sign that a rink exists. Consider a noindex or blocklist entry for it instead of enriching it.
+- Pick the next rink from the Search Console page report (28 days, individual listing pages only, no hubs or guides). Butte Community Ice Center is in Butte, Montana, not Chico, California. That earlier line was wrong. Butte was enriched on 2026-12-13. Cuddy Family Lake Ice Skating was enriched on 2026-12-14. Bobby Hull Community Ice Rink in Cicero was enriched on 2026-12-15. Ice Rink @ North Plaza in Arlington, Texas, was enriched on 2026-12-21 (6 clicks / 68 impressions, position 5.2, in the window ending 2026-12-18). It is the Texas Christkindl Market rink at North Plaza, not a year-round arena. Arrabelle Ice Rink in Vail was enriched on 2026-12-22 (7 clicks / 168 impressions, position 11.7). Chad Erickson Memorial Ice Rink in La Crosse was enriched on 2026-12-23 (6 clicks / 168 impressions, position 9.8). Next: S.M.A.C. in West Bloomfield Township, Michigan. Do not enrich Long Beach, Fields of Ice, Butte, Cuddy, Bobby Hull, North Plaza, Arrabelle, or Chad Erickson again. North River Ames was enriched 2026-12-10. Skipped on purpose: Centennial Park Ice Skating and Volleyball Basin, Spring TX, which has no website, phone, rating or other sign that a rink exists. Consider a noindex or blocklist entry for it instead of enriching it.
 - Some operator sites block automated fetches (skatepierre.com, skatingatsilverspring.com, wintersvillage.com, thescny.org is a 2018 stub). When that happens, use tourism boards, county and city pages and dated news, label each fact with its source and date, and list the rest under `confirm`. Do not present old or unofficial prices as current.
 - Renderer options added with the second batch: `notice` (a boxed status line, used when a rink's season is unconfirmed), `operatorLabel`, `sections[]` (free paragraphs and lists), several sessions per day via `rows[].windows`, `hours.noStructuredHours` (show the table but skip JSON-LD when the schedule is last season's), optional `prices.rows`, `contact.phone`, and the `hours` block may be omitted so the Google hours stay (add `hoursCaution` in rink-notes).
 
@@ -186,6 +188,7 @@ How it works:
 | Bobby Hull Community Ice Rink, Cicero IL | `/illinois/cicero/bobby-hull-community-ice-rink/` | 2026-12-15 | 5 / 464 |
 | Ice Rink @ North Plaza, Arlington TX | `/texas/arlington/ice-rink-north-plaza/` | 2026-12-21 | 6 / 68 |
 | Arrabelle Ice Rink (Alderhof Ice Rink at Vail Square), Vail CO | `/colorado/vail/arrabelle-ice-rink/` | 2026-12-22 | 7 / 168 |
+| Chad Erickson Memorial Ice Rink, La Crosse WI | `/wisconsin/la-crosse/chad-erickson-memorial-ice-rink/` | 2026-12-23 | 6 / 168 |
 
 ## Linkable assets
 
@@ -197,6 +200,7 @@ Original pages built from this directory's own listings, meant to be cited. Each
 | L2 | shipped 2026-12-15 | `/cheapest-public-ice-skating-by-state/` | Barnstable Recreation or Hyannis Youth and Community Center, because the lowest comparison figure in the file is their $3 senior/military piece (the same string lists $8 for adults 18+). Manhattan Parks and Recreation (mhkprd.com), because $3.50 adult or child at Manhattan Ice Rink is the lowest single rate that names both adults and children. U.S. National Whitewater Center, because $26 is the highest comparison figure. Ice Skating Institute (skateisi.org). National Recreation and Park Association research (nrpa.org). |
 | L3 | shipped 2026-12-21 | `/highest-rated-ice-rinks-by-state/` | Anne Arundel County Recreation and Parks, because Quiet Waters Park in Annapolis has the highest blended score among the state leaders (4.78, from a 4.8 rating and 2,436 reviews). City National Arena, because it is Nevada's first-ranked listing. Compton Family Ice Arena at Notre Dame, because it is Indiana's first-ranked listing. Ice Skating Institute (skateisi.org). A data desk that republishes state rankings with a citation, such as Stacker. |
 | L4 | shipped 2026-12-22 | `/skate-rental-prices-by-state/` | Snoopy's Home Ice in Santa Rosa, because its stored rental string lists $2 weekday and night. Maryville University Hockey Center, because Missouri's lowest stored rental dollar is $2. Riley Arena in Cody, because Wyoming's lowest stored rental dollar is $2. Boston Common Frog Pond, because the highest of the lowest-dollar rental figures in this file is $10, from a string that also lists $15 adults. Ice Skating Institute (skateisi.org). A data desk that republishes state rankings with a citation, such as Stacker. |
+| L5 | shipped 2026-12-23 | `/family-ice-skating-cost-by-state/` | Treadwell Ice Arena / City and Borough of Juneau, because the lowest family-of-4 figure in this file is $24, from a $6 comparison admission and included rental. Great Park Ice in Irvine, because $116 is the highest family figure. Ice Skating Institute (skateisi.org). National Recreation and Park Association research (nrpa.org). A data desk that republishes state rankings with a citation, such as Stacker. |
 
 The L1 count uses the 1,811 listings the state pages publish, from the October 8, 2026 Google import, and the Census Bureau July 1, 2025 state population (NST-EST2025-ALLDATA, retrieved December 14, 2026). Outdoor and seasonal columns are text tags, not site visits. 203 temporarily closed listings stay in the count. Last updated December 14, 2026.
 
@@ -205,6 +209,8 @@ L2 uses the 121 published listings that have a dollar amount in `data/prices.jso
 L3 names one rink per state: the rated listing with the highest blended score, using the same formula as the state directories (`PRIOR_REVIEWS` is 100 in the current build). Unrated listings cannot lead a state. Temporarily closed listings stay eligible, and the status column says so. Quiet Waters Park leads Maryland and has the highest score among the state leaders. The page is not a rink count and not an admission comparison. Last updated December 21, 2026. Ratings are the October 8, 2026 import.
 
 L4 uses the rental field in `data/prices.json`. A rental string that says included is listed separately and is not given a dollar rank, even when that string also prints an admission price. The comparison figure is the lowest dollar in the rental string. A weekday or night rate can set the rank. Admission is shown and is not added in. Last updated December 22, 2026. It is not a second admission comparison.
+
+L5 uses both the admission and rental fields in `data/prices.json`. A rink is included only when it has a dollar admission and either a dollar rental or a rental string that says included. The family-of-4 figure is four of the admission comparison dollars plus four rental dollars, or four admissions when rental is included. Youth rates, family packs, and tax are not modeled. Last updated December 23, 2026. It is not a second admission comparison and not a second rental comparison.
 
 ## Daily ships
 
@@ -357,3 +363,15 @@ Search Console window: 2026-11-24 to 2026-12-21 versus 2026-10-27 to 2026-11-23.
 - Enriched listing: [Arrabelle Ice Rink](https://www.iceskatingnearyou.com/colorado/vail/arrabelle-ice-rink/). 7 clicks and 168 impressions, position 11.7. Also known as Alderhof Ice Rink at Vail Square, 675 Lionshead Place. Vail Resorts and Discover Vail, checked December 22, 2026, do not post 2026-27 admission, skate rental, or exact daily clock hours. Those details are under confirm. Structured opening hours are omitted. Google's 12-9PM string is not used as the operator schedule. Holiday figure skating shows, Town of Vail parking rates, free town buses, Dobson Ice Arena, five Lionshead food spots, and four nearby things to do are quoted from the research notes. The line "Prices and hours last checked Dec 22, 2026" is on the page. Centennial Park Spring TX remains skipped on purpose.
 - Build: `npm test` (build, then `scripts/check.mjs`). All checks passed.
 - Next up: Ice Palace Hawaii only if the operator hours page prints a day grid. Washington Park Ice Rink in Peru, Illinois is 584 impressions, 3 clicks, position 9.0. Next enrichment: S.M.A.C. in West Bloomfield Township, Michigan (6 clicks / 73 impressions). Do not rewrite Belmar, Fields of Ice, the kids-page title, Body Zone, Herbert Wells, Castle, Park Place, Belvidere, or Manhattan Ice Rink again unless the source page changes. Do not enrich Arrabelle or North Plaza again. Do not add a second national rink-count URL, a second admission-comparison URL, a second highest-rated-by-state URL, or a second skate-rental comparison URL.
+
+### 2026-12-23
+
+Search Console window: 2026-11-24 to 2026-12-21 versus 2026-10-27 to 2026-11-23. Property totals: clicks 871 vs 662 (+31.6%), impressions 140,585 vs 130,179 (+8.0%), CTR 0.62% vs 0.51%, average position 16.5 vs 13.7. Page and query tables are the top 500. This export has no page+query table. The page table still uses `/states/<state>/` URLs from before the move to `/<state>/`. Trends context only: Christmas Eve, Christmas Day, and New Year's Eve holiday skating hours, outdoor ice, open skate, and "ice skating near me open now" are peaking. No verified Trends numbers are in this entry.
+
+- Site improvement: S14. Outdoor find state pages now name the cities with the most outdoor-tagged listings in the meta description and in a short count paragraph. Example: [outdoor ice skating near me in Illinois](https://www.iceskatingnearyou.com/find/outdoor-ice-rinks/illinois/). "Outdoor ice skating near me" was 511 impressions, 3 clicks, position 8.7. Illinois outdoor was 523 impressions at position 30.0. S7 had already put "Outdoor Ice Skating" in the title. Titles were left alone. The tag rule is unchanged. No new ad units. `ads.txt` was not changed.
+- Updated page: [Washington Park ice rink](https://www.iceskatingnearyou.com/illinois/peru/washington-park-ice-rink/). 591 impressions, 3 clicks, position 9.1. The October import had no street, hours, phone, website, or rating. The City of Peru page, checked December 23, 2026, lists Schweickert Arena and Ice Rink at 1901 4th Street, phone 815-223-0061, weekdays 3 p.m. to 8 p.m., Saturday and Sunday noon to 8 p.m., and skate rental $7 adults / $5 ages 12 and under. In December the rink is closed to the public Tuesdays 5-7 p.m. and Saturdays 10 a.m. to noon for Little Blackhawks. The city page does not print an admission price. WLPO's December 1, 2026 report that the rink opened that day is labeled as news. Structured opening hours are omitted. Belmar, Fields of Ice, the kids-page title, Body Zone, Herbert Wells, Castle, Park Place, Belvidere, and Manhattan Ice Rink were left alone.
+- New page: [Ice skating near me open now](https://www.iceskatingnearyou.com/ice-skating-near-me-open-now/). "Ice skating near me open now" was 87 impressions at position 8.2. Christmas Day, New Year's Eve, and winter break already have pages. This URL lists 1,116 published listings with a stored weekly hours string and says a static directory cannot see live ice. Linked from the homepage hub, the find index, the states index, search, and the Washington Park page. In the sitemap. It is not a second hours guide and not a second public-skate wording list.
+- Linkable asset: L5. [What does a family skate outing cost?](https://www.iceskatingnearyou.com/family-ice-skating-cost-by-state/). Shareable title on the H1. HTML title is "Family Ice Skating Cost by State, 2026." 108 published listings have both a dollar admission and a rental figure or included rental. The lowest family-of-4 figure is $24 at Treadwell Ice Arena. The highest is $116 at Great Park Ice. Methodology, last updated December 23, 2026, a pasteable citation, a CSV, and an outing calculator are on the page. Linked from the homepage hub, the states index, and the find index. In the sitemap. Suggested outreach is in Linkable assets. It is not a second national rink count, not a second admission comparison, not a second highest-rated-by-state URL, and not a second skate-rental comparison. No new ad units.
+- Enriched listing: [Chad Erickson Memorial Ice Rink](https://www.iceskatingnearyou.com/wisconsin/la-crosse/chad-erickson-memorial-ice-rink/). 6 clicks and 168 impressions, position 9.8. Free admission and free skate use during staffed warming-house hours, from Rotary Lights and dated local reports in the December 23 research notes. Rotary Lights 2026 runs November 27-December 31. Christmas Eve and Christmas Day are 5-9 p.m. New Year's Eve is 5-11 p.m. A fixed 2026-27 daily rink schedule was not published, so structured opening hours are omitted and staffed hours stay under confirm. Parking uses the Riverside Park lot and three city ramps at $1/hour. Five nearby food spots and five things to do are listed with distances. The line "Prices and hours last checked Dec 23, 2026" is on the page. Centennial Park Spring TX remains skipped on purpose.
+- Build: `npm test` (build, then `scripts/check.mjs`). All checks passed.
+- Next up: Central Park Ice Skating Loop in Maple Grove, Minnesota is 577 impressions, 1 click, position 12.5. Steinberg Skating Rink reviews was 333 impressions at position 9.3. Next enrichment: S.M.A.C. in West Bloomfield Township, Michigan. Do not rewrite Belmar, Fields of Ice, the kids-page title, Body Zone, Herbert Wells, Castle, Park Place, Belvidere, Manhattan Ice Rink, or Washington Park again unless the source page changes. Do not enrich Chad Erickson, Arrabelle, or North Plaza again. Do not add a second national rink-count URL, a second admission-comparison URL, a second highest-rated-by-state URL, a second skate-rental comparison URL, or a second family-outing cost URL. Do not write a second open-now URL.
