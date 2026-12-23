@@ -677,6 +677,81 @@ const NOTES = {
       { href: '/blog/ice-skating-near-denver-this-winter/', label: 'Ice skating near Denver this winter' },
     ],
   },
+
+  // Washington Park ice rink / Schweickert Arena, Peru, IL.
+  // City page checked 2026-12-23:
+  // https://peru.il.us/community/parks-recreation-special-events/things-to-do/schweickert-arena-and-ice-rink-at-washington-park
+  // Google's October import has no street, phone, website, hours, or rating.
+  'ChIJ36V-YABhCYgR7NYuuZt7FME': {
+    website: 'https://peru.il.us/community/parks-recreation-special-events/things-to-do/schweickert-arena-and-ice-rink-at-washington-park',
+    street: '1901 4th Street',
+    phone: '+1 815-223-0061',
+    title: 'Washington Park Ice Skating in Peru, IL',
+    description: 'Washington Park ice skating in Peru, IL is at 1901 4th St. City hours: weekdays 3-8 p.m., weekends noon-8 p.m. Skate rental $7 adults, $5 ages 12 and under.',
+    lede: 'Outdoor ice skating at Schweickert Arena on the east side of Washington Park, Peru, Illinois. The October Google import listed no street, hours, phone, or website.',
+    hours: {
+      monday: '3-8PM',
+      tuesday: '3-8PM',
+      wednesday: '3-8PM',
+      thursday: '3-8PM',
+      friday: '3-8PM',
+      saturday: '12-8PM',
+      sunday: '12-8PM',
+    },
+    hoursSource: 'operator',
+    suppressOpeningHours: true,
+    hoursCaution: 'These are the City of Peru hours checked December 23, 2026. Times are subject to change. In December the rink is closed to the public Tuesdays 5-7 p.m. and Saturdays 10 a.m.-noon for the Little Blackhawks program. Follow City of Peru Parks and Recreation on Facebook for weather closures.',
+    whereFaq: 'The City of Peru lists Schweickert Arena and Ice Rink at 1901 4th Street, Peru, IL 61354, on the east side of Washington Park. Google\'s October 8, 2026 import listed Peru, IL 61354 with no street.',
+    hoursFaq: 'The city page, checked December 23, 2026, lists weekdays 3 p.m. to 8 p.m. and Saturday and Sunday noon to 8 p.m. Times are subject to change. In December the rink is closed to the public Tuesdays 5-7 p.m. and Saturdays 10 a.m. to noon for Little Blackhawks. The hours table uses the city grid. Structured opening hours are omitted because December closures and weather changes are not a simple weekly string.',
+    phoneFaq: 'The City of Peru page lists 815-223-0061. Google\'s October import had no phone on this listing.',
+    extraLinks: [
+      { href: '/illinois/', label: 'Ice skating rinks in Illinois' },
+      { href: '/illinois/peru/', label: 'Ice skating in Peru' },
+      { href: '/ice-skating-near-me-open-now/', label: 'Ice skating near me open now' },
+    ],
+    extraFaqs: [
+      {
+        q: 'How much is skate rental at Washington Park in Peru?',
+        a: 'The City of Peru page, checked December 23, 2026, lists skate rental at $7 for adults and $5 for ages 12 and under. A waiver is required. The city has partnered with The Locker Room for rentals, drinks, and snacks. The page does not print an admission price.',
+      },
+      {
+        q: 'Is Washington Park ice rink the same as Schweickert Arena?',
+        a: 'Yes. The city page titles the facility Schweickert Arena and Ice Rink at Washington Park. The rink is on the east side of Washington Park and measures 200 feet by 80 feet. Searches for Washington Park ice rink in Peru mean this listing.',
+      },
+    ],
+    extraHtml: `<section class="rink-season" aria-labelledby="peru-season">
+      <h2 id="peru-season">Washington Park ice skating this season</h2>
+      <p>People searching for a Washington Park ice rink in Peru, Illinois, mean this listing. The city calls the building Schweickert Arena and Ice Rink.</p>
+      <p>On December 23, 2026, the <a href="https://peru.il.us/community/parks-recreation-special-events/things-to-do/schweickert-arena-and-ice-rink-at-washington-park" target="_blank" rel="nofollow noopener noreferrer">City of Peru rink page</a> listed hours of weekdays 3:00 p.m. to 8:00 p.m. and Saturday and Sunday noon to 8:00 p.m. Times are subject to change. In December the rink is closed to the public Tuesdays 5:00 to 7:00 p.m. and Saturdays 10:00 a.m. to noon for the Little Blackhawks Winter Youth Hockey Program. The city asks skaters to follow City of Peru Parks and Recreation on Facebook for updates.</p>
+      <p>Skate rental on that page is $7 for adults and $5 for ages 12 and under. A waiver is required. Parents or legal guardians must sign for skaters 18 and under. There is no deposit, but ID or shoes must be left at the counter. The city says it has again partnered with The Locker Room for rental skates, drinks, and snacks. The page does not print an admission price, so this page does not invent one.</p>
+      <p>Schweickert Arena is a 2,600-square-foot building with restrooms, lockers, concessions, a skate rental area, and a warming fireplace. The rink is 200 feet by 80 feet and was constructed in November 2020. The address on the city page is 1901 4th Street, Peru, IL 61354. The phone is 815-223-0061.</p>
+      <p>WLPO, published December 1, 2026, reported that the rink opened that Monday afternoon and that Parks and Recreation Director Adam Thorson asked skaters to watch the department Facebook page if warm weather closed the ice. That report is news, not a season-end date. The city page does not print a 2026-27 closing day.</p>
+      <p>Google's October 8, 2026 import listed this rink with no street, hours, phone, website, or rating. This page uses the city page instead. Structured opening hours are omitted so a weather-dependent outdoor grid is not treated as a fixed year-round schedule.</p>
+      <p>More rinks: <a href="/illinois/">ice skating in Illinois</a> and <a href="/illinois/peru/">ice skating in Peru</a>. How to check whether a rink's stored hours cover a visit is on <a href="/ice-skating-near-me-open-now/">ice skating near me open now</a>.</p>
+    </section>`,
+  },
+
+  // Chad Erickson Memorial Ice Rink, La Crosse, WI. Full detail is in
+  // data/enrichment.json. Rotary Lights pages checked 2026-12-23.
+  // Daily 2026-27 staffed rink hours are not published, so structured
+  // hours are omitted.
+  'ChIJa1X8qa5V-YcRXNG_r7xXWdE': {
+    website: 'https://rotarylights.org/',
+    title: 'Chad Erickson Ice Skating, La Crosse WI',
+    description: 'Chad Erickson Memorial Ice Rink in La Crosse is free outdoor skating at Riverside Park. Rotary Lights runs Nov 27-Dec 31, 2026. Call 608-784-9993 first.',
+    lede: 'Seasonal outdoor ice skating at the north end of Riverside Park in downtown La Crosse, Wisconsin. Also called the Rotary Lights Chad Erickson Memorial Ice Rink. Daily staffed hours depend on the weather.',
+    suppressOpeningHours: true,
+    hoursCaution: 'Google\'s October 8, 2026 import lists 5-8PM every day. Rotary Lights, checked December 23, 2026, does not publish a fixed 2026-27 daily clock table for the rink itself. Park hours during Rotary Lights are nightly from 5:00 p.m. Call 608-784-9993 or check Rotary Lights Facebook before you go.',
+    whereFaq: 'Google lists Chad Erickson Memorial Ice Rink at 100 State St, La Crosse, WI 54601. Rotary Lights uses 410 Veterans Memorial Dr for the park display. The rink is at the north end of Riverside Park downtown, not at Chad Erickson Memorial Park on La Crosse\'s south side.',
+    hoursFaq: 'Rotary Lights 2026 runs November 27 through December 31, 2026. Park hours are nightly starting at 5:00 p.m., and gates close after the last car in line at 10:00 p.m. Christmas Eve and Christmas Day are 5:00 p.m. to 9:00 p.m. New Year\'s Eve is 5:00 p.m. to 11:00 p.m. A fixed 2026-27 daily rink schedule was not published. Call 608-784-9993 before you go.',
+    phoneFaq: 'Google and the Rotary Lights status line both use (608) 784-9993.',
+    extraLinks: [
+      { href: '/wisconsin/', label: 'Ice skating rinks in Wisconsin' },
+      { href: '/wisconsin/la-crosse/', label: 'Ice skating in La Crosse' },
+      { href: '/blog/christmas-ice-skating-near-me-2026/', label: 'Christmas ice skating near me' },
+      { href: '/blog/new-years-eve-ice-skating-2026/', label: "New Year's Eve ice skating hours for 2026" },
+    ],
+  },
 };
 
 export function noteFor(listing) {
@@ -690,6 +765,7 @@ export function applyRinkNotes(listings, { today = new Date().toISOString().slic
     const note = noteFor(listing);
     if (!note) continue;
     if (note.website) listing.website = note.website;
+    if (note.phone) listing.phone = note.phone;
     if (note.street) {
       listing.street = note.street;
       const zip = listing.postalCode ? ` ${listing.postalCode}` : '';

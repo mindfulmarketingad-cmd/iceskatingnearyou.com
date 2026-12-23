@@ -45,6 +45,8 @@ import { directoryStudyPages, PUBLIC_SKATE_PATH, STUDY_PATH } from './lib/direct
 import { admissionStudyPage, ADMISSION_PATH } from './lib/admission-study.mjs';
 import { ratingStudyPage, RATING_STUDY_PATH as RATING_PATH } from './lib/rating-study.mjs';
 import { rentalStudyPage, RENTAL_PATH } from './lib/rental-study.mjs';
+import { familyStudyPage, FAMILY_PATH } from './lib/family-study.mjs';
+import { openNowPage, OPEN_NOW_PATH } from './lib/open-now.mjs';
 import { enrichmentFor, renderEnrichment } from './lib/rink-enrichment.mjs';
 import { directionsTargets, telHref } from './lib/directions.mjs';
 import { applyBadges, applySocials, SOCIAL_LABELS, BADGE_RULES, fiveStarShare } from './lib/badges.mjs';
@@ -1694,6 +1696,8 @@ function homeHubLinks() {
   metroLinks.push({ href: ADMISSION_PATH, label: 'Cheapest public ice skating by state' });
   metroLinks.push({ href: RATING_STUDY_PATH, label: 'Highest-rated ice rinks by state' });
   metroLinks.push({ href: RENTAL_STUDY_PATH, label: 'Skate rental prices by state' });
+  metroLinks.push({ href: FAMILY_PATH, label: 'Family ice skating cost by state' });
+  metroLinks.push({ href: OPEN_NOW_PATH, label: 'Ice skating near me open now' });
   metroLinks.push({ href: WINTER_BREAK_PATH, label: 'Winter break ice skating hours for 2026' });
   if (!stateLinks.length && !metroLinks.length) return '';
   return `<section class="section section-tint directory-hubs" aria-labelledby="directory-hubs-heading">
@@ -1753,6 +1757,8 @@ const CHRISTMAS_DAY_PATH = '/blog/christmas-ice-skating-near-me-2026/';
 const WINTER_BREAK_PATH = '/blog/winter-break-ice-skating-2026/';
 const RATING_STUDY_PATH = RATING_PATH;
 const RENTAL_STUDY_PATH = RENTAL_PATH;
+const FAMILY_STUDY_PATH = FAMILY_PATH;
+const OPEN_NOW_STUDY_PATH = OPEN_NOW_PATH;
 
 function holidayGuideBlurb(stateName) {
   const href = HOLIDAY_GUIDE_PATH;
@@ -2771,6 +2777,42 @@ function indoorCityParagraph(stateName, items) {
 }
 
 /**
+ * S14: "outdoor ice skating near me" was 511 impressions at position 8.7 with
+ * 3 clicks in the 28 days to 2026-12-21. Illinois outdoor was 523 impressions
+ * at position 30.0. S7 already put "Outdoor Ice Skating" in the title. State
+ * outdoor descriptions still named no city. Name the cities with the most
+ * outdoor tags, the same way S13 named indoor cities. The tag is still the
+ * Google wording, not a weather-checked ice list.
+ */
+function outdoorCityDescription(stateName, items) {
+  const rows = lessonCityRows(items);
+  const k = items.length;
+  const leads = [];
+  for (const n of [3, 2, 1]) {
+    if (rows.length < n) continue;
+    const where = joinNatural(rows.slice(0, n).map(([city]) => city));
+    leads.push(
+      `Outdoor ice skating near you in ${stateName}: ${where}. ${k} listings tagged outdoor from their own Google text.`,
+      `Find outdoor ice skating near you in ${stateName}, including ${where}. ${k} rinks with hours, phones and addresses.`,
+    );
+  }
+  leads.push(`Outdoor ice skating near you in ${stateName}. ${k} listings are tagged outdoor from their own Google text.`);
+  return fitDescription(leads, ['Confirm the ice is open.', 'Weather can close outdoor ice.', 'Check before you go.', `Updated ${YEAR}.`]);
+}
+
+function outdoorCityParagraph(stateName, items) {
+  const rows = lessonCityRows(items);
+  if (!rows.length) return '';
+  const shown = rows.slice(0, 3);
+  const where = joinNatural(shown.map(([city, n]) => `${city} (${n})`));
+  const tied = shown.every(([, n]) => n === shown[0][1]);
+  const lead = tied
+    ? `The first cities on this list, alphabetical where the counts tie, are ${where}.`
+    : `${shown[0][0]} has the most of these listings (${shown[0][1]}). Also named here: ${joinNatural(shown.slice(1).map(([city, n]) => `${city} (${n})`)) || 'no other city'}.`;
+  return `<p>In ${esc(stateName)}, ${items.length} ${plural(items.length, 'listing is', 'listings are')} tagged outdoor. They are in ${rows.length} ${plural(rows.length, 'city', 'cities')}. ${esc(lead)} Outdoor ice depends on the weather, so a tagged rink can be closed on a mild day.</p>`;
+}
+
+/**
  * Dec 19, 2026: "ice skating classes near me" is 501 impressions at position
  * 9.0 with 0 clicks on the Michigan lessons page (Nov 19 to Dec 16), and 200
  * at 7.2 on Maryland. Michigan lists only 4 lesson-tagged rinks out of 116.
@@ -2878,6 +2920,8 @@ ${entryList(top, { peers: items })}
         ? lessonCityDescription(stateName, sItems)
         : cat.slug === 'indoor-ice-rinks'
         ? indoorCityDescription(stateName, sItems)
+        : cat.slug === 'outdoor-ice-rinks'
+        ? outdoorCityDescription(stateName, sItems)
         : queryLabel
         ? fitDescription(
           [
@@ -2929,6 +2973,7 @@ ${cat.slug === 'seasonal-ice-rinks' && stateName === 'California' ? `<p>Christma
 ${cat.slug === 'seasonal-ice-rinks' ? `<p>Christmas Day hours quoted on December 21, 2026 are on <a href="${CHRISTMAS_DAY_PATH}">Christmas ice skating near me</a>. This state list is the seasonal tag, not a Christmas schedule.</p>` : ''}
 ${cat.slug === 'ice-skating-lessons' ? `${CLASSES_NOTE}${lessonCityParagraph(stateName, sItems)}` : ''}
 ${cat.slug === 'indoor-ice-rinks' ? `${indoorCityParagraph(stateName, sItems)}<p>A rink on this list can be open for hockey or lessons when public skating is not on the ice. <a href="${PUBLIC_SKATE_PATH}">Public ice skating near me</a> keeps only listings whose own text says public skate or open skate. It does not print session hours.</p>` : ''}
+${cat.slug === 'outdoor-ice-rinks' ? outdoorCityParagraph(stateName, sItems) : ''}
 ${listSection(sItems, { peers: byState.get(stateName), stateName, headingTag: 'h2' })}
 ${cat.slug === 'ice-skating-lessons' ? lessonAskSection(stateName, sItems) : ''}
 <p class="crumb-links"><a href="${findPath(cat)}">${esc(cat.name)} in other states</a></p>
@@ -3052,6 +3097,41 @@ ${items.map((l) => `  <li><a href="${l.url}">${esc(l.name)}</a> <span>${esc(l.ci
   writePage(rentals.meta.path, render(rentals.meta, withBottomAd(rentals.body), { jsonld: rentals.jsonld.filter(Boolean) }));
   addToSitemap(rentals.meta.path, '0.7', '2026-12-22');
   pageIndex.push({ path: rentals.meta.path, title: rentals.meta.h1, group: 'Topics' });
+  const family = familyStudyPage({
+    root: ROOT,
+    listings,
+    statePath,
+    esc,
+    num,
+    plural,
+    fitTitle,
+    fitDescription,
+    faqBlock,
+    faqJsonLd,
+    SITE_URL,
+  });
+  writePage(family.meta.path, render(family.meta, withBottomAd(family.body), { jsonld: family.jsonld.filter(Boolean) }));
+  addToSitemap(family.meta.path, '0.7', '2026-12-23');
+  pageIndex.push({ path: family.meta.path, title: family.meta.h1, group: 'Topics' });
+  const openNow = openNowPage({
+    listings,
+    stateNames,
+    statePath,
+    byState,
+    esc,
+    num,
+    plural,
+    fitTitle,
+    fitDescription,
+    faqBlock,
+    faqJsonLd,
+    DATA_DATE_LABEL,
+    SITE_URL,
+    groupedHours,
+  });
+  writePage(openNow.meta.path, render(openNow.meta, withBottomAd(openNow.body), { jsonld: openNow.jsonld.filter(Boolean) }));
+  addToSitemap(openNow.meta.path, '0.7', '2026-12-23');
+  pageIndex.push({ path: openNow.meta.path, title: openNow.meta.h1, group: 'Topics' });
 }
 
 /* --- static pages (src/pages/*.html) with tokens -------------------------- */
