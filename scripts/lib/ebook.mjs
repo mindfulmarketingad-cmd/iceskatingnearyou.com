@@ -3,8 +3,9 @@
  *
  * Keep this module separate from the Viator "Book a visit" block so those
  * sections can be edited independently. The payment link belongs to the
- * IceSkatingNearYou Stripe account (acct_1UgXNvA1ecCDI99M). The thank-you
- * path is unguessable on purpose; do not link it from public pages.
+ * centralized hub Stripe account (acct_1MOoSILlgxXvIOfe, Mindful Marketing
+ * Agency LLC). The thank-you path is unguessable on purpose; do not link it
+ * from public pages.
  *
  * Sitewide CTAs go to the product page, not to Stripe. The $9.99 price
  * is shown only on the product page and at checkout.
@@ -13,7 +14,7 @@
 export const EBOOK_TITLE = 'Learn to Ice Skate: The First-Timer & Family Guide';
 export const EBOOK_AUTHOR = 'Liora F.';
 export const EBOOK_PRICE_LABEL = '$9.99';
-export const EBOOK_PAYMENT_URL = 'https://buy.stripe.com/8x2cN44HDcsyadN9WOdZ600';
+export const EBOOK_PAYMENT_URL = 'https://buy.stripe.com/8x24gAaamcBa5Eq59sfrW1k';
 export const EBOOK_COVER_SRC = '/assets/img/ebook/learn-to-ice-skate-cover.jpg';
 export const EBOOK_COVER_WIDTH = 400;
 export const EBOOK_COVER_HEIGHT = 517;
