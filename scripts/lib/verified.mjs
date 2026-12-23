@@ -1,9 +1,9 @@
 /**
  * Paid "Verified" listing ($59 for one year) for rink owners and managers.
  *
- * The payment link belongs to the IceSkatingNearYou Stripe account
- * (acct_1UgXNvA1ecCDI99M). Buttons pass the rink's slug as
- * client_reference_id so each payment shows which listing it is for.
+ * The payment link belongs to the centralized hub Stripe account
+ * (acct_1MOoSILlgxXvIOfe, Mindful Marketing Agency LLC). Buttons pass the
+ * rink's slug as client_reference_id so each payment shows which listing it is for.
  * Checkout collects the rink or business name, the listing URL and the
  * contact email.
  *
@@ -15,7 +15,7 @@
 
 export const VERIFIED_PRICE_LABEL = 'US$59';
 export const VERIFIED_PRICE_TERM = '/ 1 year';
-export const VERIFIED_PAYMENT_URL = 'https://buy.stripe.com/fZu14m0rneAGclVb0SdZ601';
+export const VERIFIED_PAYMENT_URL = 'https://buy.stripe.com/5kQaEY82eat2aYKgSafrW1j';
 export const VERIFIED_PAGE_PATH = '/get-verified/';
 export const VERIFIED_THANKS_PATH = '/get-verified/thanks/';
 
