@@ -496,7 +496,7 @@ const NOTES = {
   // facebook.com/bobbyhullcommunityicerink did not load that day.
   'ChIJfQqKhsIzDogRdWwznWFC8-g': {
     website: 'https://www.facebook.com/bobbyhullcommunityicerink',
-    title: 'Bobby Hull Ice Rink, Cicero: Prices and Hours',
+    title: 'Bobby Hull Community Ice Rink, Cicero: Hours & Prices',
     description: 'Bobby Hull Community Ice Rink in Cicero, IL. The town advertised a Nov. 29, 2026 opening event. Do312 lists $1 resident skate. Confirm this week\'s hours first.',
     lede: 'Bobby Hull Community Ice Rink is the Town of Cicero rink in Cicero Community Park. The November 2026 town news advertised a November 29 opening event. It does not print a daily public-skate grid.',
     suppressOpeningHours: true,
@@ -751,6 +751,20 @@ const NOTES = {
       { href: '/blog/christmas-ice-skating-near-me-2026/', label: 'Christmas ice skating near me' },
       { href: '/blog/new-years-eve-ice-skating-2026/', label: "New Year's Eve ice skating hours for 2026" },
     ],
+  },
+
+  // Block 59, Naperville, IL. Snippet only: title and description.
+  // Live page checked 2026-12-27: hours, address and phone are listed; no admission price is stored.
+  'ChIJ4eFhUzT4DogRkhyg1RNKjPE': {
+    title: 'Block 59 Ice Skating in Naperville, IL: Rink Hours & Info',
+    description: 'Block 59 ice skating in Naperville, IL: ice rink hours, address, phone and directions. Confirm session times before you go, plus nearby rinks. Call first.',
+  },
+
+  // Steinberg Skating Rink, St. Louis, MO. Snippet only: title and description.
+  // Live page checked 2026-12-27: 4.4 from 1,068 Google reviews. Hours are not listed.
+  'ChIJXUkxgSO12IcRStVTPbn2YYI': {
+    title: 'Steinberg Skating Rink Reviews & Hours | St. Louis, MO',
+    description: 'Steinberg Skating Rink reviews: Rated 4.4 from 1,068 Google reviews. Address and directions in St. Louis, MO. Hours are not listed; check before you skate.',
   },
 };
 
