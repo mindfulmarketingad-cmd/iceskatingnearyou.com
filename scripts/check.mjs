@@ -26,6 +26,8 @@ import { resolve, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLOG_FEATURED_POOL, DEFAULT_BLOG_FEATURED_ID, featuredImageForBlogPost, featuredImageForPath, loadLifestylePhotos, OUTDOOR_FEATURED_PAGES } from './lib/lifestyle.mjs';
 import { directionsTargets, telHref } from './lib/directions.mjs';
+import { listingMapEmbedUrl, listingMapLabel, listingMapQuery } from './lib/listing-map.mjs';
+import { STAY22_AID, STAY22_CAMPAIGN, stay22AllezUrl, stay22EmbedUrl } from './lib/stay22.mjs';
 import { STATES, slugify } from './lib/listings.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -39,6 +41,7 @@ const DATA_DATE_LABEL = importedAt && !Number.isNaN(importedAt.getTime())
   : null;
 loadLifestylePhotos(ROOT);
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const attr = (s) => esc(s).replace(/'/g, '&#39;');
 const decodeEntities = (s) => String(s || '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 function attrOf(tag, name) {
   const match = tag.match(new RegExp(`\\s${name}="([^"]*)"`));
@@ -191,6 +194,75 @@ function checkRinkPage(file, html, path, rinkNodes) {
     warn(file, 'Call Now is present without a phone number');
   } else if (!aside.includes('<dt>Phone</dt><dd><span class="missing">Not listed</span>')) {
     warn(file, 'phone fact is neither a number nor Not listed');
+  }
+
+  const listing = (listingsData.listings || []).find((row) =>
+    row.name === node.name
+    && Number(row.lat) === Number(node.geo?.latitude)
+    && Number(row.lng) === Number(node.geo?.longitude)
+  );
+  if (!listing) {
+    warn(file, 'rink page listing could not be matched for map checks');
+    return;
+  }
+  const mapQuery = listingMapQuery(listing);
+  const mapSrc = listingMapEmbedUrl(listing);
+  const mapBlock = (html.match(/<section class="listing-minimap"[\s\S]*?<\/section>/) || [])[0] || '';
+  if (mapQuery) {
+    if (!mapBlock) warn(file, 'rink page is missing the listing minimap');
+    else {
+      const label = listingMapLabel(listing);
+      if (!mapBlock.includes(`aria-label="${attr(label)}"`)) {
+        warn(file, `minimap aria-label is missing "${label}"`);
+      }
+      if (!mapBlock.includes(`title="${attr(label)}"`)) {
+        warn(file, `minimap iframe title is missing "${label}"`);
+      }
+      if (!mapBlock.includes('loading="lazy"')) warn(file, 'minimap iframe is not lazy-loaded');
+      if (!mapBlock.includes('listing-minimap-frame')) warn(file, 'minimap is missing a reserved-height frame');
+      const embed = (mapBlock.match(/data-embed-src="([^"]+)"/) || [])[1] || '';
+      const decoded = embed.replace(/&amp;/g, '&');
+      if (decoded !== mapSrc) warn(file, `minimap embed is ${decoded || '(none)'}`);
+      if (!mapBlock.includes('>Get directions</a>')) warn(file, 'minimap is missing Get directions');
+    }
+  } else if (mapBlock) {
+    warn(file, 'minimap is present without listing coordinates or an address');
+  }
+
+  const stayBlock = (html.match(/<section class="where-to-stay"[\s\S]*?<\/section>/) || [])[0] || '';
+  const stayEmbed = stay22EmbedUrl(listing);
+  const stayAllez = stay22AllezUrl(listing);
+  if (stayEmbed && stayAllez) {
+    if (!stayBlock) warn(file, 'rink page is missing the Where to Stay section');
+    else {
+      if (!stayBlock.includes(`Where to Stay Near ${esc(listing.name)}`)) {
+        warn(file, 'Where to Stay heading is missing the listing name');
+      }
+      if (!stayBlock.includes('id="where-to-stay"') && !html.includes('id="where-to-stay"')) {
+        warn(file, 'Where to Stay section is missing id="where-to-stay"');
+      }
+      if (!stayBlock.includes('loading="lazy"')) warn(file, 'Stay22 iframe is not lazy-loaded');
+      if (!stayBlock.includes('where-to-stay-frame')) warn(file, 'Stay22 embed is missing a reserved-height frame');
+      const embed = ((stayBlock.match(/data-embed-src="([^"]+)"/) || [])[1] || '').replace(/&amp;/g, '&');
+      if (embed !== stayEmbed) warn(file, `Stay22 embed is ${embed || '(none)'}`);
+      if (!embed.includes(`aid=${STAY22_AID}`) || !embed.includes(`campaign=${STAY22_CAMPAIGN}`)) {
+        warn(file, 'Stay22 embed is missing the affiliate id or listing_page campaign');
+      }
+      const cta = (stayBlock.match(/<a class="btn btn-primary"[^>]*>See stays near /) || [])[0] || '';
+      const href = attrOf(cta, 'href').replace(/&amp;/g, '&');
+      if (href !== stayAllez) warn(file, `Stay22 CTA is ${href || '(none)'}`);
+      if (!/rel="sponsored nofollow noopener"/.test(cta) || !/target="_blank"/.test(cta)) {
+        warn(file, 'Stay22 CTA is missing sponsored nofollow noopener');
+      }
+      if (!stayBlock.includes('Stay links are affiliate links')) warn(file, 'Stay22 affiliate disclosure is missing');
+      const detailsAt = html.indexOf('class="rink-details"');
+      const stayAt = html.indexOf('id="where-to-stay"');
+      if (detailsAt !== -1 && stayAt !== -1 && stayAt < detailsAt) {
+        warn(file, 'Where to Stay appears above the main listing content');
+      }
+    }
+  } else if (stayBlock) {
+    warn(file, 'Where to Stay is present without a listing location');
   }
 }
 
@@ -764,6 +836,34 @@ for (const pagePath of blogPostPaths) {
   if (directionsTargets({ name: '', fullAddress: '1 Main St' })) errors.push('directions: a nameless address should not build a destination');
   if (telHref('+1 256-883-3774') !== 'tel:+12568833774') errors.push('tel: formatting failed');
   if (telHref('') !== '' || telHref('555') !== '') errors.push('tel: accepted a missing or short number');
+}
+
+{
+  const sample = {
+    name: 'Test Rink',
+    city: 'Huntsville',
+    stateCode: 'AL',
+    lat: 34.6962608,
+    lng: -86.5908899,
+    fullAddress: '3185 Leeman Ferry Rd SW, Huntsville, AL 35801',
+  };
+  const embed = stay22EmbedUrl(sample);
+  const allez = stay22AllezUrl(sample);
+  if (!embed?.startsWith('https://www.stay22.com/embed/gm?')) errors.push(`stay22 embed URL is ${embed}`);
+  if (!allez?.startsWith('https://www.stay22.com/allez/roam?')) errors.push(`stay22 allez URL is ${allez}`);
+  const embedQ = embed ? new URL(embed).searchParams : null;
+  const allezQ = allez ? new URL(allez).searchParams : null;
+  if (embedQ?.get('aid') !== STAY22_AID) errors.push('stay22 embed is missing the affiliate id');
+  if (embedQ?.get('campaign') !== STAY22_CAMPAIGN) errors.push('stay22 embed campaign is not listing_page');
+  if (embedQ?.get('lat') !== '34.6962608' || embedQ?.get('lng') !== '-86.5908899') errors.push('stay22 embed did not use listing coordinates');
+  if (allezQ?.get('aid') !== STAY22_AID || allezQ?.get('campaign') !== STAY22_CAMPAIGN) errors.push('stay22 allez is missing affiliate params');
+  if (stay22EmbedUrl({ name: 'Nowhere' }) || stay22AllezUrl({ name: 'Nowhere' })) errors.push('stay22 built a URL without a location');
+  const addressOnly = stay22EmbedUrl({ name: 'Pond Rink', fullAddress: '1 Main St, City, AL 35000' });
+  if (!addressOnly?.includes('address=') || addressOnly.includes('lat=')) errors.push(`stay22 address fallback is ${addressOnly}`);
+  if (listingMapEmbedUrl(sample) !== 'https://www.google.com/maps?q=34.6962608%2C-86.5908899&z=15&output=embed') {
+    errors.push(`minimap embed URL is ${listingMapEmbedUrl(sample)}`);
+  }
+  if (listingMapLabel(sample) !== 'Map of Test Rink in Huntsville, AL') errors.push(`minimap label is ${listingMapLabel(sample)}`);
 }
 
 console.log(`Checked ${htmlFiles.length} HTML files, ${linkCount} internal links, ${sitemapUrls.length} sitemap URLs.`);

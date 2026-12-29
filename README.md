@@ -96,6 +96,7 @@ Links run Home > Hub > Individual, and every page links back up through breadcru
 - state pages link to neighbouring states (`STATE_NEIGHBORS`)
 - city pages link to the nearest other cities and to rinks within driving distance
 - listing pages link to the six nearest rinks by distance, which can cross a state line
+- listing pages include a lazy-loaded minimap pinned on the rink, plus a Stay22 "Where to Stay Near [rink]" section after the main listing content
 - filter chips link to `/find/<type>/<state>/`
 
 ### State pages are the money pages

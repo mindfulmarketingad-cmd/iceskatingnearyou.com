@@ -49,6 +49,7 @@ import { familyStudyPage, FAMILY_PATH } from './lib/family-study.mjs';
 import { openNowPage, OPEN_NOW_PATH } from './lib/open-now.mjs';
 import { enrichmentFor, renderEnrichment } from './lib/rink-enrichment.mjs';
 import { directionsTargets, telHref } from './lib/directions.mjs';
+import { listingMinimapHtml, listingStayHtml } from './lib/listing-map.mjs';
 import { applyBadges, applySocials, SOCIAL_LABELS, BADGE_RULES, fiveStarShare } from './lib/badges.mjs';
 import { verifiedPricingCard, verifiedCheckoutUrl, VERIFIED_PAGE_PATH, VERIFIED_THANKS_PATH, VERIFIED_PRICE_LABEL, VERIFIED_PAYMENT_URL } from './lib/verified.mjs';
 
@@ -2580,6 +2581,7 @@ for (const l of listings) {
     ${socialLinksHtml(l)}
     ${chipsHtml(l, l.state)}
     ${rinkDetailsHtml(l)}
+    ${listingMinimapHtml(l, { esc, attr })}
     ${note?.extraHtml || ''}
     ${enr?.html || ''}
     <h2>About ${esc(l.name)}</h2>
@@ -2601,6 +2603,7 @@ ${attrs.map(([g, v]) => `      <li><b>${esc(g)}:</b> ${esc(v.join(', '))}</li>`)
 ${payments.length ? `      <li><b>Payments:</b> ${esc(payments.join(', '))}</li>` : ''}
     </ul>` : ''}
     <div class="prose">${faqBlock(faqItems)}</div>
+    ${listingStayHtml(l, { esc, attr })}
     ${nearby.length ? `<h2>Other ice rinks near ${esc(l.name)}</h2>
     <div class="card-grid">
 ${nearby.map((x) => renderCard(x.l, { miles: x.miles })).join('\n')}
