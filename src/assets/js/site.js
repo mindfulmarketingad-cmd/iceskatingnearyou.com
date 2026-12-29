@@ -40,6 +40,31 @@
   applyDirectionsLinks(document);
   window.applyDirectionsLinks = applyDirectionsLinks;
 
+  /* Load listing-page map iframes only when their reserved frame nears the
+     viewport, so the embeds never block first paint. */
+  (function loadLazyEmbeds() {
+    var frames = document.querySelectorAll('[data-lazy-embed]');
+    if (!frames.length) return;
+    function load(frame) {
+      var iframe = frame.querySelector('iframe[data-embed-src]');
+      var src = iframe && iframe.getAttribute('data-embed-src');
+      if (!iframe || !src || iframe.getAttribute('src')) return;
+      iframe.setAttribute('src', src);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (!entries[i].isIntersecting) continue;
+          load(entries[i].target);
+          io.unobserve(entries[i].target);
+        }
+      }, { rootMargin: '240px' });
+      for (var i = 0; i < frames.length; i++) io.observe(frames[i]);
+    } else {
+      for (var j = 0; j < frames.length; j++) load(frames[j]);
+    }
+  })();
+
   document.addEventListener('click', function (event) {
     var link = event.target && event.target.closest ? event.target.closest('a[data-apple-maps]') : null;
     if (!link || !prefersAppleMaps()) return;
