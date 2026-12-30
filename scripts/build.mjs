@@ -234,6 +234,25 @@ function fitTitle(...candidates) {
 }
 
 /**
+ * City location pages lead with the target keyword. The brand suffix is kept
+ * only when the full title still fits in 60 characters. Empty city or state
+ * values are dropped rather than rendered as "undefined".
+ */
+function cityLocationHeading(cityName, stateCode) {
+  const city = String(cityName ?? '').trim();
+  const code = String(stateCode ?? '').trim();
+  if (city && code) return `Ice Skating Rinks Near Me in ${city}, ${code}`;
+  if (city) return `Ice Skating Rinks Near Me in ${city}`;
+  if (code) return `Ice Skating Rinks Near Me in ${code}`;
+  return 'Ice Skating Rinks Near Me';
+}
+
+function cityLocationTitle(cityName, stateCode) {
+  const heading = cityLocationHeading(cityName, stateCode);
+  return fitTitle(`${heading} | IceSkatingNearYou`, heading);
+}
+
+/**
  * Meta descriptions must land between 150 and 160 characters. Takes a lead
  * sentence plus optional clauses and tries every in-order combination,
  * returning the first that fits (preferring more clauses). The check script
@@ -2085,7 +2104,6 @@ for (const [key, items] of byCity) {
   const code = codeOf(stateName);
   const n = items.length;
   const path = cityPath(stateName, cityName);
-  const rinkWord = plural(n, 'Rink', 'Rinks');
   const near = nearbyCities(stateName, cityName, 10);
   const here = centroid(items);
   const nearbyOther = nearestListings(here.lat, here.lng, 6, new Set(items.map((l) => l.slug)), 40);
@@ -2102,19 +2120,16 @@ for (const [key, items] of byCity) {
     ],
     [`Updated ${YEAR}.`, 'Free to use.', 'Plan your skate.', 'See the state list too.']
   );
+  const cityHeading = cityLocationHeading(cityName, code);
+  const cityTitle = cityLocationTitle(cityName, code);
   const meta = {
     path,
-    title: fitTitle(
-      `Ice Skating in ${cityName}, ${code}: ${n} ${rinkWord} (${YEAR})`,
-      `Ice Skating in ${cityName}, ${code}: ${n} ${rinkWord}`,
-      `Ice Skating in ${cityName}, ${code}`,
-      `${cityName} Ice Rinks`
-    ),
+    title: cityTitle,
     description,
-    ogTitle: `Ice skating in ${cityName}, ${stateName}: ${n} ${plural(n, 'rink', 'rinks')}`,
+    ogTitle: cityTitle,
     ogDescription: description,
     ogImageAlt: `Ice skating in ${cityName}, ${stateName}`,
-    h1: n > 1 ? `Ice Skating in ${cityName}, ${code}: ${n} Rinks Ranked` : `Ice Skating in ${cityName}, ${code}`,
+    h1: cityHeading,
     lede: n > 1
       ? `The ${n} ice rinks we list in ${esc(cityName)}, ranked by Google rating weighted by review volume, with hours, contact details and directions.`
       : `The ice rink we list in ${esc(cityName)}, with hours, contact details and directions, plus the closest rinks in nearby towns.`,
