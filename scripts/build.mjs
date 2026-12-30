@@ -1494,7 +1494,7 @@ ${ebookBuySection({ esc })}
 ${related.length ? `<aside class="related"><h2>Keep reading</h2>${guideLinks(related)}</aside>` : ''}`;
   const jsonld = [
     {
-      '@type': 'BlogPosting',
+      '@type': ['Article', 'BlogPosting'],
       headline: meta.h1 || meta.title,
       description: meta.description,
       datePublished: meta.date,

@@ -871,3 +871,12 @@ a.chip:hover { border-color: var(--blue); color: var(--blue-600); }
 .verified-btn-outline { background: #fff; color: #16213a; border-color: #e0d6c4; }
 .verified-btn-outline:hover { border-color: #b3261e; color: #b3261e; }
 .verified-claim { margin-top: 6px; }
+
+/* ------------------------------------------------------- affiliate cards */
+.product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 1.6em; }
+.product-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; background: #fff; }
+.product-card h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.product-card p { margin: 0 0 12px; }
+.product-card .btn { margin-top: 4px; }
+.affiliate-disclosure { margin-bottom: 1.4em; }
+@media (max-width: 640px) { .product-grid { grid-template-columns: 1fr; } }
