@@ -658,7 +658,9 @@
   function row(x) {
     var r = x.r, st = r.closed ? null : openStatus(r.hours, r.tz);
     var tagText = r.tags.filter(function (t) { return t !== 'kids' && t !== 'accessible'; }).slice(0, 2).map(function (t) { return FEATURE_BY[t][1]; }).join(' · ');
-    var dir = 'https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lng;
+    var dest = r.lat + ',' + r.lng;
+    var dir = 'https://www.google.com/maps/dir/?api=1&destination=' + dest;
+    var address = r.name + (r.place ? ', ' + r.place : '');
     return '<li class="sr">' +
       '<a class="sr-thumb" href="' + esc(r.url) + '" tabindex="-1" aria-hidden="true"><img src="' + esc(r.img) + '" alt="" width="96" height="96" loading="lazy" decoding="async"></a>' +
       '<div class="sr-body"><h3 class="sr-name"><a href="' + esc(r.url) + '">' + esc(r.name) + '</a></h3>' +
@@ -666,7 +668,7 @@
       (tagText ? ' · ' + esc(tagText) : '') + '</p>' +
       '<p class="sr-loc">' + esc(r.place) + (x.d != null ? ' · ' + fmtMiles(x.d) : '') + '</p>' +
       (r.closed ? '<p class="sr-open is-closed">Temporarily closed on Google</p>' : st ? '<p class="sr-open ' + (st.open ? 'is-open' : 'is-closed') + '">' + esc(st.text) + '</p>' : '') +
-      '<p class="sr-actions"><a class="sr-btn" href="' + esc(dir) + '" target="_blank" rel="nofollow noopener noreferrer">Directions</a>' +
+      '<p class="sr-actions"><a class="sr-btn" href="' + esc(dir) + '" data-directions data-lat="' + esc(r.lat) + '" data-lng="' + esc(r.lng) + '" data-address="' + esc(address) + '" data-name="' + esc(r.name) + '" target="_blank" rel="nofollow noopener noreferrer">Directions</a>' +
       (r.tel ? '<a class="sr-btn" href="' + esc(r.tel) + '">Call</a>' : '') +
       '<a class="sr-btn" href="' + esc(r.url) + '">Hours &amp; details</a></p></div></li>';
   }
@@ -716,6 +718,10 @@
     var visible = list.slice(0, shown);
     el.list.innerHTML = visible.slice(0, 6).map(row).join('');
     el.list2.innerHTML = visible.slice(6).map(row).join('');
+    if (window.applyDirectionsLinks) {
+      window.applyDirectionsLinks(el.list);
+      window.applyDirectionsLinks(el.list2);
+    }
     el.more.hidden = list.length <= shown;
     if (!list.length) {
       el.list.innerHTML = '<li class="sr-empty">No rinks matched. Try a city, a state or a ZIP code, or <a href="/states/">browse by state</a>.</li>';
