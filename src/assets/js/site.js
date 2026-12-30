@@ -11,30 +11,59 @@
   }
 })();
 
-/* Point directions links at Apple Maps on iPhone, iPad, and Mac.
-   The HTML default is Google Maps, which is what Android and other desktops use.
+/* Point directions links at the device maps app.
+   The HTML default is a Google Maps directions URL, which Android, desktop,
+   crawlers, and browsers without JavaScript keep. iPhone and iPad rewrite to
+   Apple Maps. Mobile opens in the same tab so the OS can hand off to the app.
    Neither URL sets a start point, so the maps app starts from the current location. */
 (function () {
   'use strict';
 
-  function prefersAppleMaps() {
+  function isAppleTouchDevice() {
     var ua = navigator.userAgent || '';
-    var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-    var blob = platform + ' ' + ua;
-    if (/iPhone|iPad|iPod/i.test(blob)) return true;
+    if (/iPhone|iPad|iPod/i.test(ua)) return true;
     // iPadOS 13+ reports a desktop Mac user agent, but it is a touch device.
-    if (navigator.maxTouchPoints > 1 && /Mac/i.test(blob)) return true;
-    if (/Macintosh|Mac OS X|MacIntel/i.test(ua) || /^Mac/i.test(platform)) return true;
+    if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) return true;
     return false;
   }
 
-  function applyDirectionsLinks(root) {
-    if (!prefersAppleMaps()) return;
-    var scope = root && root.querySelectorAll ? root : document;
-    scope.querySelectorAll('a[data-apple-maps]').forEach(function (link) {
-      var href = link.getAttribute('data-apple-maps');
+  function isMobileDevice() {
+    if (isAppleTouchDevice()) return true;
+    var ua = navigator.userAgent || '';
+    return /Android|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua);
+  }
+
+  function appleDirectionsHref(link) {
+    var lat = link.getAttribute('data-lat');
+    var lng = link.getAttribute('data-lng');
+    var address = link.getAttribute('data-address') || '';
+    var name = link.getAttribute('data-name') || '';
+    var dest = '';
+    if (lat && lng && isFinite(lat) && isFinite(lng) && !(Number(lat) === 0 && Number(lng) === 0)) {
+      dest = lat + ',' + lng;
+    } else if (address) {
+      dest = encodeURIComponent(address);
+    }
+    if (!dest) return '';
+    var href = 'https://maps.apple.com/?daddr=' + dest;
+    if (name) href += '&q=' + encodeURIComponent(name);
+    return href;
+  }
+
+  function applyOneDirectionsLink(link) {
+    if (!link) return;
+    if (isAppleTouchDevice()) {
+      var href = appleDirectionsHref(link);
       if (href) link.setAttribute('href', href);
-    });
+    }
+    if (isMobileDevice()) link.removeAttribute('target');
+  }
+
+  function applyDirectionsLinks(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var links = scope.querySelectorAll('a[data-directions]');
+    for (var i = 0; i < links.length; i++) applyOneDirectionsLink(links[i]);
+    if (scope !== document && scope.matches && scope.matches('a[data-directions]')) applyOneDirectionsLink(scope);
   }
 
   applyDirectionsLinks(document);
@@ -66,10 +95,8 @@
   })();
 
   document.addEventListener('click', function (event) {
-    var link = event.target && event.target.closest ? event.target.closest('a[data-apple-maps]') : null;
-    if (!link || !prefersAppleMaps()) return;
-    var href = link.getAttribute('data-apple-maps');
-    if (href) link.setAttribute('href', href);
+    var link = event.target && event.target.closest ? event.target.closest('a[data-directions]') : null;
+    if (link) applyOneDirectionsLink(link);
   }, true);
 })();
 

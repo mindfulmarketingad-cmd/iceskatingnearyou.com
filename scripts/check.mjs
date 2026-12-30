@@ -25,7 +25,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BLOG_FEATURED_POOL, DEFAULT_BLOG_FEATURED_ID, featuredImageForBlogPost, featuredImageForPath, loadLifestylePhotos, OUTDOOR_FEATURED_PAGES } from './lib/lifestyle.mjs';
-import { directionsTargets, telHref } from './lib/directions.mjs';
+import { directionsDataAttrs, directionsTargets, telHref } from './lib/directions.mjs';
 import { listingMapEmbedUrl, listingMapLabel, listingMapQuery } from './lib/listing-map.mjs';
 import { STAY22_AID, STAY22_CAMPAIGN, stay22AllezUrl, stay22EmbedUrl } from './lib/stay22.mjs';
 import { STATES, slugify } from './lib/listings.mjs';
@@ -169,15 +169,20 @@ function checkRinkPage(file, html, path, rinkNodes) {
     warn(file, 'rink page sidebar is missing Get directions');
   } else {
     const href = attrOf(directions, 'href');
-    const apple = attrOf(directions, 'data-apple-maps');
     const aria = attrOf(directions, 'aria-label');
     const dest = `${node.geo?.latitude},${node.geo?.longitude}`;
-    if (!href.startsWith(`https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving`)) {
+    if (!href.startsWith(`https://www.google.com/maps/dir/?api=1&destination=${dest}`)) {
       warn(file, `Get directions href is ${href}`);
     }
     if (/[?&]origin=/.test(href)) warn(file, 'Get directions sets an origin');
-    if (apple !== `https://maps.apple.com/?daddr=${dest}&dirflg=d`) warn(file, `Apple Maps href is ${apple}`);
-    if (/[?&]saddr=/.test(apple)) warn(file, 'Apple Maps sets a start address');
+    if (!/\sdata-directions(?:\s|=|>)/.test(directions)) warn(file, 'Get directions is missing data-directions');
+    if (Number(attrOf(directions, 'data-lat')) !== Number(node.geo?.latitude) || Number(attrOf(directions, 'data-lng')) !== Number(node.geo?.longitude)) {
+      warn(file, 'Get directions is missing listing coordinates');
+    }
+    if (!attrOf(directions, 'data-address') && !(attrOf(directions, 'data-lat') && attrOf(directions, 'data-lng'))) {
+      warn(file, 'Get directions is missing a destination');
+    }
+    if (directions.includes('data-apple-maps')) warn(file, 'Get directions still uses data-apple-maps');
     if (aria !== `Get directions to ${node.name}`) warn(file, `directions aria-label is ${aria}`);
     if (!/target="_blank"/.test(directions) || !/rel="nofollow noopener noreferrer"/.test(directions)) {
       warn(file, 'Get directions is missing a new-tab rel');
@@ -224,6 +229,10 @@ function checkRinkPage(file, html, path, rinkNodes) {
       const decoded = embed.replace(/&amp;/g, '&');
       if (decoded !== mapSrc) warn(file, `minimap embed is ${decoded || '(none)'}`);
       if (!mapBlock.includes('>Get directions</a>')) warn(file, 'minimap is missing Get directions');
+      const mapDirections = (mapBlock.match(/<a class="btn btn-outline btn-sm"[^>]*>Get directions<\/a>/) || [])[0] || '';
+      if (mapDirections && (!/\sdata-directions(?:\s|=|>)/.test(mapDirections) || mapDirections.includes('data-apple-maps'))) {
+        warn(file, 'minimap Get directions is missing data-directions');
+      }
     }
   } else if (mapBlock) {
     warn(file, 'minimap is present without listing coordinates or an address');
@@ -280,14 +289,17 @@ function checkListingCtas(file, html) {
       break;
     }
     const href = attrOf(directions, 'href');
-    const apple = attrOf(directions, 'data-apple-maps');
     const aria = attrOf(directions, 'aria-label');
-    if (!href.startsWith('https://www.google.com/maps/dir/?api=1&destination=') || !href.includes('travelmode=driving') || /[?&]origin=/.test(href)) {
+    if (!href.startsWith('https://www.google.com/maps/dir/?api=1&destination=') || /[?&]origin=/.test(href)) {
       warn(file, `listing Get directions URL is ${href}`);
       entryWarned = true;
     }
-    if (!apple.startsWith('https://maps.apple.com/?daddr=') || !apple.includes('dirflg=d') || /[?&]saddr=/.test(apple)) {
-      warn(file, `listing Apple Maps URL is ${apple}`);
+    if (!/\sdata-directions(?:\s|=|>)/.test(directions) || directions.includes('data-apple-maps')) {
+      warn(file, 'listing Get directions is missing data-directions');
+      entryWarned = true;
+    }
+    if (!(attrOf(directions, 'data-lat') && attrOf(directions, 'data-lng')) && !attrOf(directions, 'data-address')) {
+      warn(file, 'listing Get directions is missing coordinates and an address');
       entryWarned = true;
     }
     if (!aria.startsWith('Get directions to ')) {
@@ -331,13 +343,16 @@ function checkListingCtas(file, html) {
       break;
     }
     const href = attrOf(directions, 'href');
-    const apple = attrOf(directions, 'data-apple-maps');
-    if (!href.startsWith('https://www.google.com/maps/dir/?api=1&destination=') || !href.includes('travelmode=driving') || /[?&]origin=/.test(href)) {
+    if (!href.startsWith('https://www.google.com/maps/dir/?api=1&destination=') || /[?&]origin=/.test(href)) {
       warn(file, `rink card Get directions URL is ${href}`);
       cardWarned = true;
     }
-    if (!apple.startsWith('https://maps.apple.com/?daddr=') || !apple.includes('dirflg=d')) {
-      warn(file, `rink card Apple Maps URL is ${apple}`);
+    if (!/\sdata-directions(?:\s|=|>)/.test(directions) || directions.includes('data-apple-maps')) {
+      warn(file, 'rink card Get directions is missing data-directions');
+      cardWarned = true;
+    }
+    if (!(attrOf(directions, 'data-lat') && attrOf(directions, 'data-lng')) && !attrOf(directions, 'data-address')) {
+      warn(file, 'rink card Get directions is missing coordinates and an address');
       cardWarned = true;
     }
     if (!attrOf(directions, 'aria-label').startsWith('Get directions to ')) {
@@ -813,18 +828,28 @@ for (const pagePath of blogPostPaths) {
     fullAddress: '1 Main St, City, AL 35000', street: '1 Main St', phone: '+1 256-555-0100',
   });
   if (!coords || coords.kind !== 'coordinates') errors.push('directions: coordinates were not preferred');
-  if (coords?.google !== 'https://www.google.com/maps/dir/?api=1&destination=34.6,-86.5&travelmode=driving&destination_place_id=ChIJtest') {
+  if (coords?.google !== 'https://www.google.com/maps/dir/?api=1&destination=34.6,-86.5') {
     errors.push(`directions: google coordinate URL is ${coords?.google}`);
   }
-  if (coords?.apple !== 'https://maps.apple.com/?daddr=34.6,-86.5&dirflg=d') errors.push(`directions: apple coordinate URL is ${coords?.apple}`);
+  if (coords?.apple !== 'https://maps.apple.com/?daddr=34.6,-86.5&q=Test%20Rink') errors.push(`directions: apple coordinate URL is ${coords?.apple}`);
   if (/[?&]origin=/.test(coords?.google || '') || /[?&]saddr=/.test(coords?.apple || '')) errors.push('directions: a start point was set');
+  const coordAttrs = directionsDataAttrs({
+    name: 'Test Rink', lat: 34.6, lng: -86.5, fullAddress: '1 Main St, City, AL 35000',
+  }, (value) => String(value));
+  if (!coordAttrs.includes('data-directions') || !coordAttrs.includes('data-lat="34.6"') || !coordAttrs.includes('data-lng="-86.5"') || !coordAttrs.includes('data-address="Test Rink, 1 Main St, City, AL 35000"')) {
+    errors.push(`directions: coordinate data attributes are ${coordAttrs}`);
+  }
 
   const addressed = directionsTargets({ name: 'Pond Rink', city: 'Anchorage', stateCode: 'AK', fullAddress: 'Anchorage, AK 99501' });
   const query = encodeURIComponent('Pond Rink, Anchorage, AK 99501');
-  if (addressed?.kind !== 'address' || addressed.google !== `https://www.google.com/maps/dir/?api=1&destination=${query}&travelmode=driving`) {
+  if (addressed?.kind !== 'address' || addressed.google !== `https://www.google.com/maps/dir/?api=1&destination=${query}`) {
     errors.push(`directions: google address URL is ${addressed?.google}`);
   }
-  if (addressed?.apple !== `https://maps.apple.com/?daddr=${query}&dirflg=d`) errors.push(`directions: apple address URL is ${addressed?.apple}`);
+  if (addressed?.apple !== `https://maps.apple.com/?daddr=${query}&q=Pond%20Rink`) errors.push(`directions: apple address URL is ${addressed?.apple}`);
+  const addressAttrs = directionsDataAttrs({ name: 'Pond Rink', city: 'Anchorage', stateCode: 'AK', fullAddress: 'Anchorage, AK 99501' }, (value) => String(value));
+  if (addressAttrs.includes('data-lat=') || !addressAttrs.includes('data-address="Pond Rink, Anchorage, AK 99501"')) {
+    errors.push(`directions: address data attributes are ${addressAttrs}`);
+  }
 
   const streetOnly = directionsTargets({ name: 'Street Rink', street: '10 Ice Rd', city: 'Boise', stateCode: 'ID', postalCode: '83702' });
   if (!streetOnly?.google.includes(encodeURIComponent('Street Rink, 10 Ice Rd, Boise, ID, 83702'))) {
@@ -864,6 +889,39 @@ for (const pagePath of blogPostPaths) {
     errors.push(`minimap embed URL is ${listingMapEmbedUrl(sample)}`);
   }
   if (listingMapLabel(sample) !== 'Map of Test Rink in Huntsville, AL') errors.push(`minimap label is ${listingMapLabel(sample)}`);
+}
+
+{
+  const siteJs = readFileSync(join(DIST, 'assets/js/site.js'), 'utf8');
+  if (!siteJs.includes("navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1")) {
+    errors.push('site.js does not detect iPadOS reporting as MacIntel with touch');
+  }
+  if (!siteJs.includes('https://maps.apple.com/?daddr=')) errors.push('site.js does not rewrite directions links to Apple Maps');
+  if (!siteJs.includes('a[data-directions]')) errors.push('site.js does not select a[data-directions]');
+  if (siteJs.includes('data-apple-maps')) errors.push('site.js still looks for data-apple-maps');
+  if (/Macintosh|Mac OS X/.test(siteJs) && /prefersAppleMaps/.test(siteJs)) {
+    errors.push('site.js still sends desktop Mac visitors to Apple Maps');
+  }
+  const gsearchJs = readFileSync(join(DIST, 'assets/js/gsearch.js'), 'utf8');
+  if (!gsearchJs.includes('data-directions')) errors.push('gsearch.js directions links are missing data-directions');
+  if (gsearchJs.includes('data-apple-maps')) errors.push('gsearch.js still uses data-apple-maps');
+}
+
+{
+  let leftoverApple = 0;
+  let missingData = 0;
+  let directionsCount = 0;
+  for (const file of htmlFiles) {
+    const html = readFileSync(file, 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+    leftoverApple += (html.match(/data-apple-maps=/g) || []).length;
+    for (const tag of html.matchAll(/<a\b[^>]*href="https:\/\/www\.google\.com\/maps\/dir\/\?api=1[^"]*"[^>]*>/g)) {
+      directionsCount++;
+      if (!/\sdata-directions(?:\s|=|>)/.test(tag[0])) missingData++;
+    }
+  }
+  if (leftoverApple) errors.push(`${leftoverApple} directions link(s) still use data-apple-maps`);
+  if (missingData) errors.push(`${missingData} Google directions link(s) are missing data-directions`);
+  if (!directionsCount) errors.push('built HTML has no Google directions links');
 }
 
 console.log(`Checked ${htmlFiles.length} HTML files, ${linkCount} internal links, ${sitemapUrls.length} sitemap URLs.`);

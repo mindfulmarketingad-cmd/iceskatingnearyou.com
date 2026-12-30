@@ -3,8 +3,9 @@
  *
  * Directions hand off to the visitor's maps app with the rink as the
  * destination and no start point, so the app uses the visitor's current
- * location. The Google URL is the default (Android, Windows, and browsers
- * without JavaScript). site.js swaps in the Apple URL on iPhone, iPad, and Mac.
+ * location. The Google URL is the default (Android, desktop, crawlers, and
+ * browsers without JavaScript). site.js rewrites the href to Apple Maps on
+ * iPhone and iPad, including iPadOS reporting as a Mac with touch.
  * Coordinates win when they are usable. Otherwise the rink name plus its
  * address is the destination. With neither, there is no directions link.
  */
@@ -30,14 +31,19 @@ export function addressQuery(listing) {
   return [name, street, locality, listing.postalCode].filter(Boolean).join(', ');
 }
 
+function appleDirectionsUrl(destination, name) {
+  const q = String(name || '').trim();
+  return `https://maps.apple.com/?daddr=${destination}${q ? `&q=${encodeURIComponent(q)}` : ''}`;
+}
+
 export function directionsTargets(listing) {
   const coords = coordinatePair(listing);
+  const name = String(listing?.name || '').trim();
   if (coords) {
-    const place = listing?.placeId ? `&destination_place_id=${encodeURIComponent(listing.placeId)}` : '';
     return {
       kind: 'coordinates',
-      google: `https://www.google.com/maps/dir/?api=1&destination=${coords}&travelmode=driving${place}`,
-      apple: `https://maps.apple.com/?daddr=${coords}&dirflg=d`,
+      google: `https://www.google.com/maps/dir/?api=1&destination=${coords}`,
+      apple: appleDirectionsUrl(coords, name),
     };
   }
   const query = addressQuery(listing);
@@ -45,9 +51,28 @@ export function directionsTargets(listing) {
   const encoded = encodeURIComponent(query);
   return {
     kind: 'address',
-    google: `https://www.google.com/maps/dir/?api=1&destination=${encoded}&travelmode=driving`,
-    apple: `https://maps.apple.com/?daddr=${encoded}&dirflg=d`,
+    google: `https://www.google.com/maps/dir/?api=1&destination=${encoded}`,
+    apple: appleDirectionsUrl(encoded, name),
   };
+}
+
+/**
+ * Shared data attributes so one script can rewrite every directions link.
+ * data-lat / data-lng are omitted when coordinates are unusable.
+ */
+export function directionsDataAttrs(listing, attrEscape) {
+  const escape = typeof attrEscape === 'function' ? attrEscape : (value) => String(value ?? '');
+  const parts = ['data-directions'];
+  const coords = coordinatePair(listing);
+  if (coords) {
+    const comma = coords.indexOf(',');
+    parts.push(`data-lat="${escape(coords.slice(0, comma))}"`, `data-lng="${escape(coords.slice(comma + 1))}"`);
+  }
+  const address = addressQuery(listing);
+  if (address) parts.push(`data-address="${escape(address)}"`);
+  const name = String(listing?.name || '').trim();
+  if (name) parts.push(`data-name="${escape(name)}"`);
+  return parts.join(' ');
 }
 
 /** tel: href, or '' when the number is missing or too short to dial. */

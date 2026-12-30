@@ -48,7 +48,7 @@ import { rentalStudyPage, RENTAL_PATH } from './lib/rental-study.mjs';
 import { familyStudyPage, FAMILY_PATH } from './lib/family-study.mjs';
 import { openNowPage, OPEN_NOW_PATH } from './lib/open-now.mjs';
 import { enrichmentFor, renderEnrichment } from './lib/rink-enrichment.mjs';
-import { directionsTargets, telHref } from './lib/directions.mjs';
+import { directionsDataAttrs, directionsTargets, telHref } from './lib/directions.mjs';
 import { listingMinimapHtml, listingStayHtml } from './lib/listing-map.mjs';
 import { applyBadges, applySocials, SOCIAL_LABELS, BADGE_RULES, fiveStarShare } from './lib/badges.mjs';
 import { verifiedPricingCard, verifiedCheckoutUrl, VERIFIED_PAGE_PATH, VERIFIED_THANKS_PATH, VERIFIED_PRICE_LABEL, VERIFIED_PAYMENT_URL } from './lib/verified.mjs';
@@ -274,7 +274,7 @@ const postPath = (slug) => `/blog/${slug}/`;
 function directionsAnchor(l, className) {
   const targets = directionsTargets(l);
   if (!targets) return '';
-  return `<a class="${className}" href="${attr(targets.google)}" data-apple-maps="${attr(targets.apple)}" target="_blank" rel="nofollow noopener noreferrer" aria-label="${attr(`Get directions to ${l.name}`)}">Get directions</a>`;
+  return `<a class="${className}" href="${attr(targets.google)}" ${directionsDataAttrs(l, attr)} target="_blank" rel="nofollow noopener noreferrer" aria-label="${attr(`Get directions to ${l.name}`)}">Get directions</a>`;
 }
 
 function callAnchor(l, className) {
@@ -296,7 +296,7 @@ function listingActions(l, variant) {
 function addressDirectionsLink(l, addressText) {
   const targets = directionsTargets(l);
   if (!targets) return esc(addressText);
-  return `<a href="${attr(targets.google)}" data-apple-maps="${attr(targets.apple)}" target="_blank" rel="nofollow noopener noreferrer">${esc(addressText)}</a>`;
+  return `<a href="${attr(targets.google)}" ${directionsDataAttrs(l, attr)} target="_blank" rel="nofollow noopener noreferrer">${esc(addressText)}</a>`;
 }
 
 /* Listing URLs: /<state>/<city>/<rink-name>/, de-duplicated per city. */

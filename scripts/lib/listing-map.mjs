@@ -7,7 +7,7 @@
  * no usable location.
  */
 
-import { addressQuery, coordinatePair, directionsTargets } from './directions.mjs';
+import { addressQuery, coordinatePair, directionsDataAttrs, directionsTargets } from './directions.mjs';
 import { hasStayLocation, stay22AllezUrl, stay22EmbedUrl, stayIntro, STAY22_EMBED_HEIGHT } from './stay22.mjs';
 
 export const MINIMAP_HEIGHT = 240;
@@ -66,7 +66,7 @@ function directionsLink(listing, attr) {
   const targets = directionsTargets(listing);
   if (!targets) return '';
   const name = String(listing?.name || 'this rink');
-  return `<a class="btn btn-outline btn-sm" href="${attrEscape(targets.google, attr)}" data-apple-maps="${attrEscape(targets.apple, attr)}" target="_blank" rel="nofollow noopener noreferrer" aria-label="${attrEscape(`Get directions to ${name}`, attr)}">Get directions</a>`;
+  return `<a class="btn btn-outline btn-sm" href="${attrEscape(targets.google, attr)}" ${directionsDataAttrs(listing, (value) => attrEscape(value, attr))} target="_blank" rel="nofollow noopener noreferrer" aria-label="${attrEscape(`Get directions to ${name}`, attr)}">Get directions</a>`;
 }
 
 export function listingMinimapHtml(listing, { esc, attr } = {}) {

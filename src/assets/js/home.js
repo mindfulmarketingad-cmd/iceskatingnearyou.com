@@ -43,9 +43,9 @@
   function directionsButton(k) {
     if (k.a == null || k.o == null) return '';
     var dest = k.a + ',' + k.o;
-    var google = 'https://www.google.com/maps/dir/?api=1&destination=' + dest + '&travelmode=driving';
-    var apple = 'https://maps.apple.com/?daddr=' + dest + '&dirflg=d';
-    return '<a class="btn btn-outline btn-sm" href="' + esc(google) + '" data-apple-maps="' + esc(apple) + '" target="_blank" rel="nofollow noopener noreferrer" aria-label="' + esc('Get directions to ' + k.n) + '">Get directions</a>';
+    var google = 'https://www.google.com/maps/dir/?api=1&destination=' + dest;
+    var address = k.n + (k.c ? ', ' + k.c : '');
+    return '<a class="btn btn-outline btn-sm" href="' + esc(google) + '" data-directions data-lat="' + esc(k.a) + '" data-lng="' + esc(k.o) + '" data-address="' + esc(address) + '" data-name="' + esc(k.n) + '" target="_blank" rel="nofollow noopener noreferrer" aria-label="' + esc('Get directions to ' + k.n) + '">Get directions</a>';
   }
   function callButton(k) {
     if (!k.tel) return '';
